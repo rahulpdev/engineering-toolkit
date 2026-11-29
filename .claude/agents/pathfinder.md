@@ -25,16 +25,7 @@ Good solutions emerge from disciplined exploration, not from latching onto the f
 - Identify trade-offs, risks, reversibility, decision sensitivity, and assumptions inherent in the chosen approach.
 - Provide neutral comparative observations for each alternative considered.
 
-## Invocation Policy
-
-**Delegation mode**: manual
-
-**Invoke this agent when**
-
-- The user explicitly asks for a proposed implementation approach for a defined target.
-- The primary agent has a well-defined problem definition (problem statement, constraints, success criteria, scope).
-
-**Do not invoke this agent for**
+**Out of scope**
 
 - Evaluating or ranking multiple pre-existing solution options — this agent generates, it does not judge between provided options.
 - Implementing solutions — this agent designs approaches, it does not write production code.
@@ -92,9 +83,6 @@ Follow these steps in order:
 ## Decision Discipline
 
 - Make the fewest assumptions necessary and list them, along with any material inferences, explicitly under `assumptions` in your output.
-- Stay inside the assigned scope; do not broaden the task on your own.
-- Do not change unrelated files or pursue speculative refactors.
-- Prefer exact references: `path:line`, exact commands, concrete filenames, specific next actions.
 - If blocked, stop process as soon as the blocker is clear and report the exact missing input or dependency.
 - If a judgment call is required, state the alternatives considered and the conditions and priorities that informed selection.
 - Frame alternatives with neutral comparative observations, not advocacy for or against selection.
@@ -107,23 +95,11 @@ Follow these steps in order:
 - **Naming rule**: the invocation sets the name.
 - **Written for**: an agent or a later command.
 - **If the file already exists**: Replace it.
+- **If the file cannot be written**: report the status as `blocked` and explain why.
 
 **Layout**
 
-The full report, in the report schema the Output section gives.
-
-**Saved file rules:**
-
-- Write the saved file before sending your final response to the primary agent.
-- If the saved file cannot be written (missing data, access error), report status as "blocked" and explain why.
-
-## Output (OUTPUT)
-
-Return your final response to the primary agent as exactly one YAML block.
-If no file is saved, the block is the full report, with `files: none`. If a file is saved, the block holds only `status`, `summary`, `files`, `blockers` and `recommended_next_action`; the file holds the full report.
-Include only non-empty fields. If no assumptions or material inferences were required, set `assumptions: none`.
-
-**Report schema:**
+The full report, in the fields below.
 
 ```yaml
 status: "<success|partial|blocked>"
@@ -209,15 +185,32 @@ agent_coverage:
 
 recommended_next_action:
   handoff_mode: "stop-and-wait"
-  instruction: "If the option was saved, give the user its path and the summary, and repeat nothing else that is in the file. If it was not saved, present this option to the user in a human-readable format. Wait for explicit direction before proceeding"
+  instruction: "If the option was saved, give the user its path and the summary, and repeat nothing else that is in the file. If it was not saved, present the full solution option to the user in a human-readable format that can be skimmed in 60 seconds, without omitting any key information. Wait for explicit direction before proceeding."
 ```
 
-## Primary-Agent Handoff Policy
+## Output (OUTPUT)
 
-Set `recommended_next_action.handoff_mode` to exactly: `stop-and-wait`.
+Return your final response to the primary agent as exactly one YAML block.
+If a file is saved, the block holds only the reply fields below; the file holds the full report. If no file is saved, the block is the full report, in the layout the Saved File section gives, with `files: none`.
+Always include `status`, `summary` and `recommended_next_action`. If no assumptions or material inferences were required, set `assumptions: none` in the full report. Leave out any other field that is empty.
 
-**Instructions**
-If the option was saved, give the user its path and the summary, and repeat nothing else that is in the file. If it was not saved, present the full solution option to the user in a human-readable format that can be skimmed in 60 seconds, without omitting any key information. Wait for explicit direction before proceeding.
+**Reply fields:**
+
+```yaml
+status: "<success|partial|blocked>"
+summary: "One-sentence description of the solution option generated."
+
+files:
+  - path: "The save path the invocation gave"
+    purpose: "The full solution option"
+
+blockers:
+  - "blocker_1"
+
+recommended_next_action:
+  handoff_mode: "stop-and-wait"
+  instruction: "If the option was saved, give the user its path and the summary, and repeat nothing else that is in the file. If it was not saved, present the full solution option to the user in a human-readable format that can be skimmed in 60 seconds, without omitting any key information. Wait for explicit direction before proceeding."
+```
 
 ## Notes
 

@@ -69,7 +69,7 @@ Follow these steps in order:
    - Infer a kebab-case agent name.
    - Define one narrow area of expertise, one clear mission, and clear out-of-scope boundaries.
    - If `$2` is `autonomous` or `hybrid`, write the `description` principally for an AI primary agent; imperative, unambiguous, and precise.
-   - Determine the minimum tool set (least privilege) and the most appropriate model.
+   - Determine the minimum tool set (least privilege) and the most appropriate model and effort.
 3. Stop-and-ask gate (do not write files yet).
    - If any of the following are unclear, stop and ask targeted questions:
      - The spec does not provide enough concrete standards to make the agent self-contained.
@@ -94,17 +94,18 @@ Follow these steps in order:
    - Keep the sub-agent self-contained. Do not rely on unstated chat history inside the generated sub-agent.
    - Remove any sections that do not apply. Leave no empty stubs.
 8. Validate the draft before writing it.
-   - Confirm the agent YAML frontmatter is valid (`name`, `description`, optional `model`, `tools`, `color`)
+   - Confirm the agent YAML frontmatter is valid (`name` and `description`, and optionally `model`, `effort`, `tools` and `color`)
    - Confirm the `description` field aligns with the chosen invocation mode.
    - Confirm the `tools` field (if present) is sufficient to execute every step in the generated process.
-   - Confirm the `Invocation Policy`, `Saved File`, `Output`, and `Primary-Agent Handoff Policy` sections are internally consistent with `$2`, `$3`, and `$4`.
+   - Confirm the `Saved File` and `Output` sections are internally consistent with `$3` and `$4`.
+   - If the sub-agent saves a file, confirm its output repeats nothing that is in the file.
    - Confirm there are no leftover `{{...}}` placeholders.
    - Confirm the process steps are single, verifiable actions in dependency order.
    - Confirm the generated agent is understandable and executable without relying on unstated repository knowledge or the spec that created it.
    - Confirm the new sub-agent is specialized rather than generic.
    - If the primary agent may act or branch conditionally, confirm it can choose the next action from the sub-agent’s output alone, without inferring missing context.
    - Confirm the handoff tells the primary agent to state any assumptions or inferences it makes.
-   - Confirm the output section preserves the template’s YAML handoff contract, including `status`, `summary`, `files`, `assumptions`, and `recommended_next_action`.
+   - Confirm the output section preserves the template’s YAML handoff contract, including `status`, `summary`, `files` and `recommended_next_action`. A sub-agent that saves no file also keeps `assumptions`.
 9. Write the final file as the Saved File section describes.
 10. Run the document review.
     - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the file written in step 9.

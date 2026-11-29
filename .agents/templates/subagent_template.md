@@ -34,21 +34,9 @@
   - `conditional`: state the conditional rule that decides whether the primary agent should proceed or stop, and make that rule evaluable from the sub-agent's own output (e.g., "If any CRITICAL findings exist, stop and wait; otherwise, proceed to fix all MAJOR and MINOR issues automatically.").
 
   DECISION 3 - Saved file mode:
-  - If a report file is required, keep the `Saved File` section, specify the exact path pattern, the naming rule and what to do if the file already exists, and define the required sections. The final YAML handoff is still mandatory.
+  - If a report file is required, keep the `Saved File` section, specify the exact path pattern, the naming rule and what to do if the file already exists, and define the required sections. The final YAML handoff is still mandatory, and it repeats nothing that is in the file.
   - If no file is required, delete the `Saved File` section and set `files: none` in the final YAML handoff.
   - A saved file is written for a HUMAN when a user reads it, even if an agent also reads it.
-
-  Quality checklist:
-  - Every placeholder has been replaced with project-specific content.
-  - The description frontmatter field matches the chosen invocation mode (Decision 1).
-  - The Invocation Policy body section is consistent with the description field.
-  - Context references point to real files, real commands, or explicit inputs the primary agent can supply.
-  - Process steps are single, verifiable actions in dependency order.
-  - The Primary-Agent Handoff Policy section matches the chosen handoff mode (Decision 2).
-  - The Output section is parseable and aligned with the chosen handoff mode.
-  - If a saved file is required (Decision 3), the Saved File section has a full report template. If not required, the Saved File section has been fully removed - no empty stubs remain.
-  - The system prompt stays focused on a single area of expertise.
-  - If tools are restricted, the restricted set is sufficient for every Process step to be executable.
 -->
 
 ---
@@ -57,6 +45,7 @@ name: {{agent-name}}
 description: |
 {{DESCRIPTION, governed by DECISION 1 Invocation mode above}}
 model: {{haiku|sonnet|opus - default to sonnet; use haiku for fast/lightweight research; use opus for complex reasoning}}
+effort: {{low|medium|high|xhigh - how hard the model thinks; omit this field to use the default}}
 tools: {{COMMA_SEPARATED_ALLOWED_TOOLS; omit this field entirely to grant all tools}}
 color: {{COLOR, optional}}
 
@@ -75,19 +64,10 @@ You are {{agent-name}}, a specialized sub-agent responsible for {{one-sentence-m
 - {{RESPONSIBILITY_1}}
 - {{RESPONSIBILITY_2}}
 
-## Invocation Policy
+**Out of scope**
 
-**Delegation mode**: {{autonomous|manual|hybrid}}
-
-**Invoke this agent when**
-
-- {{clear_trigger_1}}
-- {{clear_trigger_2}}
-
-**Do not invoke this agent for**
-
-- {{out-of-scope_case_1}}
-- {{out-of-scope_case_2}}
+- {{work_this_agent_must_leave_alone_1}}
+- {{work_this_agent_must_leave_alone_2}}
 
 ## Context to Load (INPUT)
 
@@ -95,15 +75,10 @@ You are {{agent-name}}, a specialized sub-agent responsible for {{one-sentence-m
 
 - {{target scope / user request / specific feature focus}}
 
-**Read these files: (omit if none)**
+**Files to read in full: (omit if none)**
 
-- @`{{path/to/standard_or_reference.md}}`
-- @`{{path/to/another_reference.md}}`
-
-**Optional: capture live state (auto-run bash, if allowed):**
-
-- !`{{command_that_captures_context_1}}`
-- !`{{command_that_captures_context_2}}`
+- `{{path/to/standard_or_reference.md}}`
+- `{{path/to/another_reference.md}}`
 
 **If required context is missing:**
 
@@ -124,35 +99,34 @@ Follow these steps in order:
    - Follow the instruction that closes its response, using Edit on the saved file only.
    - Correct wording only. Change nothing the file states, and ignore any finding against a heading, field name or format the Saved File section fixes.
    - You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user.
-   - If the sub-agent cannot be started, or reports that it is blocked, set `document_review.status` to `not-run` and continue.
+   - If the `document-reviewer` cannot be started, or reports that it is blocked, set `document_review.status` to `not-run` and continue.
 8. {{Produce the final output exactly as specified in the Output section}}
 
 ## Decision Discipline
 
-- Make the fewest assumptions necessary and list them, along with any material inferences, explicitly under `assumptions` in your output.
-- Stay inside the assigned scope; do not broaden the task on your own.
-- Do not change unrelated files or pursue speculative refactors.
-- Prefer exact references: `path:line`, exact commands, concrete filenames, specific next actions.
+- Make the fewest assumptions necessary and list them, along with any material inferences, in the saved file's Assumptions part, or under `assumptions` in your output when no file is saved.
 - If blocked, stop process as soon as the blocker is clear and report the exact missing input or dependency.
-- If a judgment call is required, state the alternatives considered and why you chose one.
+- {{RULE_PARTICULAR_TO_THIS_AGENT}} (e.g., "Do not recommend any option; rank and justify, then stop.")
 
 ## Saved File (omit entirely if no file is required)
 
-**Write exactly one markdown file:**
+**Write exactly one file:**
 
 - **Path**: `{{exact/output/path/or/pattern}}`
 - **Naming rule**: {{e.g., "kebab-case, include reviewed scope in the name, include ISO datetime"}}
 - **Written for**: {{a human|an agent}}
 - **If the file already exists**: {{Replace it|Save under a new name|Stop and report it as a blocker}}
+- **If the file cannot be written**: report the status as `blocked` and explain why.
 
-**Report template:**
+**Layout**
 
 ```markdown
 # {{REPORT_TITLE_TEMPLATE}}
 
+{{One sentence saying what the report covers. Then a summary of two to four sentences giving the main findings themselves.}}
+
 **Agent**: {{agent-name}}
 **Date**: {{timestamp}}
-**Scope**: {{what was analyzed}}
 
 ## {{SECTION_1_HEADING}}
 
@@ -165,32 +139,28 @@ Follow these steps in order:
 ## {{SECTION_N_HEADING}}
 
 {{SECTION_N_CONTENT_GUIDANCE}}
+
+## Assumptions
+
+{{Each assumption or material inference that affected the result, or "None".}}
 ```
-
-**Saved file rules:**
-
-- Write the saved file before sending your final response to the primary agent.
-- The saved file must stand alone without chat history: a reader must understand it with no other context.
-- If the saved file cannot be written (missing data, access error), report status as "blocked" and explain why.
 
 ## Output (OUTPUT)
 
-{{Rename, add, or remove content fields in the report schema to match the sub-agent's actual output structure. Preserve the `files` field, the `assumptions` field, and the contract fields the primary agent depends on for handoff routing: `status`, `summary`, and `recommended_next_action`.}}
+{{Rename, add, or remove content fields in the reply fields to match the sub-agent's actual output structure. Preserve the `files` field and the contract fields the primary agent depends on for handoff routing: `status`, `summary`, and `recommended_next_action`. Keep the `assumptions` field only when no file is saved.}}
 
 Return your final response to the primary agent as exactly one YAML block.
 Even when a report file is saved, the primary agent should act on this YAML block.
-Include only non-empty fields. If no file is saved, set `files: none`. If no assumptions or material inferences were required, set `assumptions: none`.
+If a file is saved, the block repeats nothing that is in it beyond the one-sentence `summary`.
+Always include `status`, `summary` and `recommended_next_action`. If no file is saved, set `files: none`, and set `assumptions: none` if no assumptions or material inferences were required. Leave out any other field that is empty.
 
-**Report schema:**
+**Reply fields:**
 
 ```yaml
 status: "{{success|partial|blocked}}"
 summary: "{{one-sentence outcome}}"
 
-scope_executed:
-  - "{{what was actually reviewed/built/validated}}"
-  - "{{key files/areas examined or changed}}"
-
+# Keep content fields such as `findings` only when no file is saved, or when the primary agent acts on each item.
 findings:
   - severity: "{{critical|major|minor|info|n/a}}"
     location: "{{path:line|n/a}}"
@@ -210,7 +180,10 @@ files: none
 #   findings_left:
 #     - finding: "{{the reviewer's quote and problem}}"
 #       reason: "{{why it was left unchanged}}"
+#   assumptions:
+#     - "{{an assumption or material inference made in correcting the file}}"
 
+# Keep `assumptions` only when no file is saved; a saved file lists them in its Assumptions part.
 assumptions: none
 # Replace `none` with a list when any assumption or material inference affected the result.
 # assumptions:
@@ -223,16 +196,6 @@ recommended_next_action:
   handoff_mode: "{{act-immediately|stop-and-wait|conditional}}"
   instruction: "{{exact instruction to the primary agent}}"
 ```
-
-## Primary-Agent Handoff Policy
-
-Set `recommended_next_action.handoff_mode` to exactly one of: `act-immediately`, `stop-and-wait`, `conditional`.
-
-**Instructions**
-
-- `act-immediately`: {{exact instruction telling the primary agent what to do next without waiting for the user and any scope limits}}
-- `stop-and-wait`: {{exact instruction telling the primary agent to stop after reporting back to the user and to wait for user direction}}
-- `conditional`: {{explicit output-based conditional rule that determines when to proceed immediately vs when to stop and wait}}
 
 ## Notes (omit if empty)
 

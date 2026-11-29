@@ -8,7 +8,7 @@
 
 ## Overview
 
-This folder contains Claude Code sub-agent definitions: single-purpose Markdown files (with YAML frontmatter) that a primary agent can delegate to for specialized tasks. Each sub-agent encapsulates a distinct role — framed with an explicit philosophy, invocation policy, INPUT → PROCESS → OUTPUT contract, decision discipline, and primary-agent handoff policy — so that it can be invoked deterministically and its output consumed downstream without ambiguity. Use sub-agents when you want to run a task in parallel worktrees or you want a focused agent to execute a narrowly scoped task and are prepared to lose its context at the end of the task.
+This folder contains Claude Code sub-agent definitions: single-purpose Markdown files (with YAML frontmatter) that a primary agent can delegate to for specialized tasks. Each sub-agent encapsulates a distinct role — framed with an explicit philosophy, responsibilities and scope limits, INPUT → PROCESS → OUTPUT contract, decision discipline, and the next action it recommends to the primary agent — so that it can be invoked deterministically and its output consumed downstream without ambiguity. Use sub-agents when you want to run a task in parallel worktrees or you want a focused agent to execute a narrowly scoped task and are prepared to lose its context at the end of the task.
 
 ## Key Features
 
@@ -33,5 +33,5 @@ Each item below is a sub-agent definition in this folder.
 When adding or changing sub-agents in this folder:
 
 - Keep this `README.md` list in sync with the sub-agent files present.
-- Each sub-agent file should declare its role, invocation policy, INPUT → PROCESS → OUTPUT contract, decision discipline, and primary-agent handoff policy.
-- Update the description here whenever a sub-agent's responsibilities, inputs, outputs, or handoff policy change.
+- Each sub-agent file should declare its role, its responsibilities and scope limits, INPUT → PROCESS → OUTPUT contract, decision discipline, and the next action it recommends to the primary agent.
+- Update the description here whenever a sub-agent's responsibilities, inputs, outputs, or recommended next action change.

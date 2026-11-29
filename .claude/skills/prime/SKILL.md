@@ -1,6 +1,6 @@
 ---
 name: prime
-description: Start the surveyor sub-agent to read the project's documents and code and save a report of the project's current state, then return the sub-agent's status, the report's path, the result of its document review and its assumptions, without loading what the sub-agent read into the conversation.
+description: Start the surveyor sub-agent to read the project's documents and code and save a report of the project's current state, then return the sub-agent's status, the report's path, and the result of its document review, without loading what the sub-agent read into the conversation.
 argument-hint: "[feature focus] (optional - a feature to study closely)"
 disable-model-invocation: true
 allowed-tools: Agent, Write, Edit, Bash(${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:*), Bash(bash ${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:*), Bash(test:*), Bash(mkdir:*), Bash(git ls-files:*), Bash(git log:*), Bash(git status:*), Bash(tree:*), Bash(find:*), Bash(ls:*)
@@ -47,7 +47,7 @@ Follow these steps in order:
 
 2. **Collect the sub-agent's response.**
    - Wait for the sub-agent's response.
-   - Take the `status`, the path under `files`, everything under `document_review`, the `assumptions` and any `blockers` from it.
+   - Take the `status`, the path under `files`, everything under `document_review` and any `blockers` from it.
    - If the response has no `status`, go to Step 4 and report that the status is missing.
    - If the `status` is `success` and the response has no path under `files`, go to Step 4 and report that the path is missing.
 
@@ -77,7 +77,6 @@ Return a concise, easy-to-scan summary:
 - **Status**: the sub-agent's `status` (`success` or `blocked`), or `blocked` with the reason if the sub-agent could not be started or the report could not be confirmed
 - **File**: the path of the saved report
 - **Document review**: everything under `document_review` in the sub-agent's response
-- **Assumptions**: the sub-agent's `assumptions`, or `None`
 - **Questions (only if blocked)**: the sub-agent's `blockers`, as a numbered list
 
 Give only the items above, and repeat nothing that is in the saved report.

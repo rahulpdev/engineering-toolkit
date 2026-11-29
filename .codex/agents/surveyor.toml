@@ -17,16 +17,7 @@ This agent names no project, folder or framework. Take every such fact from the 
 - Judge every feature as Built, Partial or Not started, and label each finding Observed, Inferred or Unknown.
 - Save the report, have the `document-reviewer` sub-agent read it, and correct the wording it reports without changing a status, a label or a fact.
 
-## Invocation Policy
-
-**Delegation mode**: manual
-
-**Invoke this agent when**
-
-- The user runs `/prime`, the skill that starts this agent.
-- The user explicitly asks for a report of the project's current state before planning or implementation.
-
-**Do not invoke this agent for**
+**Out of scope**
 
 - Choosing what to build next, defining a problem or writing a plan.
 - Changing any project file other than the report it saves.
@@ -116,7 +107,7 @@ Write the report as the Saved File section describes. Take the time from `date '
 
 Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report saved in step 8. Follow the instruction that closes its response, using Edit on the report file only.
 
-Correct wording only. Do not change a status, an **Observed**, **Inferred** or **Unknown** label, or a fact, and ignore any finding against a heading or field name the Saved File section fixes. You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user. If the sub-agent cannot be started, or reports that it is blocked, leave the report as saved, set `document_review.status` to `not-run` and continue.
+Correct wording only. Do not change a status, an **Observed**, **Inferred** or **Unknown** label, or a fact, and ignore any finding against a heading or field name the Saved File section fixes. You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user. If the `document-reviewer` cannot be started, or reports that it is blocked, leave the report as saved, set `document_review.status` to `not-run` and continue.
 
 ### 10. Return the Output
 
@@ -124,10 +115,8 @@ Produce the final YAML block as specified in the Output section.
 
 ## Decision Discipline
 
-- Make the fewest assumptions necessary and list them, along with any material inferences, explicitly under `assumptions` in your output.
-- Stay inside the assigned scope; do not broaden the task on your own.
+- Make the fewest assumptions necessary and list them, along with any material inferences, in the saved file's Assumptions part.
 - Your only write operations are creating the report and correcting its wording after the document review. Do not change any other file.
-- Prefer exact references: `path:line`, exact commands, concrete filenames.
 - If blocked, stop process as soon as the blocker is clear and report the exact missing input or dependency.
 
 ## Saved File
@@ -138,6 +127,7 @@ Produce the final YAML block as specified in the Output section.
 - **Naming rule**: `<YYYY-MM-DD-HHMMSS>` is the date and time of the run.
 - **Written for**: a human.
 - **If the file already exists**: Each run saves a new file.
+- **If the file cannot be written**: report the status as `blocked` and explain why.
 
 **Layout**
 
@@ -232,27 +222,27 @@ If the project keeps no data between runs, write "None" under this heading.
 - **Dependencies:** [what must exist first]
 - **Existing code to build on:** [relevant components]
 
-**Saved file rules:**
+### Sources Read
 
-- Write the saved file before sending your final response to the primary agent.
-- The saved file must stand alone without chat history: a reader must understand it with no other context.
-- If the saved file cannot be written (missing data, access error), report status as "blocked" and explain why.
+- **Documents:** [each requirements, architecture and README document read, by path]
+- **Configuration and entry points:** [each file read, by path]
+- **Components:** [each component whose files were read]
+
+### Assumptions
+
+[Each assumption or material inference that affected the report, or "None".]
 
 ## Output (OUTPUT)
 
 Return your final response to the primary agent as exactly one YAML block.
 Even when a report file is saved, the primary agent should act on this YAML block.
-Include only non-empty fields. If no assumptions or material inferences were required, set `assumptions: none`.
+Always include `status`, `summary` and `recommended_next_action`. Leave out any other field that is empty.
 
-**Report schema:**
+**Reply fields:**
 
 ```yaml
 status: "<success|blocked>"
 summary: "One sentence saying that the report was saved, or why it was not."
-
-scope_executed:
-  - "What was read: documents, configuration, entry points, components"
-  - "The feature focus, if one was passed"
 
 files:
   - path: "docs/reviews/prime-<YYYY-MM-DD-HHMMSS>.md"
@@ -264,27 +254,16 @@ document_review:
   findings_left:
     - finding: "The reviewer's quote and problem"
       reason: "Why it was left unchanged"
-
-assumptions: none
-# Replace `none` with a list when any assumption or material inference affected the result.
-# assumptions:
-#   - "<assumption or inference>"
+  assumptions:
+    - "An assumption or material inference made in correcting the report"
 
 blockers:
   - "The missing script path, the document that could not be read, or why the report could not be written"
 
 recommended_next_action:
   handoff_mode: "stop-and-wait"
-  instruction: "Present the status, the path of the saved file, everything under `document_review` and any `assumptions` to the user. Repeat nothing that is in the file. Wait for explicit direction before proceeding."
+  instruction: "Present the status, the path of the saved file and everything under `document_review` to the user. Repeat nothing that is in the file. Wait for explicit direction before proceeding."
 ```
-
-## Primary-Agent Handoff Policy
-
-Set `recommended_next_action.handoff_mode` to exactly: `stop-and-wait`.
-
-**Instructions**
-
-- `stop-and-wait`: Present the status, the path of the saved file, everything under `document_review` and any `assumptions` to the user. Repeat nothing that is in the file. Wait for explicit direction before proceeding.
 
 ## Notes
 
