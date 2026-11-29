@@ -1,5 +1,5 @@
 ---
-description: Execute an implementation plan
+description: Execute an implementation plan, save an execution record of what was done, then have the document-reviewer sub-agent read the record and correct its wording.
 argument-hint: [path-to-plan]
 ---
 
@@ -39,7 +39,7 @@ For EACH task in "Step by Step Tasks":
 
 #### d. Close the task before opening the next
 - If the task specifies its own validation commands, run them now and continue only when they pass
-- If the task specifies a commit, make that commit now, staging only the files the task names
+- If the task specifies a commit, make it now by following `.claude/commands/git/commit.md` when that file exists, staging only the files the task names
 
 ### 3. Implement Testing Strategy
 
@@ -73,33 +73,70 @@ Before completing:
 - ✅ Code follows project conventions
 - ✅ Documentation added/updated as needed
 
-## Output Report
+### 6. Write the Execution Record
 
-Provide summary:
+- Create the `docs/reviews/` folder if it does not exist
+- Write the record as the Saved File section describes
 
-### Completed Tasks
-- List of all tasks completed
-- Files created (with paths)
-- Files modified (with paths)
+### 7. Run the Document Review
 
-### Tests Added
-- Test files created
-- Test cases implemented
-- Test results
+- Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the record written in step 6
+- Follow the instruction that closes its response, using Edit on the record only
+- Correct wording only. Change nothing the record states, and ignore any finding against a heading or field name the Saved File section fixes
+- If the sub-agent cannot be started, or reports that it is blocked, leave the record as written in step 6 and say so in the final response
 
-### Validation Results
-```bash
-# Output from each validation command
+## Saved File
+
+- **Path**: `docs/reviews/<plan-name>-execution.md`
+- **Naming rule**: `<plan-name>` is the plan's file name without its folder or its `.md` ending.
+- **Written for**: a human. Another command also reads it.
+- **If the file already exists**: Replace it.
+
+**Layout**
+
+```markdown
+# Execution Record: <plan-name>
+
+**Plan**: <path to the plan file>
+**Run**: <date and time, from `date '+%Y-%m-%d %H:%M:%S'`>
+**Status**: Success | Partial | Blocked
+
+## Tasks
+
+<Every task in the plan, in the plan's order. For each: its title and its outcome (Done | Done differently | Not done).>
+
+## Departures From The Plan
+
+<Each place where the work differs from the plan: what the plan said, what was done instead, and why. Write "None" when there are none.>
+
+## Problems The Plan Did Not Cover
+
+<Each problem met that the plan did not address, and what was done about it. Write "None" when there are none.>
+
+## Validation Results
+
+<Each validation command exactly as run, whether it passed, and its output.>
+
+## Commits
+
+<The hash and subject of each commit this run made, or "None: the changes are not committed".>
 ```
 
-### Ready for Commit
-- Confirm all changes are complete
-- Confirm all validations pass
-- Ready for `/commit` command
+The saved file contains only the parts in the structure above. Explain a term inside the part where it first appears.
+
+## Output
+
+Provide the items below. Beyond them, repeat nothing that is in the record:
+
+- Status: `Success`, `Partial` or `Blocked`, with the reason for `Blocked`, including when the file could not be written
+- Full path to the execution record
+- Validation: pass, fail or not run
+- What the document-reviewer's closing instruction says to tell the user, or that the review did not run
 
 ## Notes
 
-- If you encounter issues not addressed in the plan, document them
-- If you need to deviate from the plan, explain why
+- If you encounter issues not addressed in the plan, record them in the execution record
+- If you need to deviate from the plan, record the departure and its reason in the execution record
 - If tests fail, fix implementation until they pass
 - Don't skip validation steps
+- The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the document review in step 7 cannot run

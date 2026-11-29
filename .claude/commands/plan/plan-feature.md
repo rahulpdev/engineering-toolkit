@@ -1,5 +1,5 @@
 ---
-description: "Create comprehensive feature plan with deep codebase analysis and research"
+description: "Create comprehensive feature plan with deep codebase analysis and research, save it to `docs/plans/`, check it against any problem definition and solution option it was given, then have the document-reviewer sub-agent read the plan."
 ---
 
 # Plan a new task

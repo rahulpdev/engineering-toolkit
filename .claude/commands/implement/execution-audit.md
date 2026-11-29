@@ -56,7 +56,8 @@ Follow these steps in order:
 
 1. **Work out the audit inputs.**
    - Identify the source plan from `$ARGUMENTS` or the current conversation context.
-   - Identify the implementation scope from `$ARGUMENTS`, the current conversation context, and Git state.
+   - Look for the execution record that `/implement:execute` saves for the plan, at `docs/reviews/<plan-name>-execution.md`, where `<plan-name>` is the plan's file name without its folder or its `.md` ending.
+   - Identify the implementation scope from `$ARGUMENTS`, the commits the execution record lists, the current conversation context, and Git state.
    - If more than one plan or implementation scope could reasonably apply, stop and ask which one to audit.
    - Identify the report slug from `report name: <slug>` if supplied; otherwise derive it from the plan filename or plan title. If no stable slug exists, use `execution-<YYYY-MM-DD-HHMMSS>`.
 
@@ -72,7 +73,7 @@ Follow these steps in order:
      - If `$ARGUMENTS` references a range, run `git diff --stat --name-status <range>`, which lists the files changed across the range, and `git diff <range>`, which shows the changes themselves.
      - If no commit or range is provided, run `git diff HEAD`, which shows every change since the last commit, `git diff --stat HEAD`, which lists the files those changes touch, and `git ls-files --others --exclude-standard`, which lists new files Git is not yet keeping, leaving out any the repository is set to ignore.
    - Read each changed source, test, configuration, and documentation file needed to judge plan adherence.
-   - Use conversation evidence for claimed test runs, validation results, explicit deviations, and skipped work.
+   - Read the execution record in full, and use it for task outcomes, validation results, and departures from the plan. If there is no execution record, use conversation evidence for claimed test runs, validation results, explicit deviations, and skipped work.
    - If evidence is unavailable for a plan item, mark it `Unverifiable`; do not assume it was completed.
 
 4. **Compare the implementation against the plan item by item.**

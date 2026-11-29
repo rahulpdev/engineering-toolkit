@@ -1,7 +1,7 @@
 ---
-description: Merge and apply the structured review handoffs for one change-review report, requiring the complete review set before resolving overlapping file instructions, escalating conflicts and running follow-up actions.
+description: Merge and apply the structured review handoffs for one change-review report, requiring the complete review set before resolving overlapping file instructions, escalating conflicts and running follow-up actions. Write a report of what changed, then have the document-reviewer sub-agent read the report and correct its wording.
 argument-hint: "<report-path> (required - path to the change-review report YAML file the four reviews audited)"
-allowed-tools: Read, Edit, Write, Glob, Grep, Bash(git:*), Bash(npm:*), Bash(pnpm:*), Bash(yarn:*), Bash(bun:*), Bash(uv:*), Bash(pip:*), Bash(poetry:*), AskUserQuestion
+allowed-tools: Read, Edit, Write, Glob, Grep, Agent, Bash(mkdir:*), Bash(date:*), Bash(git:*), Bash(npm:*), Bash(pnpm:*), Bash(yarn:*), Bash(bun:*), Bash(uv:*), Bash(pip:*), Bash(poetry:*), AskUserQuestion
 ---
 
 # /review-handoff: Apply Review Handoffs
@@ -100,7 +100,7 @@ Follow these steps in order:
      - `deps-review` for dependency manifests, versions, and lockfiles.
      - `config-review` for environment variables, runtime settings, and configuration samples.
      - `docs-review` for README placement, wording, and documentation structure.
-   - If the authoritative source is clear, record the chosen instruction, rejected instruction, and reason for the final report.
+   - If the authoritative source is clear, record the chosen instruction, rejected instruction, and reason for the report.
    - If source authority is unclear or repository evidence does not support a safe choice, stop and ask.
 
 7. **Sequence the full execution plan.**
@@ -134,13 +134,18 @@ Follow these steps in order:
 - Confirm the changed files match the consolidated execution plan.
 - If unexpected files changed, inspect the diff and either explain why the change is expected or stop and ask how to proceed.
 
-11. **Produce the final report.**
+11. **Write the report.**
+    - Run `mkdir -p docs/reviews`.
+    - Write the report as the Saved File section describes.
 
-- Return the human-readable report defined in the Output section.
-- Summarize which source reviews were consumed.
-- List files changed and actions run.
-- List skipped or manual actions with reasons.
-- List any unresolved blockers or follow-up validation needed.
+12. **Run the document review.**
+    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report written in Step 11.
+    - Follow the instruction that closes its response, using Edit on the report file only.
+    - Correct wording only. Change nothing the report states, and ignore any finding against a heading or field name the Saved File section fixes.
+    - If the sub-agent cannot be started, or reports that it is blocked, leave the report as written in Step 11 and say so in the final response.
+
+13. **Return the final response.**
+    - Use the Human-Readable Report in the Output section.
 
 **Decision discipline**
 
@@ -157,12 +162,18 @@ Follow these steps in order:
 - Do not run external secret-management, deployment, or production-impacting actions.
 - Preserve unrelated changes already present in the worktree.
 
-## Output (OUTPUT)
+## Saved File (OUTPUT)
 
-### Human-Readable Report (for humans)
+- **Path**: `docs/reviews/review-handoff-<rest>.md`
+- **Naming rule**: Take the filename of the report at `$ARGUMENTS`, replace its leading `change-review` with `review-handoff`, keep the rest as `<rest>`, and end the name in `.md`, so that `change-review-2026-03-30-143022.yaml` gives `review-handoff-2026-03-30-143022.md`.
+- **Written for**: a human.
+- **If the file already exists**: Save under a new name, adding the run's date and time, from `date '+%Y-%m-%d-%H%M%S'`, before `.md`.
 
-Return a concise, easy-to-scan summary:
+**Layout**
 
+Write a concise, easy-to-scan summary:
+
+- **Title**: a first-level heading, `# Review Handoff Report`, then the date and time
 - **Status**: Success | Partial | Blocked
 - **Handoffs applied**: source reviews consumed, with each handoff's path and status
 - **Merge summary**: counts for duplicate, additive, complementary, order-dependent, and conflicting items
@@ -179,6 +190,21 @@ Return a concise, easy-to-scan summary:
   - **Blocks**: validation | merge | deployment | none | unknown
 - **Unexpected diff entries**: files changed outside the consolidated plan, with explanation
 - **Assumptions**: explicit assumptions made during the run
-- **Risks / gotchas**: overlapping edits resolved, conflicts found, or assumptions made
 - **Next steps**: validation commands or targeted follow-up needed
-- **Questions (only if needed)**: numbered list
+
+The saved file contains only the parts above. Explain a term inside the part where it first appears.
+
+## Output (OUTPUT)
+
+### Human-Readable Report (for humans)
+
+Return a concise summary. Beyond the items below, repeat nothing that is in the file:
+
+- **Status**: `Success`, `Partial` or `Blocked`. Give the reason with `Blocked`, including when the file could not be written.
+- **File**: the absolute path to the report, on its own line.
+- **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
+- **Questions (only if blocked)**: numbered list
+
+## Notes
+
+- The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the document review in Step 12 cannot run.

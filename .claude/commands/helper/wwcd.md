@@ -1,7 +1,7 @@
 ---
-description: Think through a decision the way a senior software engineer would, assess every option against seven explicit lenses, then return a recommendation with the relevant trade-offs to support the user's final decision.
+description: Think through a decision the way a senior software engineer would, assess every option against seven explicit lenses, save a decision brief holding a recommendation with the relevant trade-offs to support the user's final decision, then have the document-reviewer sub-agent read the brief and correct its wording.
 argument-hint: [guidance] (optional - extra context, constraints, concerns, leanings, confusions, or focus instructions)
-allowed-tools: Read, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(find:*), Bash(cat:*), WebFetch, WebSearch, AskUserQuestion
+allowed-tools: Read, Write, Edit, Agent, Glob, Grep, Bash(git:*), Bash(ls:*), Bash(find:*), Bash(cat:*), Bash(mkdir:*), WebFetch, WebSearch, AskUserQuestion
 ---
 
 # /wwcd: Consider a Decision Like a Senior Engineer
@@ -62,7 +62,7 @@ Follow these steps in order:
 
 3. **Pre-lens check B — One-way vs two-way door.**
    - Classify the decision as **one-way** (hard or costly to reverse — depth of analysis must be high) or **two-way** (cheap to reverse — decide and move on).
-   - Use this classification to calibrate how exhaustive the lens analysis below needs to be. State the classification explicitly in the output.
+   - Use this classification to calibrate how exhaustive the lens analysis below needs to be. State the classification explicitly in the brief.
 
 4. **Identify the options on the table.**
    - List every option the AI agent presented, with a one-line plain-language summary of what each actually means.
@@ -94,11 +94,23 @@ Follow these steps in order:
    - State the prioritisation that produced the recommendation in one or two plain sentences, in this shape: _"I weighted [lens or factor] over [lens or factor] because [assumption about the user's stage, goals, or risk tolerance]. If you'd weight [the latter] higher, the recommendation flips to [option]."_
    - For each runner-up, write a single line: _"Stronger than the recommendation on [lens(es)]; lost because I weighted [lens] more, given [assumption]. Would win if [specific condition]."_
 
-9. **Surface what the user should ask or challenge.**
-   - List 2-5 specific questions the user might want to put back to the AI agent before committing (e.g., to test an assumption, get a missing number, or push on a constraint).
+9. **Test the recommendation and surface what the user should challenge.**
+   - List 2-5 specific questions that would test the recommendation (e.g., to test an assumption, get a missing number, or push on a constraint), and answer each from the repository where the evidence allows. Where it does not, say that only the user can answer it.
    - List any assumptions the user is best placed to confirm or override.
 
-10. **Render the output using the OUTPUT section below.**
+10. **Save the decision brief.**
+    - If you cannot responsibly produce the brief, write no file and go to Step 12.
+    - Run `mkdir -p docs/options`.
+    - Write the brief as the Saved File section describes.
+
+11. **Run the document review.**
+    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the brief written in Step 10.
+    - Follow the instruction that closes its response, using Edit on the brief only.
+    - Correct wording only. Change nothing the brief states, and ignore any finding against a heading or field name the Saved File section fixes.
+    - If the sub-agent cannot be started, or reports that it is blocked, leave the brief as written in Step 10 and say so in the final response.
+
+12. **Return the final response.**
+    - Use the Human-Readable Report in the Output section.
 
 **Decision discipline**
 
@@ -112,15 +124,18 @@ Follow these steps in order:
 
 - Do not invent options the AI agent did not present unless they are obviously viable and clearly labelled as added by this command.
 - Do not present any repository fact as known unless it has been verified by reading the relevant file in this session; if the file was not read, say what evidence is missing instead.
-- Do not modify any files. This command is read-only.
+- Do not modify any existing file. The decision brief is the only file this command writes.
 - Do not soften, hedge, or hide the prioritisation behind generic trade-off language — the judgement section must name the lever pulled.
 - Do not skip a lens silently. Either evaluate it or mark it "N/A" with one sentence of reasoning.
 
-## Output (OUTPUT)
+## Saved File (OUTPUT)
 
-### Human-Readable Report (for humans)
+- **Path**: `docs/options/<slug>-decision-brief.md`
+- **Naming rule**: `<slug>` is a concise kebab-case slug for the decision, of two to three words. The file name ends with `-decision-brief.md`.
+- **Written for**: a human.
+- **If the file already exists**: Choose a different slug. A brief is never replaced.
 
-Return a single decision brief in the structure below.
+**Layout**
 
 ```markdown
 # Decision Brief
@@ -173,9 +188,10 @@ I weighted **<lens / factor>** over **<lens / factor>** because **<assumption ab
 1. **<option name>** — Stronger than the recommendation on <lens(es)>; lost because I weighted <lens> more, given <assumption>. Would win if <specific condition>.
 2. **<option name>** — <same shape>
 
-## Questions worth putting back to the agent
+## Questions that test this recommendation
 
 1. <specific question that would test an assumption or fill a gap>
+   <its answer, with the evidence, or "Only you can answer this">
 2. <...>
 3. <...>
 
@@ -185,7 +201,18 @@ I weighted **<lens / factor>** over **<lens / factor>** because **<assumption ab
 - <assumption 2>
 ```
 
-Do not add a status line, preamble, or closing offer outside this structure.
+The saved file contains only the parts in the structure above. Explain a term inside the part where it first appears.
+
+## Output (OUTPUT)
+
+### Human-Readable Report (for humans)
+
+Return a concise summary. Beyond the items below, repeat nothing that is in the file:
+
+- **Status**: `Success`, or `Blocked` with the reason if the file could not be written.
+- **File**: the absolute path to the decision brief, on its own line.
+- **Recommendation**: the recommended option and the confidence level.
+- **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
 
 **If you cannot responsibly produce the brief**, return only this shorter blocked template instead — never half-fill the main template:
 
@@ -199,4 +226,5 @@ Do not add a status line, preamble, or closing offer outside this structure.
 
 ## Notes
 
-- The judgement section is the most important part of the output. If a future maintainer is tempted to remove or soften it, do not — it is the entire reason this command exists.
+- The judgement section is the most important part of the brief. If a future maintainer is tempted to remove or soften it, do not — it is the entire reason this command exists.
+- The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the document review in Step 11 cannot run.
