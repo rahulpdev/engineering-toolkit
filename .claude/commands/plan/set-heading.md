@@ -1,7 +1,7 @@
 ---
 description: Infer the active prioritisation lens from the PRD, TAD, any architecture guide supplied, and recent feat/fix commits, then recommend the next feature build and one alternate with the decision frame fully disclosed, save the report, and have the document-reviewer sub-agent read the saved report and correct its wording.
 argument-hint: <prd-path> <tad-path> [architecture-guide-path] (required - the PRD and the TAD; optional - an architecture guide, such as a vertical-slice architecture guide; paths must not contain spaces)
-allowed-tools: Read, Write, Edit, Agent, Bash(test:*), Bash(mkdir:*), Bash(date:*), Bash(git log:*), AskUserQuestion
+allowed-tools: Read, Write, Edit, Glob, Agent, Bash(test:*), Bash(mkdir:*), Bash(date:*), Bash(git log:*), AskUserQuestion
 ---
 
 # /set-heading: Set The Feature Heading
@@ -85,6 +85,7 @@ Follow these steps in order:
 5. **Assess architecture feasibility context.**
    - Identify the architecture constraints that materially affect what can count as a valid next feature build under the selected decision dimensions. Take them from the architecture guide when one was supplied, otherwise from the TAD and the codebase.
    - Use the PRD, TAD, the architecture guide when supplied, and recent commit pattern to understand viable feature-slice boundaries.
+   - Read the latest report saved by `/prime`, the newest `docs/reviews/prime-*.md`, for which features and components are already built. If there is none, take that from the codebase.
 
 6. **Evaluate and recommend the next feature build and one alternate.**
    - Evaluate what to build next from the PRD/TAD using the selected 2-3 decision dimensions from Step 4 as the prioritisation criteria.
