@@ -122,7 +122,6 @@ Follow these steps in order:
 **Quality/Safety constraints**
 
 - Do not create or modify files outside `.claude/agents/` while running this command, except for reading the required reference files.
-- Do not overwrite an existing sub-agent without explicit user approval.
 - Keep the new agent’s system prompt focused on a single area of expertise.
 - Keep `tools` for the new agent minimal (only what the agent truly needs).
 - Keep the generated sub-agent aligned to the common standard enforced by `@.agents/templates/subagent_template.md`.

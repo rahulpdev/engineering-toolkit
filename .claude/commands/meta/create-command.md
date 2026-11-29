@@ -112,7 +112,6 @@ Follow these steps in order:
 **Quality/Safety constraints**
 
 - Do not create or modify files outside `.claude/commands/` (except reading the required template) unless explicitly requested.
-- Do not overwrite existing command files without explicit confirmation.
 - Keep `allowed-tools` for the new command minimal (only what the command truly needs).
 - Ensure the new command is internally consistent and ready to run without extra undocumented context.
 
