@@ -131,6 +131,7 @@ Provide the items below. Beyond them, repeat nothing that is in the record:
 - Status: `Success`, `Partial` or `Blocked`, with the reason for `Blocked`, including when the file could not be written
 - Full path to the execution record
 - Validation: pass, fail or not run
+- Departures: how many the record lists under `Departures From The Plan`
 - What the document-reviewer's closing instruction says to tell the user, or that the review did not run
 
 ## Notes

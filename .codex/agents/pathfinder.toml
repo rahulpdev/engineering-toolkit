@@ -203,7 +203,7 @@ agent_coverage:
 
 recommended_next_action:
   handoff_mode: "stop-and-wait"
-  instruction: "Present this option to the user in a human-readable format and wait for explicit direction before proceeding"
+  instruction: "If the option was saved, give the user its path and the summary, and repeat nothing else that is in the file. If it was not saved, present this option to the user in a human-readable format. Wait for explicit direction before proceeding"
 ```
 
 ## Primary-Agent Handoff Policy
@@ -211,7 +211,7 @@ recommended_next_action:
 Set `recommended_next_action.handoff_mode` to exactly: `stop-and-wait`.
 
 **Instructions**
-Present the full solution option to the user in a human-readable format that can be skimmed in 60 seconds, without omitting any key information. Wait for explicit direction before proceeding.
+If the option was saved, give the user its path and the summary, and repeat nothing else that is in the file. If it was not saved, present the full solution option to the user in a human-readable format that can be skimmed in 60 seconds, without omitting any key information. Wait for explicit direction before proceeding.
 
 ## Notes
 

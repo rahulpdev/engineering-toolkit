@@ -287,7 +287,7 @@ agent_coverage:
 
 recommended_next_action:
   handoff_mode: "stop-and-wait"
-  instruction: "Present the rankings summary, the path of the saved file, and everything under `document_review` to the user.
+  instruction: "Present the status, the path of the saved file, and everything under `document_review` to the user. Repeat nothing that is in the file.
 Do not recommend or advocate for any option. Wait for explicit direction before proceeding."
 ```
 
@@ -297,7 +297,7 @@ Set `recommended_next_action.handoff_mode` to exactly: `stop-and-wait`.
 
 **Instructions**
 
-Present the rankings summary table, the path of the saved file, and everything under `document_review` to the user. State that the options have been ranked from best to worst. Do not recommend, advocate for, or highlight any specific option as preferred. Wait for explicit direction before proceeding.
+Present the status, the path of the saved file, and everything under `document_review` to the user. State that the saved file ranks the options from best to worst. Repeat nothing that is in the file. Do not recommend, advocate for, or highlight any specific option as preferred. Wait for explicit direction before proceeding.
 
 ## Notes
 
