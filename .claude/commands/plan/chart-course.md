@@ -74,6 +74,7 @@ Follow these steps in order:
 5. **Extract only the allowed handoff fields.**
    - Extract the exact `status` value from the Navigator handoff report.
    - Extract the exact `summary` value from the Navigator handoff report.
+   - Extract the exact `departures` value from the Navigator handoff report.
    - Extract the exact `document_review.status` value from the Navigator handoff report.
    - Extract the exact `document_review.findings_saved_at` value from the Navigator handoff report, if it is present.
    - Record the exact `subagent_type` or `agent_type` value used in Step 2.
@@ -87,7 +88,7 @@ Follow these steps in order:
 
 - If you must make assumptions: list them explicitly and keep them minimal.
 - If blocked by missing info: stop and ask targeted questions.
-- If the Navigator response is malformed or lacks `status`, `summary` or `document_review.status`, report the missing field and stop.
+- If the Navigator response is malformed or lacks `status`, `summary`, `departures` or `document_review.status`, report the missing field and stop.
 
 **Quality/Safety constraints**
 
@@ -107,6 +108,7 @@ Return only this concise report:
 - **File confirmation**: confirmed `<file-path>` exists and is non-empty, or state that confirmation failed.
 - **Sub-agent status**: the exact `status` field from the Navigator handoff report.
 - **Sub-agent summary**: the exact `summary` field from the Navigator handoff report.
+- **Departures to accept or refuse**: the exact `departures` field from the Navigator handoff report.
 - **Document review**: the exact `document_review.status` field from the Navigator handoff report, then the exact `document_review.findings_saved_at` path if the report gives one.
 - **Next**: `Awaiting your explicit instruction before proceeding.`
 

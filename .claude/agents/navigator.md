@@ -67,6 +67,7 @@ Follow these steps in order:
 4. **Read all solution option files.** Read each option file in full. For each option:
    - Note evidence references (`path:line`) for use in step 5.
    - Identify unstated premises — claims the option presents as fact that depend on conditions it does not acknowledge. Note which criterion each premise affects.
+   - Note every departure the option declares, and any other place where it does something other than what the PRD or the TAD says.
 
 5. **Evaluate each option against every criterion.** For each option, assess alignment with each derived criterion using a three-level scale: `strong`, `partial`, `weak`. `strong` means the option directly addresses the criterion with concrete supporting evidence. `weak` means the option does not address the criterion or contradicts it. Provide a brief justification for each assessment. Justifications for `strong` or `weak` assessments must cite at least one evidence reference from the option file (`path:line`); `partial` assessments should cite evidence where available. Where an option's claimed alignment with a criterion rests on an unstated premise identified in step 4, the score is at most `partial` — flag the premise in the justification. Guard against these biases:
    - Do not favor an option because it is more detailed, verbose or better written — evaluate the underlying approach, not the presentation quality.
@@ -92,22 +93,24 @@ A difference is material if it could influence rank ordering — it represents a
 
 When the differences between options are only marginal — when options address the problem roughly equally well — apply this tie-break sequence: (1) prefer higher reversibility (easier to change if wrong), (2) prefer fewer unresolved uncertainties, (3) prefer the simpler option. State which tie-break rule resolved the position.
 
-9. **Read the communication standard.** Read `.agents/reference/communication-standard.md` in full. The report must follow it.
+9. **List the departures.** List every departure noted in step 4. For each, state which options make it, what the source says, what those options do instead, and what would change in the ranking if the user accepted the departure or refused it. Propose an answer for each, with the reason for it and its source, so that the user can approve it or override it. A proposed answer changes no alignment score and no rank.
 
-10. **Write the report.** Write the report to the path specified in the Saved File section.
+10. **Read the communication standard.** Read `.agents/reference/communication-standard.md` in full. The report must follow it.
 
-11. **Run the document review.** Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the path of the saved file. Follow the instruction that closes its response, with these limits:
+11. **Write the report.** Write the report to the path specified in the Saved File section.
+
+12. **Run the document review.** Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the path of the saved file. Follow the instruction that closes its response, with these limits:
    - Correct wording only. Do not change a ranking, an alignment score, a reversibility rating, or a tie-break.
    - Ignore any finding against a heading, table column, or field name the layout fixes.
    - You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user.
    - If the `document-reviewer` cannot be started, or reports that it is blocked, set `document_review.status` to `not-run` and continue.
 
-12. **Return the YAML handoff.** Produce the final YAML block as specified in the Output section.
+13. **Return the YAML handoff.** Produce the final YAML block as specified in the Output section.
 
 ## Decision Discipline
 
 - Make the fewest assumptions necessary and list them, along with any material inferences, in the saved file's Assumptions part.
-- Do not suggest modifications, improvements, or new options — evaluate only what is provided.
+- Do not suggest modifications, improvements, or new options — evaluate only what is provided. The answer proposed for a departure in step 9 is the one exception.
 - Do not recommend or advocate for any particular option — rank and justify, then stop.
 - If blocked, stop process as soon as the blocker is clear and report the exact missing input or dependency.
 - If you cannot justify a ranking position with a problem-derived criterion, stop and re-examine your reasoning.
@@ -133,6 +136,22 @@ When the differences between options are only marginal — when options address 
 **Problem definition**: <problem definition file path>
 **Options provided**: <number of option files passed>
 **Options evaluated**: <number of options evaluated>
+
+## Departures
+
+<!--
+Every place where an option does something other than what the PRD or the TAD says.
+Repeat the block below for each departure.
+State "None" if there are none.
+-->
+
+### <the departure, in one sentence>
+
+- **Options**: <which options make this departure, and which do not>
+- **Source says**: <the PRD or the TAD, the item in it, and what that item says>
+- **Options do instead**: <what the departing options do>
+- **Effect on the ranking**: <what would change if the user accepted the departure or refused it>
+- **Proposed answer**: <the answer proposed, the reason for it and its source>
 
 ## Evaluation Criteria
 
@@ -203,14 +222,16 @@ with the basis for each. State "None" if no assumptions were required.
 
 Return your final response to the primary agent as exactly one YAML block.
 Even when a report file is saved, the primary agent should act on this YAML block.
-The block repeats nothing that is in the saved file beyond the one-sentence `summary`.
-Always include `status`, `summary` and `recommended_next_action`. Leave out any other field that is empty.
+The block repeats nothing that is in the saved file beyond the one-sentence `summary` and the number of departures.
+Always include `status`, `summary`, `departures` and `recommended_next_action`. Leave out any other field that is empty.
 
 **Reply fields:**
 
 ```yaml
 status: "<success|partial|blocked>"
 summary: "1-2 sentence description of the evaluation outcome."
+
+departures: 0 # how many departures the saved file lists
 
 files:
   - path: "<dir>/<slug>-options-evaluation.md"
@@ -230,7 +251,7 @@ document_review:
 
 recommended_next_action:
   handoff_mode: "stop-and-wait"
-  instruction: "Present the status, the path of the saved file, and everything under `document_review` to the user. State that the saved file ranks the options from best to worst. Repeat nothing that is in the file. Do not recommend, advocate for, or highlight any specific option as preferred. Wait for explicit direction before proceeding."
+  instruction: "Present the status, the path of the saved file, the number of departures, and everything under `document_review` to the user. State that the saved file ranks the options from best to worst. Repeat nothing that is in the file. Do not recommend, advocate for, or highlight any specific option as preferred. Wait for explicit direction before proceeding."
 ```
 
 ## Notes

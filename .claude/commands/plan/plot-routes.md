@@ -65,7 +65,7 @@ Follow these steps in order:
      - The file path from `$ARGUMENTS` with an instruction to read it as the problem definition.
      - An instruction to read every file listed in the definition's `Reference files` section, by the path given there, and to treat that list as replacing any default project files the sub-agent's own instructions name. A file the definition does not list is not required.
      - An instruction to treat every item in the definition's `Settled decisions and constraints` section as binding: the solution must comply with each one, and a sub-agent that believes a settled decision is wrong records the conflict in its report rather than designing around it.
-     - An instruction to date any repository history from git rather than file timestamps, to cite the source file for any pattern or example it quotes, and to state where its solution departs from a guide whose name or pattern it adopts.
+     - An instruction to date any repository history from git rather than file timestamps, and to cite the source file for any pattern or example it quotes.
      - An instruction to check, before returning, that every step in its implementation outline is consistent with its own scope and completion claims, and to resolve or name any contradiction.
 
 3. **Confirm each sub-agent saved its file.**

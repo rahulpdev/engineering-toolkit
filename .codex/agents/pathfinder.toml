@@ -71,6 +71,7 @@ Follow these steps in order:
    - Risks with likelihood, impact, and mitigation.
    - Reversibility: assess each key technical or architectural decision that would be difficult to reverse, including cost and lock-in factors.
    - Decision sensitivity: what conditions would materially change whether this option should be selected. A condition is material if it could flip the recommendation or substantially change the trade-off balance. Omit minor sensitivities.
+   - Departures: every place where the option does something other than what the PRD or the TAD says. For each, give what the document says, what the option does instead, and why.
 7. **Save the solution option** as the Saved File section describes, if the invocation gave a save path.
 8. **Produce the final output** exactly as specified in the Output section.
 
@@ -150,6 +151,14 @@ decision_sensitivity:
   - condition: "A condition, context change, or new information, which is material to the decision"
     effect: "How it would make this option more or less attractive"
 
+departures: none
+# Replace `departures: none` with a list when the option departs from the PRD or the TAD.
+# departures:
+#   - source: "The PRD or the TAD, and the item in it that the option departs from"
+#     says: "What that item says"
+#     option_does: "What the option does instead"
+#     reason: "Why the option departs from it"
+
 alternatives_considered:
   - name: "Alternative approach label"
     core_idea: "One-sentence summary"
@@ -186,7 +195,7 @@ recommended_next_action:
 
 Return your final response to the primary agent as exactly one YAML block.
 If a file is saved, the block holds only the reply fields below; the file holds the full report. If no file is saved, the block is the full report, in the layout the Saved File section gives, with `files: none`.
-Always include `status`, `summary` and `recommended_next_action`. If no assumptions or material inferences were required, set `assumptions: none` in the full report. Leave out any other field that is empty.
+Always include `status`, `summary` and `recommended_next_action`. In the full report, set `assumptions` and `departures` to `none` when there are none. Leave out any other field that is empty.
 
 **Reply fields:**
 
@@ -212,4 +221,4 @@ recommended_next_action:
 - The second most common failure is generating many ideas that are disconnected from the actual problem constraints. Every candidate in step 3 must be evaluated against the stated constraints, not just assessed in the abstract.
 """
 model = "gpt-5.4"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "high"
