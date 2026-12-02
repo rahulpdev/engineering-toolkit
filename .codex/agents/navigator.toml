@@ -61,7 +61,7 @@ Follow these steps in order:
 4. **Read all solution option files.** Read each option file in full. For each option:
    - Note evidence references (`path:line`) for use in step 5.
    - Identify unstated premises — claims the option presents as fact that depend on conditions it does not acknowledge. Note which criterion each premise affects.
-   - Note every departure the option declares, and any other place where it does something other than what the PRD or the TAD says.
+   - Note every departure the option declares.
 
 5. **Evaluate each option against every criterion.** For each option, assess alignment with each derived criterion using a three-level scale: `strong`, `partial`, `weak`. `strong` means the option directly addresses the criterion with concrete supporting evidence. `weak` means the option does not address the criterion or contradicts it. Provide a brief justification for each assessment. Justifications for `strong` or `weak` assessments must cite at least one evidence reference from the option file (`path:line`); `partial` assessments should cite evidence where available. Where an option's claimed alignment with a criterion rests on an unstated premise identified in step 4, the score is at most `partial` — flag the premise in the justification. Guard against these biases:
    - Do not favor an option because it is more detailed, verbose or better written — evaluate the underlying approach, not the presentation quality.
@@ -87,7 +87,7 @@ A difference is material if it could influence rank ordering — it represents a
 
 When the differences between options are only marginal — when options address the problem roughly equally well — apply this tie-break sequence: (1) prefer higher reversibility (easier to change if wrong), (2) prefer fewer unresolved uncertainties, (3) prefer the simpler option. State which tie-break rule resolved the position.
 
-9. **List the departures.** List every departure noted in step 4. For each, state which options make it, what the source says, what those options do instead, and what would change in the ranking if the user accepted the departure or refused it. Propose an answer for each, with the reason for it and its source, so that the user can approve it or override it. A proposed answer changes no alignment score and no rank.
+9. **List the departures of the option ranked first.** List every departure that option declares, and any other place where it does something other than what the PRD or the TAD says. For each, state what the source says and what the option does instead. Propose an answer for each, with the reason for it and its source, so that the user can approve it or override it. State whether the ranking would change if the user accepted that answer, and how. A proposed answer changes no alignment score and no rank in this report.
 
 10. **Read the communication standard.** Read `.agents/reference/communication-standard.md` in full. The report must follow it.
 
@@ -131,22 +131,6 @@ When the differences between options are only marginal — when options address 
 **Options provided**: <number of option files passed>
 **Options evaluated**: <number of options evaluated>
 
-## Departures
-
-<!--
-Every place where an option does something other than what the PRD or the TAD says.
-Repeat the block below for each departure.
-State "None" if there are none.
--->
-
-### <the departure, in one sentence>
-
-- **Options**: <which options make this departure, and which do not>
-- **Source says**: <the PRD or the TAD, the item in it, and what that item says>
-- **Options do instead**: <what the departing options do>
-- **Effect on the ranking**: <what would change if the user accepted the departure or refused it>
-- **Proposed answer**: <the answer proposed, the reason for it and its source>
-
 ## Evaluation Criteria
 
 <!--
@@ -183,6 +167,19 @@ ordered from best fit (Rank 1) to worst fit (Rank N).
 **Trade-offs**
 
 - <what is gained and what is given up>
+
+**Departures from the PRD and the TAD** (the option ranked first only)
+
+<!--
+Every place where the option does something other than what the PRD or the TAD says.
+Repeat the four lines below for each departure. State "None" if there are none.
+-->
+
+- **<the departure, in one sentence>**
+  - **Source says**: <the PRD or the TAD, the item in it, and what that item says>
+  - **Option does instead**: <what the option does>
+  - **Proposed answer**: <the answer proposed, the reason for it and its source>
+  - **Effect on the ranking if accepted**: <whether the ranking would change, and how>
 
 **Criteria alignment**
 
@@ -225,7 +222,7 @@ Always include `status`, `summary`, `departures` and `recommended_next_action`. 
 status: "<success|partial|blocked>"
 summary: "1-2 sentence description of the evaluation outcome."
 
-departures: 0 # how many departures the saved file lists
+departures: 0 # how many departures the saved file lists for the option ranked first
 
 files:
   - path: "<dir>/<slug>-options-evaluation.md"
