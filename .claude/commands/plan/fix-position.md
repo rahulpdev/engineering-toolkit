@@ -85,6 +85,8 @@ Follow these steps in order:
     - Define "done" in concrete terms.
     - For every requirement in scope, classify the expected outcome as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`. Items classified `out of scope` belong in the `Out of scope` bullet list, not in `Done means`.
     - Carry unresolved ambiguity visibly. Do not smooth over an open decision by silently picking one interpretation; name it as an open decision instead.
+    - Give every open decision a proposed answer, the reason for it and its source, so that the user can approve it or override it.
+    - Keep a proposed answer under `Open decisions` until the user approves it. Do not record it as settled, and do not build it into `Done means`.
     - When the definition is re-issued after new decisions, rebuild it by repeating Steps 1 to 10 and re-run Step 6 on the result rather than patching the previous text.
 11. Save the definition.
     - Write the clean replacement problem definition from Step 10 as the Saved File section describes, creating the folder if it does not exist.
@@ -131,7 +133,7 @@ Lay out the clean replacement problem definition from Step 10 in these parts, in
 - `Settled decisions and constraints`: short bullet list of rulings that bind any solution, or `None`
 - `Reference files`: short bullet list of repository paths a solution must honour, one path per bullet with no description, or `None`
 - `Done means`: short bullet list; each item carries its outcome classification (`must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`)
-- `Open decisions`: short bullet list of decisions the user must resolve before acting on this definition, or `None`
+- `Open decisions`: short bullet list of decisions the user must resolve before acting on this definition, each with its proposed answer, the reason for it and its source, or `None`
 
 The saved file contains only the parts above. Explain a term inside the part where it first appears.
 
