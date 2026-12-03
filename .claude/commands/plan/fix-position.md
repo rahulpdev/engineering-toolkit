@@ -18,7 +18,7 @@ A problem definition is only clean when it can be acted on without inventing mis
 
 User comment from invocation: $ARGUMENTS
 
-This comment is optional. If present, treat it as the user's latest comment in the conversation before running the command.
+This comment is optional.
 
 ## Process (PROCESS)
 
@@ -45,11 +45,18 @@ Follow these steps in order:
 6. Assess the extracted problem definition against these standards.
    - **Problem slicing**: Is the problem narrowed to one specific piece of work worth building in this loop?
    - **Constraint articulation**: Are boundaries, assumptions, and non-goals explicit?
-   - **Outcome clarity**: Is "done" concrete enough to guide design choices? For every requirement the definition names, the expected outcome must be classified as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`, `out of scope`.
-   - **Scope and done alignment**: Every item in scope is reflected in "done"; every item in "done" is introduced in scope. Best-effort or warning-only items are named as such on both sides. A scope item with no "done" item is a fail on its own.
+   - **Outcome clarity**: Is "done" concrete enough to guide design choices? For every requirement the definition names, the expected outcome must be classified as one of:
+     - `must succeed`: the behaviour works as described every time.
+     - `may degrade`: a late, partial or weaker result is acceptable, within the limit described.
+     - `must warn`: the required result is that the user is told what the item describes; the item states whether the action goes ahead.
+     - `must fail`: the action is refused or stopped as described, and that refusal is the required result.
+     - `deferred`: the requirement belongs to this piece of work but is left for a later loop, and nothing in this loop checks it.
+     - `out of scope`: the requirement is not part of this piece of work.
+   - **Scope and done alignment**: Every item in scope is reflected in "done"; every item in "done" is introduced in scope. Items classified `may degrade` or `must warn` are named as such on both sides. A scope item with no "done" item is a fail on its own.
    - **Handoff safety**: Can whoever designs a solution use this definition without inventing product behaviour, acceptance thresholds, or failure semantics?
    - **Solution separation**: Are agreed implementation choices kept out of the problem statement and the "done" criteria, and recorded under settled decisions rather than dropped?
 7. Identify all definition gaps.
+   - Label each one `Definition gap`.
    - Include vague or overly broad framing.
    - Include any proposed solution that appears in the problem statement or the "done" criteria.
    - Include any settled decision from Step 3 that the definition neither records nor honours.
@@ -68,6 +75,7 @@ Follow these steps in order:
      - `Inference`
    - If an issue could fit more than one label, choose the label closest to its root cause.
 9. Decide the standards verdict.
+   - The verdict says whether the saved definition can be acted on. It follows from Step 4 and the gaps found in Step 7 alone, so a standard that fails in Step 6 changes it only through such a gap.
    - Use exactly one of these phrases:
      - `Meets required standards`
      - `Meets required standards, with open decisions named`
@@ -79,8 +87,8 @@ Follow these steps in order:
     - Present it as a proposal the user can accept or change, not as the end of the discussion.
     - State what is in scope and out of scope.
     - Keep solution language out of the problem statement and the "done" criteria.
-    - Record every settled decision from Step 3 that binds a solution, including agreed implementation choices and rulings a solution must not contradict, in its own section and at the level of the ruling.
-    - List the reference files a solution must honour, each by its path in this repository.
+    - Record every settled decision from Step 3 that binds a solution, including agreed implementation choices and rulings a solution must not contradict, in its own section. Word each one as the user decided it, and add no detail the user did not give.
+    - List the reference files, each by its path in this repository. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit.
     - Give this loop a single responsibility: one thing it must achieve.
     - Define "done" in concrete terms.
     - For every requirement in scope, classify the expected outcome as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`. Items classified `out of scope` belong in the `Out of scope` bullet list, not in `Done means`.
@@ -144,10 +152,10 @@ The saved file contains only the parts above. Explain a term inside the part whe
 Return a concise, easy-to-scan report:
 
 - **Status**: `Success`, or `Blocked` with the reason if the file could not be written.
-- **Verdict**: Use the exact phrase from Step 9.
+- **Verdict on the saved definition**: Use the exact phrase from Step 9.
 - **Extracted problem definition (as understood)**: 1-3 short sentences, or `No stable problem definition found.`
 - **Decision preservation check**: one short sentence confirming whether settled decisions from Step 3 were preserved during the assessment.
-- **Standards check**:
+- **Standards check on the extracted definition**:
   - `Problem slicing`: `Pass` or `Fail`, then one short sentence
   - `Constraint articulation`: `Pass` or `Fail`, then one short sentence
   - `Outcome clarity`: `Pass` or `Fail`, then one short sentence
@@ -157,7 +165,7 @@ Return a concise, easy-to-scan report:
 - **Issues**:
   - Use a numbered list.
   - For each item include: `Label`, `Issue`, `Evidence`, `Why it matters`.
-  - Use one primary label from this fixed set: `Weak reasoning`, `Unsupported claim`, `Missing evidence`, `Assumption`, `Inference`.
+  - Label a gap from Step 7 `Definition gap`. Give a reasoning issue from Step 8 one primary label from this fixed set: `Weak reasoning`, `Unsupported claim`, `Missing evidence`, `Assumption`, `Inference`.
   - If there are no gaps or reasoning issues, write `No material gaps or issues found.`
 - **Settled decisions used**: short bullet list of explicit decisions that affected the assessment, or `None found.`
 - **Saved definition**: the path of the file saved in Step 11.
@@ -165,6 +173,5 @@ Return a concise, easy-to-scan report:
 
 ## Notes
 
-- Use this command when a long conversation about a problem may have drifted, or started proposing solutions instead of defining the problem.
 - The filename this command writes is the single source of truth for the slug. Downstream chain commands write next to the problem definition, in `dirname(<problem-definition-path>)`, and take the slug from its filename by removing the `-problem-definition.md` ending.
 - The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the document review in Step 12 cannot run.
