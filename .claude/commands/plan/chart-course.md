@@ -1,5 +1,5 @@
 ---
-description: Spawn exactly one Navigator sub-agent to evaluate one problem definition against multiple solution option files, verify its saved report exists, and return only the requested human-readable handoff summary without post-processing.
+description: Spawn exactly one Navigator sub-agent to evaluate one problem definition against multiple solution option files, verify its two saved files exist, and return only the requested human-readable handoff summary without post-processing.
 argument-hint: <problem-definition-path> <solution-option-path>... (required - one problem definition file followed by two or more solution option files; paths must not contain spaces)
 allowed-tools: Agent, Bash(test:*), AskUserQuestion
 ---
@@ -65,18 +65,19 @@ Follow these steps in order:
    - Preserve the response as the source of truth for the handoff fields.
    - Do not rewrite, normalize, rank, summarize, or interpret any fields beyond the extraction required in Step 5.
 
-4. **Confirm the saved report exists.**
-   - From the Navigator response, identify the path of the saved file reported by the sub-agent.
-   - Use `test -s <file-path>` to confirm the saved file exists at the reported path and is non-empty.
-   - If no path is returned, or if the reported file is missing or empty, report that file confirmation failed in the output.
-   - Do not open, read, edit, move, rename, or rewrite the saved file.
+4. **Confirm the saved files exist.**
+   - From the Navigator response, identify the path of each saved file reported by the sub-agent: the evaluation report and the rulings file.
+   - Use `test -s <file-path>` on each path to confirm the file exists there and is non-empty.
+   - If a path is not returned, or if a reported file is missing or empty, report that confirmation of that file failed in the output.
+   - Do not open, read, edit, move, rename, or rewrite either saved file.
 
 5. **Extract only the allowed handoff fields.**
    - Extract the exact `status` value from the Navigator handoff report.
    - Extract the exact `summary` value from the Navigator handoff report.
    - Extract the exact `departures` value from the Navigator handoff report.
+   - Extract the exact `strengths` value from the Navigator handoff report.
    - Extract the exact `document_review.status` value from the Navigator handoff report.
-   - Extract the exact `document_review.findings_saved_at` value from the Navigator handoff report, if it is present.
+   - Extract the exact `document_review.findings_saved_at` paths from the Navigator handoff report, if they are present.
    - Record the exact `subagent_type` or `agent_type` value used in Step 2.
    - Do not include blockers, next actions, or any other Navigator handoff fields.
 
@@ -88,7 +89,7 @@ Follow these steps in order:
 
 - If you must make assumptions: list them explicitly and keep them minimal.
 - If blocked by missing info: stop and ask targeted questions.
-- If the Navigator response is malformed or lacks `status`, `summary`, `departures` or `document_review.status`, report the missing field and stop.
+- If the Navigator response is malformed or lacks `status`, `summary`, `departures`, `strengths` or `document_review.status`, report the missing field and stop.
 
 **Quality/Safety constraints**
 
@@ -105,15 +106,17 @@ Follow these steps in order:
 Return only this concise report:
 
 - **Sub-agent type invoked**: the exact `subagent_type` or `agent_type` value used.
-- **File confirmation**: confirmed `<file-path>` exists and is non-empty, or state that confirmation failed.
+- **Evaluation report**: confirmed `<file-path>` exists and is non-empty, or state that confirmation failed.
+- **Rulings file**: confirmed `<file-path>` exists and is non-empty, or state that confirmation failed.
 - **Sub-agent status**: the exact `status` field from the Navigator handoff report.
 - **Sub-agent summary**: the exact `summary` field from the Navigator handoff report.
 - **Departures to accept or refuse**: the exact `departures` field from the Navigator handoff report.
-- **Document review**: the exact `document_review.status` field from the Navigator handoff report, then the exact `document_review.findings_saved_at` path if the report gives one.
+- **Strengths to add or leave out**: the exact `strengths` field from the Navigator handoff report.
+- **Document review**: the exact `document_review.status` field from the Navigator handoff report, then the exact `document_review.findings_saved_at` paths if the report gives any.
 - **Next**: `Awaiting your explicit instruction before proceeding.`
 
 Do not add any additional sections, rankings, recommendations, or commentary.
 
 ## Notes
 
-- The Navigator sub-agent owns its own output contract. Any change to the saved file's location, filename, or format must be made in the Navigator definition, not here.
+- The Navigator sub-agent owns its own output contract. Any change to a saved file's location, filename, or format must be made in the Navigator definition, not here.
