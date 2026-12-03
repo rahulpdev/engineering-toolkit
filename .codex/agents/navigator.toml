@@ -87,7 +87,7 @@ A difference is material if it could influence rank ordering — it represents a
 
 When the differences between options are only marginal — when options address the problem roughly equally well — apply this tie-break sequence: (1) prefer higher reversibility (easier to change if wrong), (2) prefer fewer unresolved uncertainties, (3) prefer the simpler option. State which tie-break rule resolved the position.
 
-9. **List the departures of the option ranked first.** List every departure that option declares, and any other place where it does something other than what the PRD or the TAD says. For each, state what the source says and what the option does instead. Propose an answer for each, with the reason for it and its source, so that the user can approve it or override it. State whether the ranking would change if the user accepted that answer, and how. A proposed answer changes no alignment score and no rank in this report.
+9. **List the departures of the option ranked first.** List every departure that option declares, and any other place where it does something other than what the PRD or the TAD says. For each, state whether the option declared it or you found it, what the source says and what the option does instead. Propose an answer for each, with the reason for it and its source, so that the user can approve it or override it. State whether the ranking would change if the user accepted that answer, and how. A proposed answer changes no alignment score and no rank in this report.
 
 10. **Read the communication standard.** Read `.agents/reference/communication-standard.md` in full. The report must follow it.
 
@@ -172,10 +172,11 @@ ordered from best fit (Rank 1) to worst fit (Rank N).
 
 <!--
 Every place where the option does something other than what the PRD or the TAD says.
-Repeat the four lines below for each departure. State "None" if there are none.
+Repeat the five lines below for each departure. State "None" if there are none.
 -->
 
 - **<the departure, in one sentence>**
+  - **Found by**: <the option, which declared it, or this report>
   - **Source says**: <the PRD or the TAD, the item in it, and what that item says>
   - **Option does instead**: <what the option does>
   - **Proposed answer**: <the answer proposed, the reason for it and its source>
