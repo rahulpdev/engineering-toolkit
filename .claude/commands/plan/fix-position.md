@@ -1,7 +1,7 @@
 ---
 description: Review the conversation, state the current problem definition, check it against required standards, report the gaps found and a verdict, save a cleaner replacement definition that records settled decisions and names any open decisions.
-argument-hint: [comment] (optional - free-form user comment to include as current-turn context)
-allowed-tools: Read, Write, Edit, Agent, Bash(mkdir:*), AskUserQuestion
+argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the PRD and the TAD, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
+allowed-tools: Read, Write, Edit, Agent, Bash(mkdir:*), Bash(test:*), AskUserQuestion
 ---
 
 # /fix-position: Fix The Problem Definition
@@ -16,16 +16,17 @@ A problem definition is only clean when it can be acted on without inventing mis
 
 ## Input (INPUT)
 
-User comment from invocation: $ARGUMENTS
+Arguments from invocation: $ARGUMENTS
 
-This comment is optional.
+Both parts are optional: the paths of files to read, then a free-form comment. Each leading argument that is an existing file, checked with `test -s`, is a file to read, and the rest is the comment.
 
 ## Process (PROCESS)
 
 Follow these steps in order:
 
-1. Incorporate invocation comment.
-   - If `$ARGUMENTS` is present, treat it as the user's latest comment for this assessment.
+1. Incorporate the invocation arguments.
+   - If files were passed, read each in full.
+   - If a comment is present, treat it as the user's latest comment for this assessment.
    - Do not let it override earlier settled decisions unless it clearly reverses or reopens them.
 2. Read the full conversation so far from the first turn to the latest turn.
    - Track explicit statements and strong implicit signals about the goal, scope, constraints, non-goals, success criteria, assumptions, proposed solutions, and settled decisions.
@@ -88,7 +89,7 @@ Follow these steps in order:
     - State what is in scope and out of scope.
     - Keep solution language out of the problem statement and the "done" criteria.
     - Record every settled decision from Step 3 that binds a solution, including agreed implementation choices and rulings a solution must not contradict, in its own section. Word each one as the user decided it, and add no detail the user did not give.
-    - List the reference files, each by its path in this repository. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit.
+    - List the reference files, each by its path in this repository. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit. A file passed on invocation is a reference file.
     - Give this loop a single responsibility: one thing it must achieve.
     - Define "done" in concrete terms.
     - For every requirement in scope, classify the expected outcome as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`. Items classified `out of scope` belong in the `Out of scope` bullet list, not in `Done means`.
@@ -169,6 +170,7 @@ Return a concise, easy-to-scan report:
   - If there are no gaps or reasoning issues, write `No material gaps or issues found.`
 - **Settled decisions used**: short bullet list of explicit decisions that affected the assessment, or `None found.`
 - **Saved definition**: the path of the file saved in Step 11.
+- **PRD and TAD**: only when the saved `Reference files` list lacks either one, say which is missing and that passing both paths on invocation adds them.
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
 
 ## Notes
