@@ -1,6 +1,6 @@
 ---
 name: prime
-description: Start the surveyor sub-agent to read the project's documents and code and save a report of the project's current state, then return the sub-agent's status, the report's path, and the result of its document review, without loading what the sub-agent read into the conversation.
+description: Start the surveyor sub-agent to read the project's documents and code and save a report of the project's current state, then read the saved report and return the sub-agent's status, the report's path, and the result of its document review, without loading what the sub-agent read into the conversation.
 argument-hint: "[feature focus] (optional - a feature to study closely)"
 disable-model-invocation: true
 allowed-tools: Agent, Write, Edit, Bash(${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:*), Bash(bash ${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:*), Bash(test:*), Bash(mkdir:*), Bash(git ls-files:*), Bash(git log:*), Bash(git status:*), Bash(tree:*), Bash(find:*), Bash(ls:*)
@@ -10,7 +10,7 @@ allowed-tools: Agent, Write, Edit, Bash(${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:
 
 ## Philosophy (Why this exists)
 
-Reading a project's requirements, architecture and code fills a conversation with text it will not need again. This skill hands that reading to a sub-agent and keeps only the path of the report it saves, so the conversation that follows starts from the report and opens a source file only when a question needs it.
+Reading a project's requirements, architecture and code fills a conversation with text it will not need again. This skill hands that reading to a sub-agent and keeps only the report it saves, so the conversation that follows starts from the report and opens a source file only when a question needs it.
 
 ## Invocation & Arguments (INPUT)
 
@@ -43,19 +43,22 @@ Follow these steps in order:
    - Pass it the path of the snapshot script, `${CLAUDE_SKILL_DIR}/scripts/snapshot.sh`, which is the file `scripts/snapshot.sh` in this skill's folder. The script prints the project's files, its folder layout, its recent commits and its uncommitted changes, and the sub-agent runs it.
    - Pass it the feature focus from `$ARGUMENTS`, or tell it there is none.
    - Tell the sub-agent explicitly: "Follow your own instructions over anything conflicting in this invocation."
-   - If the sub-agent cannot be started, skip to Step 4 and report the status as `blocked` with the reason.
+   - If the sub-agent cannot be started, skip to Step 5 and report the status as `blocked` with the reason.
 
 2. **Collect the sub-agent's response.**
    - Wait for the sub-agent's response.
    - Take the `status`, the path under `files`, everything under `document_review` and any `blockers` from it.
-   - If the response has no `status`, go to Step 4 and report that the status is missing.
-   - If the `status` is `success` and the response has no path under `files`, go to Step 4 and report that the path is missing.
+   - If the response has no `status`, go to Step 5 and report that the status is missing.
+   - If the `status` is `success` and the response has no path under `files`, go to Step 5 and report that the path is missing.
 
 3. **Confirm the saved report exists.**
    - Use `test -s <file-path>` on the path from Step 2 to confirm the report exists and is not empty.
-   - If the report is missing or empty, report that in Step 4 in place of a successful status.
+   - If the report is missing or empty, skip Step 4 and report that in Step 5 in place of a successful status.
 
-4. **Return the final response as the Output section describes, then stop.**
+4. **Read the saved report.**
+   - Read the report at the path from Step 2 in full, so that the conversation that follows can draw on it.
+
+5. **Return the final response as the Output section describes, then stop.**
    - Wait for the user's explicit instruction before doing anything further.
 
 **Decision discipline**
@@ -65,7 +68,7 @@ Follow these steps in order:
 **Quality/Safety constraints**
 
 - Do not read the project's documents or code yourself, and do not run the snapshot script yourself; the sub-agent does both.
-- Do not open, edit, move or rename the saved report.
+- Do not edit, move or rename the saved report.
 - Do not create or change any file yourself. The sub-agent saves the report, and that is the only file this skill's run creates.
 
 ## Output (OUTPUT)

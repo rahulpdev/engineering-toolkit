@@ -1,7 +1,7 @@
 ---
-description: Infer the active prioritisation lens from the PRD, TAD, any architecture guide supplied, and recent feat/fix commits, then recommend the next feature build and one alternate with the decision frame fully disclosed, save the report, and have the document-reviewer sub-agent read the saved report and correct its wording.
-argument-hint: <prd-path> <tad-path> [architecture-guide-path] (required - the PRD and the TAD; optional - an architecture guide, such as a vertical-slice architecture guide; paths must not contain spaces)
-allowed-tools: Read, Write, Edit, Glob, Agent, Bash(test:*), Bash(mkdir:*), Bash(date:*), Bash(git log:*), AskUserQuestion
+description: Infer the active prioritisation lens from the PRD, TAD, any architecture guide or project state report supplied, and recent feat/fix commits, then recommend the next feature build and one alternate with the decision frame fully disclosed, save the report, and have the document-reviewer sub-agent read the saved report and correct its wording.
+argument-hint: <prd-path> <tad-path> [file-path...] (required - the PRD and the TAD; optional - further files to read, such as an architecture guide or the latest project state report in `docs/reviews/`; paths must not contain spaces)
+allowed-tools: Read, Write, Edit, Agent, Bash(test:*), Bash(mkdir:*), Bash(date:*), Bash(git log:*), AskUserQuestion
 ---
 
 # /set-heading: Set The Feature Heading
@@ -16,6 +16,7 @@ Feature recommendations are never neutral: they answer an implicit question abou
 
 - `/plan:set-heading docs/PRD.md docs/TAD.md`
 - `/plan:set-heading docs/PRD.md docs/TAD.md .agents/reference/vertical-slice-architecture-setup-guide.md`
+- `/plan:set-heading docs/PRD.md docs/TAD.md docs/reviews/prime-2026-03-30-143022.md`
 
 **Arguments received**
 
@@ -28,8 +29,8 @@ Feature recommendations are never neutral: they answer an implicit question abou
 **Argument contract**
 
 - Required args: `$ARGUMENTS` -- whitespace-separated file paths, in this order: the PRD, then the TAD.
-- Optional args: a third path to an architecture guide.
-- Defaults: None. Without a third path, architecture constraints are drawn from the TAD and the codebase.
+- Optional args: any further paths, each a file to read: an architecture guide, a project state report from `docs/reviews/`, or both.
+- Defaults: None. Without an architecture guide, architecture constraints are drawn from the TAD and the codebase. Without a project state report, passed or already in the conversation, what is already built is taken from the codebase.
 - Validation rules: each supplied path must be an existing, non-empty file.
 
 **If arguments are missing/invalid**
@@ -41,9 +42,10 @@ Feature recommendations are never neutral: they answer an implicit question abou
 Follow these steps in order:
 
 1. **Validate the arguments.**
-   - Split `$ARGUMENTS` on whitespace. The first path is the PRD, the second the TAD, and the optional third an architecture guide.
+   - Split `$ARGUMENTS` on whitespace. The first path is the PRD, the second the TAD, and each further path a file to read.
    - If fewer than two paths are present, stop and ask for the PRD and TAD paths.
    - Run `test -s <path>` on each supplied path. If any is missing or empty, stop and ask for the correct location before proceeding.
+   - Read each further file in full.
 
 2. **Run the recent-work agent.**
    - Spawn exactly one sub-agent with `subagent_type|agent_type: "general-purpose"`.
@@ -85,7 +87,7 @@ Follow these steps in order:
 5. **Assess architecture feasibility context.**
    - Identify the architecture constraints that materially affect what can count as a valid next feature build under the selected decision dimensions. Take them from the architecture guide when one was supplied, otherwise from the TAD and the codebase.
    - Use the PRD, TAD, the architecture guide when supplied, and recent commit pattern to understand viable feature-slice boundaries.
-   - Read the latest report saved by `/prime`, the newest `docs/reviews/prime-*.md`, for which features and components are already built. If there is none, take that from the codebase.
+   - Take which features and components are already built from the project state report in `docs/reviews/`, when one was passed or is already in the conversation. Otherwise take that from the codebase.
 
 6. **Evaluate and recommend the next feature build and one alternate.**
    - Evaluate what to build next from the PRD/TAD using the selected 2-3 decision dimensions from Step 4 as the prioritisation criteria.
@@ -136,7 +138,7 @@ Follow these steps in order:
 - Do not edit or create any file other than the report file.
 - Stage nothing and commit nothing.
 - Do not produce an implementation plan or task execution checklist.
-- Do not mention invocation prerequisites or prior commands.
+- Do not mention invocation prerequisites or prior commands in the saved report.
 - Do not invent PRD/TAD evidence; distinguish evidence from interpretation.
 - Do not recommend horizontal infrastructure work unless it is required to make the vertical slice testable.
 
@@ -193,6 +195,7 @@ Return a concise summary, and repeat nothing that is in the file:
 - **File**: the path of the saved report, on its own line.
 - **Slug**: the slug used, then this reminder: `The slug is yours to choose. Name the slug you want in the conversation before you first run /plan:fix-position, or it will choose one for you. Rename this report to match if the two differ.`
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
+- **Project state report**: only when no project state report from `docs/reviews/` was passed or was already in the conversation. Say that what is already built was worked out from the code alone, and that passing the report's path on invocation adds it.
 
 ## Notes
 

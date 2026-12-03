@@ -1,6 +1,6 @@
 ---
 description: Review the conversation, state the current problem definition, check it against required standards, report the gaps found and a verdict, save a cleaner replacement definition that records settled decisions and names any open decisions.
-argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the PRD and the TAD, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
+argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the PRD, the TAD and the latest prime report, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
 allowed-tools: Read, Write, Edit, Agent, Bash(mkdir:*), Bash(test:*), AskUserQuestion
 ---
 
@@ -89,7 +89,7 @@ Follow these steps in order:
     - State what is in scope and out of scope.
     - Keep solution language out of the problem statement and the "done" criteria.
     - Record every settled decision from Step 3 that binds a solution, including agreed implementation choices and rulings a solution must not contradict, in its own section. Word each one as the user decided it, and add no detail the user did not give.
-    - List the reference files, each by its path in this repository. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit. A file passed on invocation is a reference file.
+    - List the reference files, each by its path in this repository. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit. A file passed on invocation is a reference file, unless it sits in `docs/reviews/` or `docs/options/`. Read such a file for context and do not list it.
     - Give this loop a single responsibility: one thing it must achieve.
     - Define "done" in concrete terms.
     - For every requirement in scope, classify the expected outcome as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`. Items classified `out of scope` belong in the `Out of scope` bullet list, not in `Done means`.
