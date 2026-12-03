@@ -50,7 +50,8 @@ Follow these steps in order:
 
 2. **Read the plan in full.**
    - Read the plan source from top to bottom.
-   - Extract the Problem Statement, User Story, Solution Statement, Feature Description, Feature Metadata, Task list, Test list, Acceptance Criteria, Validation Commands, Confidence Score, and any NOTES entries recording finding classes the author has considered and rejected on prior cycles.
+   - Extract the Problem Statement, User Story, Solution Statement, Feature Description, Feature Metadata, Task list, Test list, Acceptance Criteria, Validation Commands, and Confidence Score.
+   - Read the fix log, the file in which each `/plan:plan-review-fix` pass records what it applied and what it declined, if it exists: `$DIR/plan-fix-log.yaml` under Archon, `docs/reviews/<plan-name>-plan-fix-log.yaml` otherwise. Note every finding class it records as declined on a prior cycle.
    - Track every claim, cited file, cited symbol (the name of a function, class or constant), cited API field (a field in the reply an outside service sends; a service's API is the set of requests it answers), cited CLI flag (an option typed after a command's name at the command line, the CLI), cited line number, cited task number, and cited test name.
 
 3. **Verify cited references against the codebase.**
@@ -69,7 +70,7 @@ Follow these steps in order:
 5. **Review the plan against every category defined below.**
    - Produce findings in each category listed below. State `no findings` explicitly for any category with zero findings. Silence is not coverage.
    - For every finding, state the affected behaviour or claim concretely; do not speculate broadly.
-   - If the plan's NOTES rejection log records this finding class as considered and rejected on a prior cycle, either name what has changed since that rejection OR acknowledge the prior rejection in the finding itself. Do not silently raise the same class of finding again.
+   - If the fix log records this finding class as declined on a prior cycle, either name what has changed since that rejection OR acknowledge the prior rejection in the finding itself. Do not silently raise the same class of finding again.
    - Tag each finding as **[material]** (requires plan changes) or **[cosmetic]** (only the plan's wording is off, or less exact than it should be).
    - For every finding, propose a cure AND audit it against the plan's stated Problem Statement and User Story.
    - **Removal-first cure discipline.** Before proposing an additive cure (new test, new rule, new validator that rejects input that is not valid, new guard that refuses a dangerous action before it runs), explicitly consider whether _removing_ the thing the finding attaches to resolves the finding. If removal resolves the finding without cost to the Problem Statement, the removal cure is the correct one; additive cures require justification for why removal was rejected. Record the removal-consideration outcome on every finding. Rationale: additive cures pile up extra checks and rules around a weakness in the design underneath; removal cures get rid of the weakness. Without this discipline the repeated rounds of review and fixing reliably compound over-specification rather than resolving it.
@@ -217,5 +218,5 @@ Beyond the items above, repeat nothing that is in the review file.
 - Use this command after `/plan:plan-feature`, the command that writes the feature plan, and before implementation.
 - The review file is the lasting record; the handoff only says where the file is and gives the verdict.
 - A `PASS` verdict means zero material findings, not zero findings: cosmetic findings are acceptable.
-- Re-review cycles overwrite the review file in place; the record carried from one cycle to the next (rejection log, decisions) lives in the plan's NOTES section, not here.
+- Re-review cycles overwrite the review file in place; the record carried from one cycle to the next (fixes applied, findings declined) lives in the fix log, not here.
 - The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the wording check in Step 9 cannot run.
