@@ -1,4 +1,4 @@
-# Claude Code Output Styles — Reference
+# Claude Code Output Styles: Reference
 
 ## Badges
 
@@ -16,11 +16,11 @@ This folder contains Claude Code output styles: Markdown files with YAML frontma
 - Frontmatter that names each style and states whether the coding instructions stay in force
 - Plain Markdown bodies that can be edited like any other prompt
 
-## Documents
+## Output styles
 
 Each item below is an output style in this folder.
 
-- [`project-ideator.md`](project-ideator.md): **Project Ideator** — turns a vague software idea into one Objective with three to five measurable Key Results. It questions the idea in rounds across problem, value, scope and risk, explains likely technical blockers in plain English, keeps an assumption ledger and a decision log, saves the final OKR package for the blueprint drafting step, has the document-reviewer sub-agent read it, and delivers the same package in one Markdown block. Drops Claude Code's coding instructions (`keep-coding-instructions: false`).
+- [`project-ideator.md`](project-ideator.md): **Project Ideator**: turns a vague software idea into one Objective with three to five measurable Key Results. It questions the idea in rounds across problem, value, scope and risk, explains likely technical blockers in plain English, keeps an assumption ledger and a decision log, saves the final OKR package for the blueprint drafting step, has the document-reviewer sub-agent read it, and delivers the same package in one Markdown block. Drops Claude Code's coding instructions (`keep-coding-instructions: false`).
 
 ## Maintenance
 

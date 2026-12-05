@@ -1,4 +1,4 @@
-# Templates — Reference
+# Templates: Reference
 
 ## Badges
 
@@ -17,17 +17,17 @@ This folder holds the documents a new project is started from, and the two templ
 - README and `CLAUDE.md` templates that divide descriptive from normative content so the two never restate each other
 - Two generation templates that give every slash command and sub-agent the same shape
 
-## Documents
+## Templates
 
 Each item below is a file in this folder. The project documents come first, in the order a project uses them, followed by the two generation templates.
 
-- [`idea_template.md`](idea_template.md): **OKR idea intake** — twenty-three questions that capture a new idea's problem, users, outcomes, scope, constraints, risks and focus before any planning.
-- [`template_software_blueprint.md`](template_software_blueprint.md): **Software project blueprint** — Sections 1-4 define context, requirements, scope and exclusions as question-and-answer prompts; Section 5 is the agency's own questions, NFRs and risk register; Sections 6-10 instruct Product Management and Engineering on writing the PRD and TAD. Blueprint wording is intent unless marked **Deliberate**.
-- [`workflow_blueprint.md`](workflow_blueprint.md): **n8n workflow blueprint** — the same kickoff shape for an n8n automation: triggers, inputs, steps, outputs, external services, edge cases, a Mermaid diagram, NFRs and a question log.
-- [`template_readme.md`](template_readme.md): **README template** — the section order, headings, formatting and voice of an application's `README.md`, for every kind of project; descriptive only, pointing to `CLAUDE.md` for commands and conventions. Its stack-specific parts are stack blocks filled from the setup specification's appendix, and a section with no equivalent for a stack keeps a "Not applicable" line. Its API samples are placeholders to replace.
-- [`template_claude_md.md`](template_claude_md.md): **CLAUDE.md template** — the application's global rules for coding agents, for every kind of project: principles, stack, architecture, code style, logging, testing, error handling, development commands, communication standard and agent instructions. Its stack-specific parts, including the fixed code examples, are stack blocks filled from the setup specification's appendix; real code is pointed to through the reference table in Section 8, never copied.
-- [`custom_command_template.md`](custom_command_template.md): **Slash-command template** — the copy/paste template every command is generated from, with instructions to the creating agent on argument handling and process-step writing. It also tells the creating agent how to describe a file the command saves, when that file gets a document review, and how to choose between a human-readable report and a structured agent handoff for the final response.
-- [`subagent_template.md`](subagent_template.md): **Sub-agent template** — the template every sub-agent is generated from, with three decisions resolved before writing (invocation mode, handoff mode, saved file mode) and a YAML handoff schema the primary agent acts on.
+- [`idea_template.md`](idea_template.md): **OKR idea intake**: twenty-three questions that capture a new idea's problem, users, outcomes, scope, constraints, risks and focus before any planning.
+- [`template_software_blueprint.md`](template_software_blueprint.md): **Software project blueprint**: Sections 1-4 define context, requirements, scope and exclusions as question-and-answer prompts; Section 5 is the agency's own questions, NFRs and risk register; Sections 6-10 instruct Product Management and Engineering on writing the PRD and TAD. Blueprint wording is intent unless marked **Deliberate**.
+- [`workflow_blueprint.md`](workflow_blueprint.md): **n8n workflow blueprint**: the same kickoff shape for an n8n automation: triggers, inputs, steps, outputs, external services, edge cases, a Mermaid diagram, NFRs and a question log.
+- [`template_readme.md`](template_readme.md): **README template**: the section order, headings, formatting and voice of an application's `README.md`, for every kind of project; descriptive only, pointing to `CLAUDE.md` for commands and conventions. Its stack-specific parts are stack blocks filled from the setup specification's appendix, and a section with no equivalent for a stack keeps a "Not applicable" line. Its API samples are placeholders to replace.
+- [`template_claude_md.md`](template_claude_md.md): **CLAUDE.md template**: the application's global rules for coding agents, for every kind of project: principles, stack, architecture, code style, logging, testing, error handling, development commands, communication standard and agent instructions. Its stack-specific parts, including the fixed code examples, are stack blocks filled from the setup specification's appendix; real code is pointed to through the reference table in Section 8, never copied.
+- [`custom_command_template.md`](custom_command_template.md): **Slash-command template**: the copy/paste template every command is generated from, with instructions to the creating agent on argument handling and process-step writing. It also tells the creating agent how to describe a file the command saves, when the document-reviewer sub-agent checks that file's wording, and how to choose between a human-readable report and a structured agent handoff for the final response.
+- [`subagent_template.md`](subagent_template.md): **Sub-agent template**: the template every sub-agent is generated from, with three decisions resolved before writing (invocation mode, handoff mode, saved file mode) and a YAML handoff schema the primary agent acts on.
 
 ## Maintenance
 

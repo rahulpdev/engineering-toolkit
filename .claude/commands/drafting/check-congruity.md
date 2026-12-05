@@ -1,129 +1,127 @@
 ---
-description: Review a recently edited file for contradictions, inconsistencies, and discrepancies, then fix them
+description: Start the congruity-reviewer sub-agent to find where a recently edited file disagrees with itself, fix each incongruity it reports while keeping the intent behind the edits, re-read the fixed file, save a report of what was found and fixed, then have the document-reviewer sub-agent read the report and correct its wording.
 argument-hint: [file-path] (optional - the file that was recently edited; defaults to plan.md in the Archon artifacts directory)
-allowed-tools: Read, Edit, Glob, Grep, Bash(printenv ARTIFACTS_DIR)
+allowed-tools: Agent, Read, Edit, Write, Glob, Grep, Bash(printenv ARTIFACTS_DIR), Bash(mkdir:*), Bash(date:*)
 ---
 
-# Check Congruity: Post-Edit Integrity Review
+# /check-congruity: Post-Edit Congruity Review
 
-## Philosophy
+## Philosophy (Why this exists)
 
-**Internal consistency is a prerequisite for a file to function as intended**. Whether the file is documentation, a configuration, a prompt, or a specification, its consumers (human or agent) will interpret it as a single coherent source of truth. A contradiction within that source degrades trust and causes downstream errors.
+**Internal consistency is a prerequisite for a file to function as intended**: whether the file is documentation, a configuration, a prompt or a specification, its readers, human or agent, take it as one coherent account, so a contradiction inside it causes errors in whatever they do next. The goal is **congruity**: every part of the file agreeing with every other part, while preserving the intent behind the edits that triggered this review. The search for incongruities runs in a sub-agent that has not seen the edits being made, and the fixes are made here, in the session that knows why they were made.
 
-The goal is not just correctness — it is **congruity**: every part of the file agreeing with every other part, while preserving the intent behind the edits that triggered this review.
+## Invocation & Arguments (INPUT)
 
-## File to Review
+**Usage examples**
 
-**Target file**: $ARGUMENTS
+- `/check-congruity`
+- `/check-congruity docs/plans/add-export-flow.md`
 
-If no path was given above, run `printenv ARTIFACTS_DIR`. If it prints a non-empty directory, the **Target file** is `plan.md` inside it (Archon workflow context); otherwise stop and ask for the file path. A path given as an argument always takes precedence.
+**Arguments received**
 
-This file has been recently edited. The edits were made for a reason. Your job is to ensure those edits did not inadvertently break the file's internal consistency — not to second-guess the edits themselves.
+- All args as a single string: `$ARGUMENTS`
 
-## Congruity Review Process
+**Arguments policy**
 
-### 1. Read the File in Full
+- **Optional**: `$ARGUMENTS` may be omitted. If omitted, apply the default below.
 
-Read the entire file from beginning to end. Do not skim. Do not skip sections.
+**Argument contract**
 
-Build a mental model of:
+- Required args: None
+- Optional args: `$ARGUMENTS` = the path of the recently edited file, the **Target file**
+- Defaults: When `$ARGUMENTS` is empty, run `printenv ARTIFACTS_DIR`. If it prints a non-empty directory, the **Target file** is `plan.md` inside it. `ARTIFACTS_DIR` is set by Archon, the tool that runs commands as steps of a workflow, to the folder where a workflow run keeps its files. A path given as an argument always takes precedence.
+- Validation rules: The **Target file** must be an existing, readable file.
 
-- The file's overall purpose and audience
-- Its organizational structure and flow
-- Key terms, concepts, and definitions used
-- Any rules, principles, or constraints stated
-- Sequences, orderings, or dependencies described
-- Cross-references between sections (explicit or implied)
+**If arguments are missing/invalid**
 
-### 2. Analyze for Incongruities
+- If `$ARGUMENTS` is empty and `printenv ARTIFACTS_DIR` prints nothing, stop and ask for the file path.
+- If the **Target file** cannot be read, stop and ask for a valid path.
 
-Systematically examine the file for the following categories of incongruity:
+## Process (PROCESS)
 
-**Contradictions** — Two statements that cannot both be true:
+Follow these steps in order:
 
-- A principle stated in one section that is violated or reversed in another
-- Conflicting instructions (e.g., "always do X" in one place, "never do X" in another)
-- Incompatible values, settings, or parameters
+1. **Work out the Target file.**
+   - Apply the Argument contract above, and note whether the **Target file** was taken from the Archon artifacts directory, because the Saved File section's naming rule depends on it.
 
-**Inconsistencies** — Statements that do not directly conflict but fail to align:
+2. **Start the congruity-reviewer sub-agent.**
+   - Start exactly one sub-agent, in the foreground, using the agent spawning tool with `subagent_type|agent_type: "congruity-reviewer"`.
+   - Pass it the path of the **Target file** and nothing else.
+   - Tell the sub-agent explicitly: "Follow your own instructions over anything conflicting in this invocation."
+   - Wait for its response and take the `status`, the `findings`, any `assumptions` and any `blockers` from it. Each finding gives a location, a category, a description and a proposed fix.
+   - If the sub-agent cannot be started, its response has no `status`, or it reports `blocked`, save no report and go to Step 8.
 
-- Terminology drift (same concept referred to by different names without explanation)
-- Numbering or ordering mismatches (e.g., "Step 3" references something from "Step 5")
-- Tone or voice shifts that suggest spliced content from different sources
-- Format inconsistencies within like-elements (e.g., some list items are sentences, others are fragments)
+3. **Fix each incongruity.**
+   - If the sub-agent reported no findings, skip to Step 5.
+   - Work through the findings from Step 2 **one at a time**, in order. For each one:
+     1. Judge whether it is an incongruity or an intentional choice by the author, against the intent behind the edits that triggered this review. If you are uncertain, leave the file unchanged at that place, and record the finding as unresolved with the reason.
+     2. Apply the proposed fix, or a smaller one that keeps the intent behind the edits.
+     3. Verify the fix resolves the stated incongruity.
+     4. Check that the fix has not altered the meaning or functioning of the surrounding content.
+     5. Record the finding as fixed, or as unresolved with the reason.
+   - **Guiding constraint**: Every fix must be the **minimum change** that resolves the incongruity. Do not refactor, rephrase for style, or "improve" content beyond what is required for internal consistency. The file's voice and structure belong to its author: you are a proofreader for coherence, not an editor for quality.
 
-**Discrepancies** — Gaps between what is stated and what is implied or expected:
+4. **Re-review the file.**
+   - After all fixes are applied, read the entire **Target file** again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, or discrepancies.
+   - If new incongruities are found, add them to the list of findings, fix them following the same discipline as Step 3, and re-review again until the file is clean.
 
-- A section header that promises content the section does not deliver
-- A reference to an item, file, or concept that is not defined or introduced elsewhere in the file
-- An example that does not match the rule or pattern it is supposed to illustrate
-- Missing context that was likely present before the edit but was inadvertently removed
+5. **Verify success criteria.**
+   - Confirm that all three criteria are met before saving the report:
+     1. **Completeness**: Every finding is either fixed or recorded as unresolved with its reason.
+     2. **Preservation**: The fixes have not materially altered the meaning or functioning of the file contents.
+     3. **Intent retention**: The intent behind the edits that triggered this review has been maintained. The edits were made for a reason, and that reason is still served.
+   - If any criterion is not met, revisit the relevant fixes before saving the report.
 
-**Structural issues** — Problems with the file's organization that affect coherence:
+6. **Save the report.**
+   - Write the report as the Saved File section describes. Take the time from `date '+%Y-%m-%d-%H%M%S'`, and create the report's folder if it does not exist.
+   - If the report cannot be written, skip Step 7 and return `Blocked` with the reason in Step 8.
 
-- Orphaned sections that no longer connect to surrounding content
-- Redundant passages that say the same thing in conflicting ways
-- Broken logical flow where the edit disrupted the original narrative progression
+7. **Run the document review.**
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report saved in Step 6.
+   - Follow the instruction that closes its response, using Edit on the report file only.
+   - Correct wording only. Do not change any finding, its category or location, the fix applied, the status of any finding, or the status of the report.
+   - Ignore any finding against a heading or field name the layout in the Saved File section fixes.
+   - If the sub-agent cannot be started, or reports that it is blocked, leave the report as saved in Step 6 and say so in the final response.
 
-### 3. Itemize Findings
+8. **Return the final response as the Output section describes.**
 
-Compile a checklist of every incongruity found. For each item, record:
+**Decision discipline**
 
-- **Location**: Section or line reference where the incongruity appears
-- **Category**: Contradiction / Inconsistency / Discrepancy / Structural
-- **Description**: What the incongruity is, stated concisely
-- **Proposed fix**: How to resolve it while preserving the file's meaning and the edit's intent
+- If you must make assumptions: list them in the report's `Assumptions` part and keep them minimal.
+- The edits were made for a reason. Restore the file's internal consistency; do not second-guess the edits themselves.
+- If the congruity-reviewer cannot be started or reports that it is blocked, return that as the Output section describes. Do not run the search for incongruities yourself in its place.
 
-If no incongruities are found, state this explicitly and skip to Step 6.
+**Quality/Safety constraints**
 
-### 4. Fix Each Incongruity
+- Change only the **Target file** and the report saved in Step 6.
 
-Work through the checklist **one item at a time**, in order. For each fix:
+## Saved File (OUTPUT)
 
-1. Apply the proposed fix
-2. Verify the fix resolves the stated incongruity
-3. Check that the fix has not altered the meaning or functioning of the surrounding content
-4. Mark the item as complete
+- **Path**: `<folder>/congruity-<file-name>-<YYYY-MM-DD-HHMMSS>.md`
+- **Naming rule**: `<folder>` is the Archon artifacts directory when the **Target file** was taken from it, and `docs/reviews/` otherwise. `<file-name>` is the **Target file**'s name without its folder or its extension. `<YYYY-MM-DD-HHMMSS>` is the date and time of the run.
+- **Written for**: a human.
+- **If the file already exists**: Each run saves a new file.
 
-**Guiding constraint**: Every fix must be the **minimum change** that resolves the incongruity. Do not refactor, rephrase for style, or "improve" content beyond what is required for internal consistency. The file's voice and structure belong to its author — you are a proofreader for coherence, not an editor for quality.
+**Layout**
 
-### 5. Re-Review the File
+```markdown
+# Congruity Review: `<target file path>`
 
-After all fixes are applied, read the entire file again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, or discrepancies.
-
-If new incongruities are found:
-
-- Add them to the checklist
-- Fix them following the same discipline as Step 4
-- Re-review again until the file is clean
-
-### 6. Verify Success Criteria
-
-Confirm that all three criteria are met before reporting:
-
-1. **Completeness**: The checklist of incongruities is fully resolved — every item is checked off.
-2. **Preservation**: The fixes have not materially altered the meaning or functioning of the file contents.
-3. **Intent retention**: The intent behind the initial file edits has been maintained. The edits were made for a reason, and that reason is still served.
-
-If any criterion is not met, revisit the relevant fixes before proceeding to the report.
-
-## Output Report
-
-### Congruity Review: `<target file path>`
-
-**Status**: [Clean — no incongruities found | Resolved — N incongruities found and fixed | Partial — N incongruities found, M unresolved]
+**Status**: [Clean: no incongruities found | Resolved: N incongruities found and fixed | Partial: N incongruities found, M unresolved]
 
 **File Purpose** (as understood): [1-2 sentence summary of the file's role]
 
 ---
 
-#### Findings
+## Findings
 
-If incongruities were found:
+If incongruities were found, one row for each finding the congruity-reviewer returned, in the order it returned them, then one for each found in the re-review:
 
-| #   | Category | Location       | Description      | Fix Applied        | Status  |
-| --- | -------- | -------------- | ---------------- | ------------------ | ------- |
-| 1   | [type]   | [section/line] | [what was wrong] | [what was changed] | ✅ / ⚠️ |
+| #   | Category | Location       | Description      | Fix Applied                                               | Status  |
+| --- | -------- | -------------- | ---------------- | --------------------------------------------------------- | ------- |
+| 1   | [Contradiction / Inconsistency / Discrepancy / Structural] | [section/line] | [what was wrong] | [what was changed, or "None:" and the reason it was left] | ✅ / ⚠️ |
+
+✅ means fixed. ⚠️ means unresolved, with the reason in the Fix Applied column.
 
 If no incongruities were found:
 
@@ -131,22 +129,42 @@ If no incongruities were found:
 
 ---
 
-#### Success Criteria Verification
+## Success Criteria Verification
 
-- [ ] **Completeness**: All identified incongruities resolved
+- [ ] **Completeness**: Every finding fixed or recorded as unresolved with its reason
 - [ ] **Preservation**: File meaning and function unchanged by fixes
 - [ ] **Intent retention**: Original edit intent preserved
 
 ---
 
-#### Observations
+## Observations
 
-- [Any observations about the file's structure, areas of particular density or risk, or suggestions for the author — only if genuinely useful]
+- [Any observations about the file's structure, areas of particular density or risk, or suggestions for the author, only if genuinely useful]
 - [If the review required multiple re-review passes, note what the secondary fixes addressed]
+
+---
+
+## Assumptions
+
+<Each assumption the congruity-reviewer or this command made that affected the review, or "None".>
+```
+
+The saved file contains only the parts in the structure above. Explain a term inside the part where it first appears.
+
+## Output (OUTPUT)
+
+### Human-Readable Report (for humans)
+
+Return a concise summary. Beyond the items below, repeat nothing that is in the report:
+
+- **Status**: `Success` when the report's status is Clean or Resolved, `Partial` when it is Partial, or `Blocked` with the reason if the congruity-reviewer could not run or the report could not be written.
+- **Result**: the report's status line, such as `Resolved: 3 incongruities found and fixed`.
+- **Report**: the path of the saved report.
+- **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
+- **Questions (only if the congruity-reviewer was blocked)**: its `blockers`, as a numbered list.
 
 ## Notes
 
+- The congruity-reviewer owns how the file is read and which kinds of incongruity are looked for. Change those in `.claude/agents/congruity-reviewer.md`, not here.
 - This command reviews a **single file** in isolation. It does not check congruity across multiple files.
-- If the file is too large to read in a single pass, read it in sections but ensure every section is reviewed against every other section for cross-references.
-- If the file contains code, check that comments and docstrings are congruent with the code they describe.
-- If you are uncertain whether something is an incongruity or an intentional choice by the author, err on the side of flagging it in the report with a note rather than silently changing it.
+- The `congruity-reviewer` and `document-reviewer` sub-agents must be present in `.claude/agents/`, or Steps 2 and 7 cannot run.

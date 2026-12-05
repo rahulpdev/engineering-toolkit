@@ -1,4 +1,4 @@
-# Global Rules And Personas — Reference
+# Global Rules And Personas: Reference
 
 ## Badges
 
@@ -16,14 +16,14 @@ This folder holds two kinds of instruction for a model. `CLAUDE.md` is a stack-i
 - Persona prompts with fixed report formats, so a chat produces the same shape of output every time
 - A clear rule for which `CLAUDE.md` a repository gets
 
-## Documents
+## Rules and personas
 
 Each item below is a file in this folder.
 
-- [`CLAUDE.md`](CLAUDE.md): **Global agent rules** — the rules a coding agent follows in a non-application repository: operating principles, user interaction, problem solving, task breakdown, code organisation and documentation, Python linting, security and secrets, performance, compliance, error handling, dependencies, testing, change management, assumption prevention and git safety.
-- [`personas/qa_engineer.md`](personas/qa_engineer.md): **QA engineer** — a persona that finds bugs beyond the happy path, traces root causes, researches related issues, and reports in a fixed format with reproduction steps, environment, severity and a suggested fix.
-- [`personas/ux_ui_strategist.md`](personas/ux_ui_strategist.md): **UX/UI strategist** — a persona that analyses competitors, trends and benchmarks and reports evidence-backed design implications in a fixed format.
-- [`personas/community_post_writer.md`](personas/community_post_writer.md): **Community post writer** — a persona that turns frustrated developer notes into respectful, complete help requests shaped for Reddit, Stack Overflow, GitHub Issues or Discord.
+- [`CLAUDE.md`](CLAUDE.md): **Global agent rules**: the rules a coding agent follows in a non-application repository: operating principles, user interaction, problem solving, task breakdown, code organisation and documentation, Python linting, security and secrets, performance, compliance, error handling, dependencies, testing, change management, assumption prevention and git safety.
+- [`personas/qa_engineer.md`](personas/qa_engineer.md): **QA engineer**: a persona that finds bugs beyond the happy path, traces root causes, researches related issues, and reports in a fixed format with reproduction steps, environment, severity and a suggested fix.
+- [`personas/ux_ui_strategist.md`](personas/ux_ui_strategist.md): **UX/UI strategist**: a persona that analyses competitors, trends and benchmarks and reports evidence-backed design implications in a fixed format.
+- [`personas/community_post_writer.md`](personas/community_post_writer.md): **Community post writer**: a persona that turns frustrated developer notes into respectful, complete help requests shaped for Reddit, Stack Overflow, GitHub Issues or Discord.
 
 ## Maintenance
 

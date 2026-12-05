@@ -1,4 +1,4 @@
-# Scripts — Reference
+# Scripts: Reference
 
 ## Badges
 
@@ -17,12 +17,12 @@ This folder holds the script that keeps the Codex sub-agents in `.codex/agents/`
 - A test that fails if any committed Codex file differs from the converter's output
 - An overwrite guard, so an existing output file is never replaced without `--overwrite`
 
-## Documents
+## Scripts
 
 Each item below is a file in this folder.
 
-- [`claude_to_codex_subagent_converter.py`](claude_to_codex_subagent_converter.py): **Claude-to-Codex sub-agent converter** — `python scripts/claude_to_codex_subagent_converter.py <agent.md> [-o <agent.toml>] [--overwrite]`. Without `-o` the output is written beside the input with a `.toml` extension. Maps `opus` to `gpt-5.4`, `sonnet` to `gpt-5.3-codex`, `haiku` to `gpt-5.1-codex-mini`, and efforts `low`, `medium`, `high` and `xhigh` unchanged.
-- [`tests/test_claude_to_codex_subagent_converter.py`](tests/test_claude_to_codex_subagent_converter.py): **Converter tests** — `python -m unittest discover -s scripts/tests`. Covers frontmatter parsing, the mapping tables, TOML string escaping, the overwrite guard, and the regeneration check over every file in `.codex/agents/`.
+- [`claude_to_codex_subagent_converter.py`](claude_to_codex_subagent_converter.py): **Claude-to-Codex sub-agent converter**: `python scripts/claude_to_codex_subagent_converter.py <agent.md> [-o <agent.toml>] [--overwrite]`. Without `-o` the output is written beside the input with a `.toml` extension. Maps `opus` to `gpt-5.4`, `sonnet` to `gpt-5.3-codex`, `haiku` to `gpt-5.1-codex-mini`, and efforts `low`, `medium`, `high` and `xhigh` unchanged.
+- [`tests/test_claude_to_codex_subagent_converter.py`](tests/test_claude_to_codex_subagent_converter.py): **Converter tests**: `python -m unittest discover -s scripts/tests`. Covers frontmatter parsing, the mapping tables, TOML string escaping, the overwrite guard, and the regeneration check over every file in `.codex/agents/`.
 
 ## Maintenance
 
