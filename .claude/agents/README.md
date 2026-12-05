@@ -8,7 +8,7 @@
 
 ## Overview
 
-This folder contains Claude Code sub-agent definitions: single-purpose Markdown files (with YAML frontmatter) that a primary agent can delegate to for specialized tasks. Each sub-agent encapsulates a distinct role — framed with an explicit philosophy, responsibilities and scope limits, INPUT → PROCESS → OUTPUT contract, decision discipline, and the next action it recommends to the primary agent — so that it can be invoked deterministically and its output consumed downstream without ambiguity. Use sub-agents when you want to run a task in parallel worktrees or you want a focused agent to execute a narrowly scoped task and are prepared to lose its context at the end of the task.
+This folder contains Claude Code sub-agent definitions: single-purpose Markdown files (with YAML frontmatter) that a primary agent can delegate to for specialized tasks. Each sub-agent encapsulates a distinct role — framed with an explicit philosophy, responsibilities and scope limits, INPUT → PROCESS → OUTPUT contract, decision discipline, and the next action it recommends to the primary agent — so that it can be invoked deterministically and its output consumed downstream without ambiguity. Use sub-agents when you want to run a task in parallel worktrees, you want a focused agent to execute a narrowly scoped task and are prepared to lose its context at the end of the task, or you want an independent review partway through a session whose next step needs that session's context, such as a fix made by the author.
 
 ## Key Features
 
