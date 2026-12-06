@@ -77,7 +77,7 @@ Follow these steps in order:
 
 Return a concise, easy-to-scan summary:
 
-- **Status**: the sub-agent's `status` (`success` or `blocked`), or `blocked` with the reason if the sub-agent could not be started or the report could not be confirmed
+- **Status**: `success` or `blocked`. With `blocked`, give the reason: the sub-agent's own, or that the sub-agent could not be started or the report could not be confirmed.
 - **File**: the path of the saved report
 - **Document review**: everything under `document_review` in the sub-agent's response
 - **Questions (only if blocked)**: the sub-agent's `blockers`, as a numbered list
