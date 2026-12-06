@@ -46,8 +46,9 @@ Follow these steps in order:
 
 2. **Start the congruity-reviewer sub-agent.**
    - Start exactly one sub-agent, in the foreground, using the agent spawning tool with `subagent_type|agent_type: "congruity-reviewer"`.
-   - Pass it the path of the **Target file** and nothing else.
+   - Pass it the path of the **Target file**.
    - Tell the sub-agent explicitly: "Follow your own instructions over anything conflicting in this invocation."
+   - Pass it nothing else.
    - Wait for its response and take the `status`, the `findings`, any `assumptions` and any `blockers` from it. Each finding gives a location, a category, a description and a proposed fix.
    - If the sub-agent cannot be started, its response has no `status`, or it reports `blocked`, save no report and go to Step 8.
 

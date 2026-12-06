@@ -2,7 +2,7 @@
 name: technical-code-review
 description: Start the code-reviewer sub-agent to audit scoped code changes for real technical problems via Git and save a human-readable code review report, then return the sub-agent's status, the report's path, the highest severity found, the number of findings and the result of its document review, with the sub-agent's questions when it is blocked.
 argument-hint: '[additional context] (optional - e.g., "review git commit abc123", "review git commit abc123 def456", "review git range abc123..def456", "review docs/reviews/add-export-flow-execution.md", "focus on backend/")'
-allowed-tools: Agent, Read, Glob, Grep, Write, Edit, Bash(git:*), Bash(mkdir:*), Bash(date:*), Bash(test:*)
+allowed-tools: Agent, Bash(test:*)
 ---
 
 # /technical-code-review: Technical Code Review
@@ -86,7 +86,7 @@ Follow these steps in order:
 
 Return a concise, easy-to-scan summary:
 
-- **Status**: the sub-agent's `status` (`success`, `partial` or `blocked`), or `blocked` with the reason if the sub-agent could not be started or the report could not be confirmed
+- **Status**: `success`, `partial` or `blocked`. With `blocked`, give the reason: the sub-agent's own, or that the sub-agent could not be started or the report could not be confirmed.
 - **File**: the path of the saved report
 - **Result**: the sub-agent's `highest_severity` and its `findings_count`
 - **Document review**: everything under `document_review` in the sub-agent's response
@@ -97,5 +97,4 @@ Give only the items above, and repeat nothing else that is in the saved report.
 ## Notes
 
 - The sub-agent owns the review, the report and its layout. Any change to what is reviewed or to the report must be made in `.claude/agents/code-reviewer.md`, not here.
-- The `allowed-tools` line above grants the tools the sub-agent uses, so that the sub-agent is not stopped to ask for approval. This skill itself uses only the agent spawning tool and `test`.
 - The `code-reviewer` sub-agent must be present in the project's `.claude/agents/` folder, or this skill cannot run.

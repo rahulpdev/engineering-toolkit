@@ -120,3 +120,4 @@ Do not add any additional sections, rankings, recommendations, or commentary.
 ## Notes
 
 - The Navigator sub-agent owns its own output contract. Any change to a saved file's location, filename, or format must be made in the Navigator definition, not here.
+- The `navigator` sub-agent must be present in `.claude/agents/`, or this command cannot run.

@@ -3,7 +3,7 @@ name: prime
 description: Start the surveyor sub-agent to read the project's documents and code and save a report of the project's current state, then read the saved report and return the sub-agent's status, the report's path, and the result of its document review, without loading what the sub-agent read into the conversation.
 argument-hint: "[feature focus] (optional - a feature to study closely)"
 disable-model-invocation: true
-allowed-tools: Agent, Write, Edit, Bash(${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:*), Bash(bash ${CLAUDE_SKILL_DIR}/scripts/snapshot.sh:*), Bash(test:*), Bash(mkdir:*), Bash(git ls-files:*), Bash(git log:*), Bash(git status:*), Bash(tree:*), Bash(find:*), Bash(ls:*)
+allowed-tools: Agent, Read, Bash(test:*)
 ---
 
 # /prime: Report the Project's Current State
@@ -87,5 +87,5 @@ Give only the items above, and repeat nothing that is in the saved report.
 ## Notes
 
 - The sub-agent owns the reading, the report and its layout. Any change to what is read or to the report must be made in `.claude/agents/surveyor.md`, not here.
-- The four commands that take the project snapshot are in `scripts/snapshot.sh` in this skill's folder. The tool list above grants that script, and the other commands the sub-agent runs, so that the sub-agent is not stopped to ask for approval.
+- The four commands that take the project snapshot are in `scripts/snapshot.sh` in this skill's folder.
 - The `surveyor` sub-agent must be present in `.claude/agents/`, or this skill cannot run.

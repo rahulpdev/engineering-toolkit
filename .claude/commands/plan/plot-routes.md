@@ -113,3 +113,7 @@ Present the following, and repeat nothing that is in the files:
 - **Footer**: "Awaiting your instruction before proceeding."
 
 Do not add any additional sections, summaries, comparisons, or recommendations.
+
+## Notes
+
+- The `pathfinder` sub-agent must be present in `.claude/agents/`, or this command cannot run.
