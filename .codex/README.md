@@ -23,7 +23,7 @@ Codex has no slash commands, the commands you start in Claude Code by typing a s
 Each item below is a sub-agent definition in `agents/`. The behaviour of each is described in [`.claude/agents/README.md`](../.claude/agents/README.md).
 
 - [`agents/code-reviewer.toml`](agents/code-reviewer.toml): **Code Reviewer**: generated from `.claude/agents/code-reviewer.md`; model `gpt-5.4`, effort `high`.
-- [`agents/congruity-reviewer.toml`](agents/congruity-reviewer.toml): **Congruity Reviewer**: generated from `.claude/agents/congruity-reviewer.md`; model `gpt-5.4`, effort `medium`.
+- [`agents/congruity-reviewer.toml`](agents/congruity-reviewer.toml): **Congruity Reviewer**: generated from `.claude/agents/congruity-reviewer.md`; model `gpt-5.4`, effort `high`.
 - [`agents/document-reviewer.toml`](agents/document-reviewer.toml): **Document Reviewer**: generated from `.claude/agents/document-reviewer.md`; model `gpt-5.3-codex`, effort `high`.
 - [`agents/navigator.toml`](agents/navigator.toml): **Navigator**: generated from `.claude/agents/navigator.md`; model `gpt-5.4`, effort `high`.
 - [`agents/pathfinder.toml`](agents/pathfinder.toml): **Pathfinder**: generated from `.claude/agents/pathfinder.md`; model `gpt-5.4`, effort `high`.

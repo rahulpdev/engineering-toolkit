@@ -8,7 +8,7 @@ allowed-tools: Agent, Read, Edit, Write, Glob, Grep, Bash(printenv ARTIFACTS_DIR
 
 ## Philosophy (Why this exists)
 
-**Internal consistency is a prerequisite for a file to function as intended**: whether the file is documentation, a configuration, a prompt or a specification, its readers, human or agent, take it as one coherent account, so a contradiction inside it causes errors in whatever they do next. The goal is **congruity**: every part of the file agreeing with every other part, while preserving the intent behind the edits that triggered this review. The search for incongruities runs in a sub-agent that has not seen the edits being made, and the fixes are made here, in the session that knows why they were made.
+**Internal consistency is a prerequisite for a file to function as intended.** A file may be documentation, a configuration, a prompt or a specification, and its readers, human or agent, take it as one coherent account. A contradiction inside it therefore causes errors in whatever they do next. The goal is **congruity**: every part of the file agreeing with every other part, while preserving the intent behind the edits that triggered this review. The search for incongruities runs in a sub-agent that has not seen the edits being made, and the fixes are made here, in the session that knows why they were made.
 
 ## Invocation & Arguments (INPUT)
 
@@ -58,7 +58,7 @@ Follow these steps in order:
      2. Apply the proposed fix, or a smaller one that keeps the intent behind the edits.
      3. Verify the fix resolves the stated incongruity.
      4. Check that the fix has not altered the meaning or functioning of the surrounding content.
-     5. Record the finding as fixed, or as unresolved with the reason.
+     5. Record the finding as fixed or unresolved, with the reason for what you did.
    - **Guiding constraint**: Every fix must be the **minimum change** that resolves the incongruity. Do not refactor, rephrase for style, or "improve" content beyond what is required for internal consistency. The file's voice and structure belong to its author: you are a proofreader for coherence, not an editor for quality.
 
 4. **Re-review the file.**
@@ -67,7 +67,7 @@ Follow these steps in order:
 
 5. **Verify success criteria.**
    - Confirm that all three criteria are met before saving the report:
-     1. **Completeness**: Every finding is either fixed or recorded as unresolved with its reason.
+     1. **Completeness**: Every finding is recorded as fixed or unresolved, with the reason for what was done.
      2. **Preservation**: The fixes have not materially altered the meaning or functioning of the file contents.
      3. **Intent retention**: The intent behind the edits that triggered this review has been maintained. The edits were made for a reason, and that reason is still served.
    - If any criterion is not met, revisit the relevant fixes before saving the report.
@@ -77,10 +77,10 @@ Follow these steps in order:
    - If the report cannot be written, skip Step 7 and return `Blocked` with the reason in Step 8.
 
 7. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report saved in Step 6.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report saved in Step 6.
    - Follow the instruction that closes its response, using Edit on the report file only.
    - Correct wording only. Do not change any finding, its category or location, the fix applied, the status of any finding, or the status of the report.
-   - Ignore any finding against a heading or field name the layout in the Saved File section fixes.
+   - Ignore any finding about a heading or field name that the layout in the Saved File section sets.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the report as saved in Step 6 and say so in the final response.
 
 8. **Return the final response as the Output section describes.**
@@ -117,11 +117,13 @@ Follow these steps in order:
 
 If incongruities were found, one row for each finding the congruity-reviewer returned, in the order it returned them, then one for each found in the re-review:
 
-| #   | Category | Location       | Description      | Fix Applied                                               | Status  |
-| --- | -------- | -------------- | ---------------- | --------------------------------------------------------- | ------- |
-| 1   | [Contradiction / Inconsistency / Discrepancy / Structural] | [section/line] | [what was wrong] | [what was changed, or "None:" and the reason it was left] | ✅ / ⚠️ |
+| #   | Category | Location       | Description      | Fix Applied                     | Reason                                            | Status  |
+| --- | -------- | -------------- | ---------------- | ------------------------------- | ------------------------------------------------- | ------- |
+| 1   | [Contradiction / Inconsistency / Discrepancy / Structural problem] | [section/line] | [what was wrong] | [what was changed, or "None"] | [why this fix, or why the file was left unchanged] | ✅ / ⚠️ |
 
-✅ means fixed. ⚠️ means unresolved, with the reason in the Fix Applied column.
+A contradiction is two statements that cannot both be true. An inconsistency is statements that do not directly conflict but fail to align, such as one thing under two names. A discrepancy is a gap between what is stated and what is implied or expected. A structural problem is a problem with the file's organisation that affects how it reads as a whole, such as a section that connects to nothing around it.
+
+✅ means fixed. ⚠️ means unresolved.
 
 If no incongruities were found:
 
@@ -131,7 +133,7 @@ If no incongruities were found:
 
 ## Success Criteria Verification
 
-- [ ] **Completeness**: Every finding fixed or recorded as unresolved with its reason
+- [ ] **Completeness**: Every finding recorded as fixed or unresolved, with its reason
 - [ ] **Preservation**: File meaning and function unchanged by fixes
 - [ ] **Intent retention**: Original edit intent preserved
 
@@ -159,7 +161,7 @@ Return a concise summary. Beyond the items below, repeat nothing that is in the 
 
 - **Status**: `Success` when the report's status is Clean or Resolved, `Partial` when it is Partial, or `Blocked` with the reason if the congruity-reviewer could not run or the report could not be written.
 - **Result**: the report's status line, such as `Resolved: 3 incongruities found and fixed`.
-- **Report**: the path of the saved report.
+- **Report**: the path of the saved report. Leave out this item and Result when no report was saved.
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
 - **Questions (only if the congruity-reviewer was blocked)**: its `blockers`, as a numbered list.
 
