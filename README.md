@@ -42,7 +42,7 @@ Some files are adapted from the Dynamous Agentic Coding course by Cole Medin, an
 Each item below is a top-level folder. Its own README lists the files inside it.
 
 - [`.claude/commands/`](.claude/commands/README.md): **Claude Code slash commands**: commands organised in groups; the group folder is the first part of the command's name (`git/commit.md` is `/git:commit`). Copy to a project's `.claude/commands/`.
-- [`.claude/agents/`](.claude/agents/README.md): **Claude Code sub-agents**: `code-reviewer`, `congruity-reviewer`, `document-reviewer`, `navigator`, `pathfinder` and `surveyor`. Copy to a project's `.claude/agents/`.
+- [`.claude/agents/`](.claude/agents/README.md): **Claude Code sub-agents**: `code-reviewer`, `congruity-reviewer`, `document-reviewer`, `navigator`, `pathfinder`, `plan-reviewer` and `surveyor`. Copy to a project's `.claude/agents/`.
 - [`.claude/skills/`](.claude/skills/README.md): **Claude Code skills**: the skills below, each run as `/<name>`:
   - `check-ignore-comments` reports on every comment that switches off a code check;
   - `draft-project-document` drafts a project's blueprint, PRD or TAD;

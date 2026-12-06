@@ -27,6 +27,7 @@ Each item below is a sub-agent definition in `agents/`. The behaviour of each is
 - [`agents/document-reviewer.toml`](agents/document-reviewer.toml): **Document Reviewer**: generated from `.claude/agents/document-reviewer.md`.
 - [`agents/navigator.toml`](agents/navigator.toml): **Navigator**: generated from `.claude/agents/navigator.md`.
 - [`agents/pathfinder.toml`](agents/pathfinder.toml): **Pathfinder**: generated from `.claude/agents/pathfinder.md`.
+- [`agents/plan-reviewer.toml`](agents/plan-reviewer.toml): **Plan Reviewer**: generated from `.claude/agents/plan-reviewer.md`.
 - [`agents/surveyor.toml`](agents/surveyor.toml): **Surveyor**: generated from `.claude/agents/surveyor.md`.
 
 ## Maintenance
