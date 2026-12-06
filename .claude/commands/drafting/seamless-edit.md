@@ -91,6 +91,7 @@ Follow these steps in order:
    - For each edit, re-read the passage plus the paragraph before and after it as a single block.
    - Ask: could a first-time reader identify where the edit begins and ends? If yes, the seam is visible. Rework the passage until it disappears. Common tells are a sudden shift in sentence length, a change in terminology, an example no other paragraph uses, or a shift in tone.
    - Then read the same block as someone new to the subject. Rewrite any sentence that needs rereading, carries more than one idea, or makes the reader infer a missing step.
+   - Then check each term the edit brings into the document that the document did not already use, including any term used while the edits were being agreed. Keep a word the reader knows in its ordinary sense. Where the text only needs to refer back to something, describe it once and point back to that description instead of naming it. Give a thing a name only where something outside the passage must refer to it or the reader must recognise it elsewhere, and say what the name means where it first appears unless the reader already knows it.
 
 7. **Principle test: read each edit against a hypothetical future case.**
    - For each edit, imagine a future instance of the same underlying class that looks nothing like the triggering issue.
