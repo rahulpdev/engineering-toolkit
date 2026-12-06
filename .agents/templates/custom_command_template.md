@@ -107,9 +107,9 @@ Follow these steps in order:
 3. {{STEP_3}}
 4. {{Write the file as the Saved File section describes}} (omit if no file is saved)
 5. **Run the document review.** (omit unless the saved file is written for a human and the command may correct its wording; if kept, add `Agent` and `Edit` to `allowed-tools`)
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the file written in the step before this one.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file written in the step before this one.
    - Follow the instruction that closes its response, using Edit on the saved file only.
-   - Correct wording only. Change nothing the file states, and ignore any finding against a heading, field name or format the Saved File section fixes.
+   - Correct wording only. Change nothing the file states, and ignore any finding about a heading, field name or format that the Saved File section sets.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the file as that step wrote it and say so in the final response.
 6. {{Return the final response as the Output section describes}}
 

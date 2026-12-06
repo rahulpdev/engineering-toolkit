@@ -105,9 +105,9 @@ Write the report as the Saved File section describes. Take the time from `date '
 
 ### 9. Run the Document Review
 
-Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report saved in step 8. Follow the instruction that closes its response, using Edit on the report file only.
+Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report saved in step 8. Follow the instruction that closes its response, using Edit on the report file only.
 
-Correct wording only. Do not change a status, an **Observed**, **Inferred** or **Unknown** label, or a fact, and ignore any finding against a heading or field name the Saved File section fixes. You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user. If the `document-reviewer` cannot be started, or reports that it is blocked, leave the report as saved, set `document_review.status` to `not-run` and continue.
+Correct wording only. Do not change a status, an **Observed**, **Inferred** or **Unknown** label, or a fact, and ignore any finding about a heading or field name that the Saved File section sets. You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user. If the `document-reviewer` cannot be started, or reports that it is blocked, leave the report as saved, set `document_review.status` to `not-run` and continue.
 
 ### 10. Return the Output
 

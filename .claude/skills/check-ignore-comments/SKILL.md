@@ -48,4 +48,4 @@ For each ignore comment found, include in the report:
 
 {Repeat for each comment}
 
-Once the report is written, start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report. Follow the instruction that closes its response. Correct wording only: do not change a recommendation, and ignore any finding against a field label the format above fixes.
+Once the report is written, start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report. Follow the instruction that closes its response. Correct wording only: do not change a recommendation, and ignore any finding about a field label that the format above sets.

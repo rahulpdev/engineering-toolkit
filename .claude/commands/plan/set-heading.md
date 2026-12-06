@@ -116,9 +116,9 @@ Follow these steps in order:
    - Write the report from Step 7 as the Saved File section describes, taking the time for its title from `date '+%Y-%m-%d %H:%M:%S'` and creating the `docs/options/` folder if it does not exist.
 
 9. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the file written in Step 8.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file written in Step 8.
    - Follow the instruction that closes its response, using Edit on the saved file only.
-   - Correct wording only. Do not change which feature is the primary or the alternate, a selected dimension, a confidence level, an acceptance criterion or a done standard, and ignore any finding against a field name the Saved File section fixes.
+   - Correct wording only. Do not change which feature is the primary or the alternate, a selected dimension, a confidence level, an acceptance criterion or a done standard, and ignore any finding about a field name that the Saved File section sets.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the file as written in Step 8 and say so in the final response.
 
 10. **Return the final response.**

@@ -85,7 +85,7 @@ Follow these steps in order:
    - Check material claims in the document against the available evidence. The evidence is the inputs you read in Step 5. Correct any claim the evidence does not support.
    - Then run the checks under _Checks_ in the variant file.
 9. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation. Pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the document.
+   - Start the `document-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation. Pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the document.
    - Follow the instruction that closes its response. Fix wording only: do not let a finding change a requirement, a priority or a scope decision.
    - Ignore any finding against what the variant file names under _Protected structure_.
    - After the edits, run the checks under _Checks_ in the variant file once more.

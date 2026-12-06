@@ -100,7 +100,7 @@ Follow these steps in order:
 11. Save the definition.
     - Write the clean replacement problem definition from Step 10 as the Saved File section describes, creating the folder if it does not exist.
 12. Run the document review.
-    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the file saved in Step 11.
+    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file saved in Step 11.
     - Follow the instruction that closes its response, using Edit on the saved file only.
     - Correct wording only. Do not add, remove or change a decision, a constraint, a scope item, a reference file or a completion condition. Leave the `Reference files` list exactly as saved, and ignore any finding against it or against a part name listed in the Saved File section.
     - If the sub-agent cannot be started, or reports that it is blocked, leave the file as saved in Step 11 and say so in the report.

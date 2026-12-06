@@ -21,7 +21,7 @@ This folder holds the script that keeps the Codex sub-agents in `.codex/agents/`
 
 Each item below is a file in this folder.
 
-- [`claude_to_codex_subagent_converter.py`](claude_to_codex_subagent_converter.py): **Claude-to-Codex sub-agent converter**: `python scripts/claude_to_codex_subagent_converter.py <agent.md> [-o <agent.toml>] [--overwrite]`. Without `-o` the output is written beside the input with a `.toml` extension. Maps `opus` to `gpt-5.4`, `sonnet` to `gpt-5.3-codex`, `haiku` to `gpt-5.1-codex-mini`, and efforts `low`, `medium`, `high` and `xhigh` unchanged.
+- [`claude_to_codex_subagent_converter.py`](claude_to_codex_subagent_converter.py): **Claude-to-Codex sub-agent converter**: `python scripts/claude_to_codex_subagent_converter.py <agent.md> [-o <agent.toml>] [--overwrite]`. Without `-o` the output is written beside the input with a `.toml` extension.
 - [`tests/test_claude_to_codex_subagent_converter.py`](tests/test_claude_to_codex_subagent_converter.py): **Converter tests**: `python -m unittest discover -s scripts/tests`. Covers frontmatter parsing, the mapping tables, TOML string escaping, the overwrite guard, and the regeneration check over every file in `.codex/agents/`.
 
 ## Maintenance
@@ -29,5 +29,5 @@ Each item below is a file in this folder.
 When adding or changing files in this folder:
 
 - Keep this README list in sync with the files present.
-- When Codex model names change, update the mapping tables, regenerate all files in `.codex/agents/`, run the tests, and update the mapping listed here and in `.codex/README.md`.
+- When Codex model names change, update the mapping tables, regenerate all files in `.codex/agents/`, and run the tests.
 - Add a test for every behaviour change to the converter.

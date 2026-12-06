@@ -80,9 +80,9 @@ Before completing:
 
 ### 7. Run the Document Review
 
-- Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the record written in step 6
+- Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the record written in step 6
 - Follow the instruction that closes its response, using Edit on the record only
-- Correct wording only. Change nothing the record states, and ignore any finding against a heading or field name the Saved File section fixes
+- Correct wording only. Change nothing the record states, and ignore any finding about a heading or field name that the Saved File section sets
 - If the sub-agent cannot be started, or reports that it is blocked, leave the record as written in step 6 and say so in the final response
 
 ## Saved File

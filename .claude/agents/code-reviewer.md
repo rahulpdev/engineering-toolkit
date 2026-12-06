@@ -95,9 +95,9 @@ Follow these steps in order:
    - If there are no findings, the report must include: `Code review passed. No technical problems detected.`
 
 8. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report written in Step 7.
+   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report written in Step 7.
    - Follow the instruction that closes its response, using Edit on the report file only.
-   - Correct wording only. Do not add or remove a finding or change its severity, and ignore any of the `document-reviewer`'s findings against a heading or field name the Saved File section fixes.
+   - Correct wording only. Do not add or remove a finding or change its severity, and ignore any of the `document-reviewer`'s findings about a heading or field name that the Saved File section sets.
    - You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user.
    - If the `document-reviewer` cannot be started, or reports that it is blocked, leave the report as written in Step 7, set `document_review.status` to `not-run` and continue.
 

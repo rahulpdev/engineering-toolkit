@@ -95,9 +95,9 @@ Follow these steps in order:
 5. **Read the communication standard.** (omit unless the saved file is written for a human) Read `.agents/reference/communication-standard.md` in full. The saved file must follow it.
 6. {{If a saved file is required, write it as specified in the Saved File section}}
 7. **Run the document review.** (omit unless the saved file is written for a human; if kept, the sub-agent needs the agent spawning tool and Edit)
-   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the path of the saved file.
+   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the path of the saved file.
    - Follow the instruction that closes its response, using Edit on the saved file only.
-   - Correct wording only. Change nothing the file states, and ignore any finding against a heading, field name or format the Saved File section fixes.
+   - Correct wording only. Change nothing the file states, and ignore any finding about a heading, field name or format that the Saved File section sets.
    - You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user.
    - If the `document-reviewer` cannot be started, or reports that it is blocked, set `document_review.status` to `not-run` and continue.
 8. {{Produce the final output exactly as specified in the Output section}}

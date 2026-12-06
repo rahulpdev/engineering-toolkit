@@ -104,9 +104,9 @@ Follow these steps in order:
     - Write the brief as the Saved File section describes.
 
 11. **Run the document review.**
-    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the brief written in Step 10.
+    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the brief written in Step 10.
     - Follow the instruction that closes its response, using Edit on the brief only.
-    - Correct wording only. Change nothing the brief states, and ignore any finding against a heading or field name the Saved File section fixes.
+    - Correct wording only. Change nothing the brief states, and ignore any finding about a heading or field name that the Saved File section sets.
     - If the sub-agent cannot be started, or reports that it is blocked, leave the brief as written in Step 10 and say so in the final response.
 
 12. **Return the final response.**

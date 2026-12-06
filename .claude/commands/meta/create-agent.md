@@ -108,8 +108,8 @@ Follow these steps in order:
    - Confirm the output section preserves the template’s YAML handoff contract, including `status`, `summary`, `files` and `recommended_next_action`. A sub-agent that saves no file also keeps `assumptions`.
 9. Write the final file as the Saved File section describes.
 10. Run the document review.
-    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the file written in step 9.
-    - Follow the instruction that closes its response, except that you ignore any finding against a heading or field name the template fixes.
+    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file written in step 9.
+    - Follow the instruction that closes its response, except that you ignore any finding about a heading or field name that the template sets.
     - After the edits, repeat the checks in step 8 once.
 11. Return the final response using the Human-Readable Report in the Output section.
 

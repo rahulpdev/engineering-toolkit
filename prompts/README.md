@@ -8,7 +8,7 @@
 
 ## Overview
 
-This folder holds prompts that are pasted into a chat with a model. None is a slash command and nothing installs them; each is used by copying its text. Two of them are generators: they ask a model to design a reusable template, and they produced the first versions of the software blueprint and the n8n workflow blueprint now kept in `.agents/templates/`. The other three are working prompts: a system prompt for a second model that reviews a first model's engineering work, a prompt that reorders a plan around external-service setup, and a one-line instruction for continuing a document in its own voice.
+This folder holds prompts that are pasted into a chat with a model. None is a slash command and nothing installs them; each is used by copying its text. Two of them are generators: they ask a model to design a reusable template, and they produced the first versions of the software blueprint and the n8n workflow blueprint now kept in `.agents/templates/`. The others are working prompts: a system prompt for a second model that reviews a first model's engineering work, a prompt that reorders a plan around external-service setup, and a one-line instruction for continuing a document in its own voice.
 
 ## Key Features
 

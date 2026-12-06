@@ -92,9 +92,9 @@ Follow these steps in order:
    - Do not report success unless the append verification passes.
 
 8. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and `docs/backlog/response-log.md`.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and `docs/backlog/response-log.md`.
    - Follow the instruction that closes its response, using Edit on the entry verified in Step 7 only.
-   - Correct wording only. Do not remove substantive content or reasoning, and ignore any finding outside that entry or against a field name the Saved File section fixes.
+   - Correct wording only. Do not remove substantive content or reasoning, and ignore any finding outside that entry or about a field name that the Saved File section sets.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the entry as verified in Step 7 and say so in the report.
 
 9. **Prepare the report.**

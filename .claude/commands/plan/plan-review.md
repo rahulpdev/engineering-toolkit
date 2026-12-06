@@ -115,9 +115,9 @@ Follow these steps in order:
    - Do not write partial reviews; every category must be present.
 
 9. **Have the review's wording checked.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the review file written in Step 8.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the review file written in Step 8.
    - Follow the instruction that closes its response, using Edit on the review file only.
-   - Correct wording only. Do not change a finding, its tag, a count or the Recommended action, and ignore any finding against a heading or field name the Saved File section fixes, because `/plan:plan-review-fix` reads the review by those names.
+   - Correct wording only. Do not change a finding, its tag, a count or the Recommended action, and ignore any finding about a heading or field name that the Saved File section sets, because `/plan:plan-review-fix` reads the review by those names.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the review as written in Step 8 and say so in the final response.
 
 10. **Return the handoff report.**

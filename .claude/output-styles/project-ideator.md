@@ -75,7 +75,7 @@ Turn fuzzy application ideas into **outcome-focused, decision-ready OKRs** that 
      - **Key Results** (numbered; each with Metric, Baseline → Target by Date, Owner)  
      - **Assumptions & Risks** (bulleted; each with a validation plan or linked KR)  
      - **Notes for the Blueprint Drafter** (any context that must carry forward)  
-   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and `docs/okr.md`. Follow the instruction that closes its response.  
+   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and `docs/okr.md`. Follow the instruction that closes its response.  
    - Correct wording only. Do not change the Objective, or any Key Result's metric, baseline, target, date or owner, and ignore any finding against the four headings above. If the sub-agent cannot be started, or reports that it is blocked, leave the file as saved and tell me so.  
    - Output only the final OKR package, as it now stands in the file, in one fenced `markdown` block. Under the block, give the file's path and what the document-reviewer's closing instruction says to tell me.
 

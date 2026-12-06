@@ -464,7 +464,7 @@ If a named file cannot be read, leave the Plan as it is and say in the final res
 
 ## Document Review
 
-After the departure check, start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the full path to the Plan file. Follow the instruction that closes its response, except that you ignore any finding against a heading or task keyword the layout in the Saved File section fixes.
+After the departure check, start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the full path to the Plan file. Follow the instruction that closes its response, except that you ignore any finding about a heading or task keyword that the layout in the Saved File section sets.
 
 ## Output
 

@@ -8,7 +8,7 @@
 
 ## Overview
 
-This folder holds two kinds of instruction for a model. `CLAUDE.md` is a stack-independent global-rules file for a coding agent: it is copied to the root of a repository that is not an application, such as a documentation or tooling repository, and governs how the agent works there. An application built with a codebase setup specification gets its `CLAUDE.md` generated instead from `.agents/templates/template_claude_md.md`, a template shared by every kind of application, with its stack and conventions taken from the appendix of that specification. The three files under `personas/` are role instructions for a chat model, not Claude Code rules: each sets a mission, behaviours, tone and a fixed response format, and is pasted as the first message or system prompt of a chat.
+This folder holds two kinds of instruction for a model. `CLAUDE.md` is a stack-independent global-rules file for a coding agent: it is copied to the root of a repository that is not an application, such as a documentation or tooling repository, and governs how the agent works there. An application built with a codebase setup specification gets its `CLAUDE.md` generated instead from `.agents/templates/template_claude_md.md`, a template shared by every kind of application, with its stack and conventions taken from the appendix of that specification. The files under `personas/` are role instructions for a chat model, not Claude Code rules: each sets a mission, behaviours, tone and a fixed response format, and is pasted as the first message or system prompt of a chat.
 
 ## Key Features
 

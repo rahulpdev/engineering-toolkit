@@ -99,8 +99,8 @@ Follow these steps in order:
      - No absolute or machine-specific file paths (every path is project-relative or home-relative)
 7. **Write the new command file as this command’s own SAVED FILE section below describes.**
 8. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the file written in Step 7.
-   - Follow the instruction that closes its response, except that you ignore any finding against a heading the template fixes.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file written in Step 7.
+   - Follow the instruction that closes its response, except that you ignore any finding about a heading that the template sets.
    - After the edits, repeat the checks in Step 6 once.
 9. **Handoff: produce the final response using this command’s own OUTPUT section below.**
 

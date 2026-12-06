@@ -27,5 +27,5 @@ Each item below is an output style in this folder.
 When adding or changing output styles in this folder:
 
 - Keep this `README.md` list in sync with the output style files present.
-- Give every style the three frontmatter fields `name`, `description` and `keep-coding-instructions`.
+- Give every style the frontmatter fields `name`, `description` and `keep-coding-instructions`.
 - Set `keep-coding-instructions: true` only for a style meant to be used while writing code.

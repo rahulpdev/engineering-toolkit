@@ -113,9 +113,9 @@ Follow these steps in order:
    - Confirm the report distinguishes evidence-backed findings from assumptions and unknowns.
 
 9. **Have the report's wording checked.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the report written in Step 7.
+   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report written in Step 7.
    - Follow the instruction that closes its response, using Edit on the report file only.
-   - Correct wording only. Do not change a plan item's status, a severity, a count or the evidence cited, and ignore any finding against a heading or field name the Saved File section fixes.
+   - Correct wording only. Do not change a plan item's status, a severity, a count or the evidence cited, and ignore any finding about a heading or field name that the Saved File section sets.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the report as written and say so in the final response.
 
 10. **Handoff: produce the final response using the Human-Readable Report in the Output section.**
