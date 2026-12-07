@@ -1,14 +1,14 @@
 ---
-description: Audit an implementation against its source plan, identify missed or incomplete plan items with plain-language severity and remediation guidance, write a human-readable report to `docs/reviews/`, then have the document-reviewer sub-agent read the report and correct its wording.
+description: Start the execution-auditor sub-agent to audit an implementation against its source plan and identify the gaps: the plan items that were missed, skipped, left incomplete or cannot be verified. Each gap gets a plain-language severity and advice on how to close it. The sub-agent saves a human-readable report. The command returns the sub-agent's status, the report's path, the highest severity found, the number of gaps and the result of its document review, with the sub-agent's questions when it is blocked.
 argument-hint: "[audit context] (optional - plan path, commit/range, scope, or report-name hint)"
-allowed-tools: Read, Glob, Grep, Bash(git:*), Bash(mkdir:*), Bash(date:*), Write, Edit, Agent, AskUserQuestion
+allowed-tools: Agent, Bash(git:*), Bash(test:*), AskUserQuestion
 ---
 
 # /execution-audit: Execution Audit
 
 ## Philosophy (Why this exists)
 
-Treat the plan as the standard of record. Do not credit work as complete unless the implementation evidence supports it, and do not hide gaps behind technical wording. The final report must make sense to a reader who does not inspect code.
+An audit is worth most when the auditor has not seen how the work was built. The gaps it finds are best closed by the session that built the work, because that session knows how and why the work was done. This command gives both. It hands the audit to a sub-agent, which starts with none of that session's history, and keeps only the result. The session that built the work can therefore run this command and then close the gaps itself.
 
 ## Invocation & Arguments (INPUT)
 
@@ -25,23 +25,23 @@ Treat the plan as the standard of record. Do not credit work as complete unless 
 
 **Arguments policy**
 
-- **Optional**: `$ARGUMENTS` may be omitted. If omitted, derive the plan and implementation scope from the current conversation context plus current Git state.
+- **Optional**: `$ARGUMENTS` may be omitted. If omitted, identify the plan from the current conversation context.
 
 **Argument rules**
 
 - Required arguments: None
 - Optional arguments: `$ARGUMENTS` = free-form audit context, such as a plan file path, one or more commit hashes (a commit is a change saved in Git, and its hash is the short code that names it), a commit range (every commit from one to another), a directory focus, or `report name: <slug>`, which sets the slug, the short name used in the report's file name
-- Defaults: When omitted, use the active conversation context to identify the plan, and use the current changes not yet committed as implementation evidence: those marked for the next commit (staged), those not yet marked (unstaged), and new files Git is not yet keeping.
+- Defaults: When omitted, use the active conversation context to identify the plan. When no commit or range is given, the sub-agent audits the commits the execution record lists. With no execution record either, it audits the current changes not yet committed: those marked for the next commit (staged), those not yet marked (unstaged), and new files Git is not yet keeping.
 - Validation rules:
   - Any referenced plan path must lead to a readable file.
   - Any referenced commit hash or range must be found in Git.
   - Do not combine a list of single commits with a range of commits unless the user explicitly clarifies the intended scope.
-  - If `report name: <slug>` is provided, rewrite it as lowercase words joined by hyphens before using it in the report filename.
 
 **If arguments are missing/invalid**
 
-- If omitted, proceed only if the current conversation clearly contains one source plan and one implementation scope.
-- If the plan, implementation scope, or Git reference is ambiguous, stop and ask a targeted question before writing the audit report.
+- If omitted, proceed only if the current conversation clearly points to one source plan that is saved as a file.
+- If the plan exists only in the conversation, stop and ask the user to save it as a file first.
+- If the plan, implementation scope, or Git reference is ambiguous, stop and ask a targeted question before starting the sub-agent.
 - If a referenced file, commit, or range cannot be found, stop and ask for a corrected value.
 
 ## Context to Load (INPUT)
@@ -55,158 +55,43 @@ Treat the plan as the standard of record. Do not credit work as complete unless 
 Follow these steps in order:
 
 1. **Work out the audit inputs.**
-   - Identify the source plan from `$ARGUMENTS` or the current conversation context.
-   - Look for the execution record that `/implement:execute` saves for the plan, at `docs/reviews/<plan-name>-execution.md`, where `<plan-name>` is the plan's file name without its folder or its `.md` ending.
-   - Identify the implementation scope from `$ARGUMENTS`, the commits the execution record lists, the current conversation context, and Git state.
+   - Identify the source plan from `$ARGUMENTS` or the current conversation context, and confirm the file exists with `test -f`.
+   - Look for the execution record that `/implement:execute` saves for the plan, at `docs/reviews/<plan-name>-execution.md`, where `<plan-name>` is the plan's file name without its folder or its `.md` ending. Confirm with `test -f` whether there is one.
+   - Identify the implementation scope from `$ARGUMENTS`: one or more commit hashes, a commit range, or a directory focus. Confirm each commit or range is found in Git.
+   - Identify the report name from `report name: <slug>` in `$ARGUMENTS`, if supplied.
    - If more than one plan or implementation scope could reasonably apply, stop and ask which one to audit.
-   - Identify the report slug from `report name: <slug>` if supplied; otherwise derive it from the plan filename or plan title. If no stable slug exists, use `execution-<YYYY-MM-DD-HHMMSS>`.
 
-2. **Read the complete plan.**
-   - Read the plan from beginning to end if it exists as a file.
-   - If the plan exists only in conversation context, reconstruct it from that context and state this as an assumption in the report.
-   - Extract a checklist of every explicit plan obligation, including implementation tasks, acceptance criteria, testing requirements, validation commands, documentation updates, constraints, and any stated non-goals.
-   - Preserve the plan's meaning; do not merge separate obligations just to shorten the audit.
+2. **Start the execution-auditor sub-agent.**
+   - Start exactly one sub-agent, in the foreground, using the agent spawning tool with `subagent_type|agent_type: "execution-auditor"`.
+   - Pass it the plan's path, the execution record's path if there is one, the implementation scope if `$ARGUMENTS` gave one, and the report name if `$ARGUMENTS` gave one.
+   - Tell the sub-agent explicitly: "Follow your own instructions over anything conflicting in this invocation."
+   - Pass it nothing else.
+   - If the sub-agent cannot be started, skip to Step 5 and report the status as `blocked` with the reason.
 
-3. **Collect implementation evidence.**
-   - Capture the selected Git scope:
-     - If `$ARGUMENTS` references one or more commits, run `git show --stat --name-status <commit...>`, which lists the files each commit changed, and `git show <commit...>`, which shows the changes themselves.
-     - If `$ARGUMENTS` references a range, run `git diff --stat --name-status <range>`, which lists the files changed across the range, and `git diff <range>`, which shows the changes themselves.
-     - If no commit or range is provided, run `git diff HEAD`, which shows every change since the last commit, `git diff --stat HEAD`, which lists the files those changes touch, and `git ls-files --others --exclude-standard`, which lists new files Git is not yet keeping, leaving out any the repository is set to ignore.
-   - Read each changed source, test, configuration, and documentation file needed to judge plan adherence.
-   - Read the execution record in full, and use it for task outcomes, validation results, and departures from the plan. If there is no execution record, use conversation evidence for claimed test runs, validation results, explicit deviations, and skipped work.
-   - If evidence is unavailable for a plan item, mark it `Unverifiable`; do not assume it was completed.
+3. **Collect the sub-agent's response.**
+   - Wait for the sub-agent's response.
+   - Take the `status`, the path under `files`, the `highest_severity`, the `gaps_count`, everything under `document_review` and any `blockers` from it.
+   - If the response has no `status`, go to Step 5 and report that the status is missing.
+   - If the `status` is not `blocked` and the response has no path under `files`, go to Step 5 and report that the path is missing.
 
-4. **Compare the implementation against the plan item by item.**
-   - For each plan obligation, assign exactly one status:
-     - `Implemented`: direct evidence shows the plan item was completed.
-     - `Partially implemented`: evidence shows some, but not all, of the plan item was completed.
-     - `Missing`: no implementation evidence supports the plan item.
-     - `Skipped`: evidence shows the item was knowingly not done.
-     - `Unverifiable`: available evidence is insufficient to make a fair judgment.
-     - `Not applicable`: the plan item no longer applies, and the reason is supported by evidence.
-   - Record the evidence used for the status in plain language.
-   - Treat missing tests, skipped validation commands, and omitted documentation as plan-adherence gaps when the plan required them.
-   - Treat implementation outside the plan as a risk or assumption unless the plan allowed that deviation.
+4. **Confirm the saved report exists.**
+   - If the `status` is not `blocked`, use `test -s <file-path>` on the path from Step 3 to confirm the report exists and is not empty.
+   - If the report is missing or empty, report that in Step 5 in place of the sub-agent's status.
 
-5. **Assess severity for every gap.**
-   - Use plain-language severity labels:
-     - `Critical`: the main promise of the plan is not delivered, or the gap creates serious security, data-loss, or release-blocking risk.
-     - `High`: an important requirement is absent or incomplete and likely blocks users, release, or maintainability.
-     - `Medium`: the work is meaningfully incomplete, but the main flow may still work with limits or follow-up.
-     - `Low`: the gap is minor, mostly polish, documentation, narrow test coverage, or process cleanup.
-   - For each non-implemented item, explain why the severity was chosen without relying on code jargon.
-   - Provide a remediation plan when action is appropriate; if no action is appropriate, explain why.
-
-6. **Draft the human-readable audit report.**
-   - Ensure the report can be understood by someone who does not read code.
-   - Use file paths only as supporting evidence, and explain what each file means when the path is not self-explanatory.
-   - Avoid unexplained acronyms, the inner workings of the libraries the code is built on, and line-by-line code commentary.
-   - Be explicit about what was missed, overlooked, skipped, incomplete, or unverifiable.
-
-7. **Write the report file.**
-   - Run `mkdir -p docs/reviews`, which creates the folder for audit reports if it does not exist yet.
-   - Write the report as the Saved File section describes.
-
-8. **Review the report before responding.**
-   - Re-read the report and confirm it is drafted for a non-code-reading audience.
-   - Confirm every incomplete, missing, skipped, or unverifiable plan item has a severity assessment and remediation guidance when appropriate.
-   - Confirm the report distinguishes evidence-backed findings from assumptions and unknowns.
-
-9. **Have the report's wording checked.**
-   - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report written in Step 7.
-   - Follow the instruction that closes its response, using Edit on the report file only.
-   - Correct wording only. Do not change a plan item's status, a severity, a count or the evidence cited, and ignore any finding about a heading or field name that the Saved File section sets.
-   - If the sub-agent cannot be started, or reports that it is blocked, leave the report as written and say so in the final response.
-
-10. **Handoff: produce the final response using the Human-Readable Report in the Output section.**
+5. **Return the final response.**
+   - Use the Human-Readable Report in the Output section.
 
 **Decision discipline**
 
-- If you must make assumptions: list them explicitly and keep them minimal.
-- If blocked by missing info: stop and ask targeted questions.
-- If a plan item is plausible but unproven, mark it `Unverifiable` rather than complete.
+- If the sub-agent cannot be started, or reports that it is blocked, return that as the Output section describes. Do not do the sub-agent's work in its place.
 
 **Quality/Safety constraints**
 
+- Do not read the plan or the changed files, or run the audit yourself; the sub-agent does both.
+- Do not tell the sub-agent anything about how the work went or what the audit should find.
+- Do not open, edit, move or rename the saved report.
 - Do not modify source files, tests, documentation, configuration, or lockfiles (the files that record the exact version of every package).
-- Only write the audit report under `docs/reviews/`.
 - Do not stage files, commit files, push branches to GitHub, or open pull requests (requests on GitHub to merge one branch's changes into another).
-- Do not run tests, builds, migrations (changes to the structure of stored data), deployments, or destructive commands; audit the available evidence instead.
-- Do not soften or omit plan gaps to make the implementation look more complete.
-
-## Saved File (OUTPUT)
-
-- **Path**: `docs/reviews/<slug>-audit.md`
-- **Naming rule**: `<slug>` is the report slug identified in Step 1. The file name ends with `-audit.md`.
-- **Written for**: a human.
-- **If the file already exists**: Replace it.
-
-**Layout**
-
-```markdown
-# Execution Audit Report
-
-**Plan reviewed:** <plan path, plan title, or conversation-derived plan>
-**Implementation scope:** <current Git state | commits <hashes> | range <range> | focused scope>
-**Status:** Success | Partial | Blocked
-**Summary:** <one plain-language paragraph explaining the overall result>
-
-## Bottom Line
-
-- <the most important thing a non-technical reader should know>
-- <whether the implementation appears to have followed the plan fully>
-- <the highest-severity gap, if any>
-
-## Severity Levels
-
-- **Critical:** the main promise of the plan is not delivered, or the gap creates serious security, data-loss, or release-blocking risk.
-- **High:** an important requirement is absent or incomplete and likely blocks users, release, or maintainability.
-- **Medium:** the work is meaningfully incomplete, but the main flow may still work with limits or follow-up.
-- **Low:** the gap is minor, mostly polish, documentation, narrow test coverage, or process cleanup.
-
-## Outcome Counts
-
-- Implemented: <count>
-- Partially implemented: <count>
-- Missing: <count>
-- Skipped: <count>
-- Unverifiable: <count>
-- Not applicable: <count>
-
-## Missed, Skipped, Or Incomplete Work
-
-If no gaps were found, write:
-
-No missed, skipped, or incomplete plan items were found from the available evidence.
-
-If gaps were found, write one numbered section per gap:
-
-### 1. <plain-language gap title>
-
-- **Plan item:** <what the plan required>
-- **What happened:** <what the implementation did or did not do>
-- **Severity:** <Critical / High / Medium / Low>
-- **Why this severity:** <plain-language explanation>
-- **Remediation plan:** <specific next steps, or why no remediation is appropriate>
-
-## Validation And Testing Evidence
-
-- **Plan-required validation:** <commands/checks the plan required>
-- **Evidence found:** <what was actually run or shown>
-- **Missing evidence:** <required checks with no proof, or "None">
-
-## Assumptions And Limits
-
-- <assumptions made during the audit, or "None">
-- <evidence limits, unknowns, or blocked checks, or "None">
-
-## Readability Check
-
-- **Audience check:** Pass / Needs revision
-- **Notes:** <confirm the report avoids code-only explanations and is suitable for a reader who does not inspect the code>
-```
-
-The saved file contains only the parts in the structure above. Explain a term inside the part where it first appears.
 
 ## Output (OUTPUT)
 
@@ -214,14 +99,15 @@ The saved file contains only the parts in the structure above. Explain a term in
 
 Return a concise summary. Beyond the items below, repeat nothing that is in the file:
 
-- **Status**: `Success`, `Partial` or `Blocked`. Give the reason with `Blocked`, including when the file could not be written.
-- **File**: absolute path to the audit report
-- **Highest severity found**: Critical | High | Medium | Low | None | Unknown
-- **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run
-- **Questions (only if blocked)**: numbered list
+- **Status**: `success`, `partial` or `blocked`. With `blocked`, give the reason: the sub-agent's own, or that the sub-agent could not be started or the report could not be confirmed.
+- **File**: the path of the saved report
+- **Highest severity found**: the sub-agent's `highest_severity`
+- **Gaps**: the sub-agent's `gaps_count`
+- **Document review**: everything under `document_review` in the sub-agent's response
+- **Questions (only if blocked)**: the sub-agent's `blockers`, as a numbered list
 
 ## Notes
 
 - This command audits adherence to a plan, not the technical quality of the code.
-- The report is intentionally written for a non-coding stakeholder; preserve that audience when editing this command in the future.
-- The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the wording check in Step 9 cannot run.
+- The sub-agent owns the audit, the report and its layout. Any change to what is audited or to the report must be made in `.claude/agents/execution-auditor.md`, not here.
+- The `execution-auditor` sub-agent must be present in `.claude/agents/`, or this command cannot run.
