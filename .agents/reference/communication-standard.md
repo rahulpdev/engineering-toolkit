@@ -14,7 +14,7 @@ Assume the reader can follow any reasoning that is set out in full. Assume they 
 
 The reader already knows these terms. Use them without explaining them.
 
-- README, CLAUDE.md, API, SQL, MCP, YAML, frontmatter, sub-agent, primary agent, kebab-case, `allowed-tools`, PR, `$ARGUMENTS`, `description`, docstring
+- README, CLAUDE.md, API, SQL, MCP, YAML, frontmatter, sub-agent, primary agent, kebab-case, `allowed-tools`, PR, `$ARGUMENTS`, `description`, docstring, Codex, FastAPI, Supabase, Docker, Obsidian
 
 The reader does not want to see these words, except where one is the exact name of something in the code.
 
