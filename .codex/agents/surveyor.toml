@@ -37,81 +37,59 @@ This agent names no project, folder or framework. Take every such fact from the 
 
 Follow these steps in order:
 
-### 1. Snapshot Current Project State
+1. **Snapshot Current Project State.**
+   - Get a quick overview of how the files are laid out, and of recent work, before reading in more detail. Run the snapshot script once. Use the path you were passed as the whole command, with nothing before it and nothing after it.
 
-Get a quick overview of how the files are laid out, and of recent work, before reading in more detail. Run the snapshot script once. Use the path you were passed as the whole command, with nothing before it and nothing after it.
+2. **Load Project Requirements and Architecture.**
+   - Read these documents in full, where they exist:
+     - @docs/PRD.md, the PRD (product requirements document)
+     - @docs/TAD.md, the TAD (technical architecture document)
+     - `README.md` at the project root
+   - If the PRD or the TAD is not at that path, look for the project's requirements and architecture documents under another name, starting from the root `README.md`. Record under **Missing evidence** any you could not find.
 
-### 2. Load Project Requirements and Architecture
+3. **Read Project Configuration and Entry Points.**
+   - Read the configuration files that state the project's dependencies, versions and tool settings (for example `pyproject.toml`, `package.json`, `tsconfig.json`, `Package.swift`, `manifest.json`).
+   - Read the main entry points, the files the application starts running from, to understand how the application is wired together. Find them from the architecture section of `CLAUDE.md`, the TAD and the configuration files.
+   - Read the foundational definitions that every component builds on: the shared definitions of what each kind of record holds, the shared error types, and the code that connects to wherever the project keeps its data.
+   - Never open a file that holds secrets, such as `.env`. An example file, such as `.env.example`, is safe to read.
+   - **Skip `.claude/` folder, all `.agents/` subfolders (except `.agents/examples`), and the `docs/options/` and `docs/reviews/` folders**.
 
-Read these documents in full, where they exist:
+4. **Map Current Implementation State.**
+   - A component is one part of the system as the project's own documents divide it, such as a feature slice, a package, a module or a build target. Take the list of components from the architecture section of `CLAUDE.md` and from the TAD, then check it against the folders. Where the documents and the folders disagree, report both in the Watch List part, under Observations.
+   - **Shared code**: which modules serve every component, what does each provide, and which entry points or components depend on it?
+   - **Each component**: which of the files the architecture prescribes for a component does it have, including its tests? Note its primary entry points, what it depends on, where it reads or writes stored data, which outside services it calls, and how it interacts with other components.
+   - **Tests that cross components**: what coverage exists above the level of one component, and which flows from an entry point through to stored data or an outside service are exercised?
+   - **Status**: give shared code and each component one status. It is **Built** when it has every file the architecture prescribes for it, including its tests, **Partial** when it has some of them, **Not started** when it has none, and **Not planned** when the project's documents call for no such part.
 
-- @docs/PRD.md, the PRD (product requirements document)
-- @docs/TAD.md, the TAD (technical architecture document)
-- `README.md` at the project root
+5. **Review Stored Data.**
+   - Work out whether the project keeps data between runs, and where: a database, files it writes, or storage the host application provides.
+   - If it does, find where the structure of that data is defined, such as migration files (the scripts that create or change database tables), schema files or record definitions in the code. Read them to understand what is in place and which rules apply to it.
+   - If it keeps no data between runs, say so in the report.
 
-If the PRD or the TAD is not at that path, look for the project's requirements and architecture documents under another name, starting from the root `README.md`. Record under **Missing evidence** any you could not find.
+6. **Identify Implementation Gaps and Unknowns.**
+   - Cross-reference the PRD feature list and TAD component architecture against the actual codebase to determine:
+     - Which features are **Built** (code and tests, plus any stored-data definitions the feature needs)
+     - Which features are **Partial** (some files exist)
+     - Which features are **Not started** (no files yet)
+     - Any **open decisions** listed in the TAD that affect planning
+   - For each feature implementation-status or planning-readiness finding, label whether it is **Observed**, **Inferred**, or **Unknown**, as the Saved File section defines those labels. Record where you read each Observed or Inferred finding, in the form that section gives. If the codebase or docs do not provide enough evidence, say exactly what is missing and capture the unknowns that must be resolved before planning.
+   - If a specific feature was passed as the feature focus, deep-dive into:
+     - The PRD section for that feature (requirements, interface contracts, acceptance criteria)
+     - The TAD section (component design, data model, interface contracts)
+     - Any existing code that the feature depends on or interacts with
 
-### 3. Read Project Configuration and Entry Points
+7. **Read the Communication Standard.**
+   - Read `.agents/reference/communication-standard.md` in full. The report must follow it. The rule in step 3 about folders to skip does not apply to this file.
 
-- Read the configuration files that state the project's dependencies, versions and tool settings (for example `pyproject.toml`, `package.json`, `tsconfig.json`, `Package.swift`, `manifest.json`).
-- Read the main entry points, the files the application starts running from, to understand how the application is wired together. Find them from the architecture section of `CLAUDE.md`, the TAD and the configuration files.
-- Read the foundational definitions that every component builds on: the shared definitions of what each kind of record holds, the shared error types, and the code that connects to wherever the project keeps its data.
+8. **Save the Report.**
+   - Write the report as the Saved File section describes. Take the time from `date '+%Y-%m-%d-%H%M%S'`, and create the `docs/reviews/` folder if it does not exist.
 
-Never open a file that holds secrets, such as `.env`. An example file, such as `.env.example`, is safe to read.
+9. **Run the Document Review.**
+   - Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report saved in step 8. Follow the instruction that closes its response, using Edit on the report file only.
+   - Correct wording only. Do not change a status, an **Observed**, **Inferred** or **Unknown** label, or a fact, and ignore any finding about a heading or field name that the Saved File section sets. You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user. If the `document-reviewer` cannot be started, or reports that it is blocked, leave the report as saved, set `document_review.status` to `not-run` and continue.
 
-**Skip `.claude/` folder, all `.agents/` subfolders (except `.agents/examples`), and the `docs/options/` and `docs/reviews/` folders**.
-
-### 4. Map Current Implementation State
-
-A component is one part of the system as the project's own documents divide it, such as a feature slice, a package, a module or a build target. Take the list of components from the architecture section of `CLAUDE.md` and from the TAD, then check it against the folders. Where the documents and the folders disagree, report both in the Watch List part, under Observations.
-
-- **Shared code**: which modules serve every component, what does each provide, and which entry points or components depend on it?
-- **Each component**: which of the files the architecture prescribes for a component does it have, including its tests? Note its primary entry points, what it depends on, where it reads or writes stored data, which outside services it calls, and how it interacts with other components.
-- **Tests that cross components**: what coverage exists above the level of one component, and which flows from an entry point through to stored data or an outside service are exercised?
-- **Status**: give shared code and each component one status. It is **Built** when it has every file the architecture prescribes for it, including its tests, **Partial** when it has some of them, **Not started** when it has none, and **Not planned** when the project's documents call for no such part.
-
-### 5. Review Stored Data
-
-Work out whether the project keeps data between runs, and where: a database, files it writes, or storage the host application provides.
-
-If it does, find where the structure of that data is defined, such as migration files (the scripts that create or change database tables), schema files or record definitions in the code. Read them to understand what is in place and which rules apply to it.
-
-If it keeps no data between runs, say so in the report.
-
-### 6. Identify Implementation Gaps and Unknowns
-
-Cross-reference the PRD feature list and TAD component architecture against the actual codebase to determine:
-
-- Which features are **Built** (code and tests, plus any stored-data definitions the feature needs)
-- Which features are **Partial** (some files exist)
-- Which features are **Not started** (no files yet)
-- Any **open decisions** listed in the TAD that affect planning
-
-For each feature implementation-status or planning-readiness finding, label whether it is **Observed**, **Inferred**, or **Unknown**, as the Saved File section defines those labels. Record where you read each Observed or Inferred finding, in the form that section gives. If the codebase or docs do not provide enough evidence, say exactly what is missing and capture the unknowns that must be resolved before planning.
-
-If a specific feature was passed as the feature focus, deep-dive into:
-
-- The PRD section for that feature (requirements, interface contracts, acceptance criteria)
-- The TAD section (component design, data model, interface contracts)
-- Any existing code that the feature depends on or interacts with
-
-### 7. Read the Communication Standard
-
-Read `.agents/reference/communication-standard.md` in full. The report must follow it. The rule in step 3 about folders to skip does not apply to this file.
-
-### 8. Save the Report
-
-Write the report as the Saved File section describes. Take the time from `date '+%Y-%m-%d-%H%M%S'`, and create the `docs/reviews/` folder if it does not exist.
-
-### 9. Run the Document Review
-
-Start the `document-reviewer` sub-agent once and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report saved in step 8. Follow the instruction that closes its response, using Edit on the report file only.
-
-Correct wording only. Do not change a status, an **Observed**, **Inferred** or **Unknown** label, or a fact, and ignore any finding about a heading or field name that the Saved File section sets. You cannot tell the user anything directly, so record under `document_review` in your output what that instruction says to tell the user. If the `document-reviewer` cannot be started, or reports that it is blocked, leave the report as saved, set `document_review.status` to `not-run` and continue.
-
-### 10. Return the Output
-
-Produce the final YAML block as specified in the Output section.
+10. **Return the Output.**
+    - Produce the final YAML block as specified in the Output section.
 
 ## Decision Discipline
 
@@ -267,7 +245,6 @@ recommended_next_action:
 
 ## Notes
 
-- The Process steps and the report's layout are carried over as written from the `prime` command that the `/prime` skill replaced, so they keep its headings and wording and do not follow the sub-agent template's form for steps.
 - The `document-reviewer` sub-agent must be present in `.claude/agents/`, or the document review in step 9 cannot run.
 """
 model = "gpt-5.4"

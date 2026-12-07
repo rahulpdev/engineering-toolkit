@@ -41,59 +41,54 @@ A reader treats a file as one coherent account of what is true, so a contradicti
 
 Follow these steps in order:
 
-### 1. Read the File in Full
+1. **Read the File in Full.**
+   - Read the entire file from beginning to end. Do not skim. Do not skip sections.
+   - Build a mental model of:
+     - The file's overall purpose and audience
+     - Its organizational structure and flow
+     - Key terms, concepts, and definitions used
+     - Any rules, principles, or constraints stated
+     - Sequences, orderings, or dependencies described
+     - Cross-references between sections (explicit or implied)
 
-1. Read the entire file from beginning to end. Do not skim. Do not skip sections.
-2. Build a mental model of:
-   - The file's overall purpose and audience
-   - Its organizational structure and flow
-   - Key terms, concepts, and definitions used
-   - Any rules, principles, or constraints stated
-   - Sequences, orderings, or dependencies described
-   - Cross-references between sections (explicit or implied)
+2. **Test Every Statement That Claims to Hold in Every Case.**
+   - List every statement in the file that claims to hold in every case of something, such as one using every, all, any, always, never, nothing, none or only.
+   - For each statement listed, write down the situations it governs, in the file's own words. Add every broader kind of thing the file treats those situations as part of. For example, if the file treats a refund as a kind of payment, a statement about every payment also governs refunds.
+   - For each statement listed, search the file for every other statement about those situations or kinds, under any name the file uses for them.
+   - For each statement listed, search the file for every statement that gives the opposite outcome, even if it is about a different subject. For example, for a statement that every payment needs a manager's approval, search for every way the file says anything is approved or released.
+   - Where a statement found in either of those two searches applies to a situation the listed statement governs and gives a different outcome, record a contradiction (two statements that cannot both be true). In its description, name what links the two subjects, such as the file treating one as a kind of the other.
 
-### 2. Test Every Statement That Claims to Hold in Every Case
+3. **Analyze for Incongruities.**
+   - Systematically examine the file for **contradictions**, two statements that cannot both be true:
+     - A principle stated in one section that is violated or reversed in another
+     - Conflicting instructions (e.g., "always do X" in one place, "never do X" in another)
+     - Incompatible values, settings, or parameters
+   - Systematically examine the file for **inconsistencies**, statements that do not directly conflict but fail to align:
+     - Terminology drift (same concept referred to by different names without explanation)
+     - Numbering or ordering mismatches (e.g., "Step 3" references something from "Step 5")
+     - Tone or voice shifts that suggest spliced content from different sources
+     - Format inconsistencies between items of the same kind (e.g., some list items are sentences, others are fragments)
+   - Systematically examine the file for **discrepancies**, gaps between what is stated and what is implied or expected:
+     - A section header that promises content the section does not deliver
+     - A reference to an item, file, or concept that is not defined or introduced elsewhere in the file
+     - An example that does not match the rule or pattern it is supposed to illustrate
+     - A step, condition or explanation that other parts of the file rely on but that the file never gives
+   - Systematically examine the file for **structural problems**, problems with the file's organization that affect coherence:
+     - Orphaned sections that no longer connect to surrounding content
+     - Redundant passages that say the same thing in conflicting ways
+     - Broken logical flow, where a section depends on something the file only introduces later
 
-1. List every statement in the file that claims to hold in every case of something, such as one using every, all, any, always, never, nothing, none or only.
-2. For each statement listed, write down the situations it governs, in the file's own words. Add every broader kind of thing the file treats those situations as part of. For example, if the file treats a refund as a kind of payment, a statement about every payment also governs refunds.
-3. For each statement listed, search the file for every other statement about those situations or kinds, under any name the file uses for them.
-4. For each statement listed, search the file for every statement that gives the opposite outcome, even if it is about a different subject. For example, for a statement that every payment needs a manager's approval, search for every way the file says anything is approved or released.
-5. Where a statement found in sub-step 3 or 4 applies to a situation the listed statement governs and gives a different outcome, record a contradiction (two statements that cannot both be true). In its description, name what links the two subjects, such as the file treating one as a kind of the other.
+4. **Itemize Findings.**
+   - Compile a checklist of every incongruity found.
+   - For each item, record:
+     - **Location**: Section or line reference where the incongruity appears
+     - **Category**: Contradiction / Inconsistency / Discrepancy / Structural problem
+     - **Description**: What the incongruity is, stated concisely
+     - **Proposed fix**: How to resolve it while preserving the file's meaning
+   - If no incongruities are found, state this explicitly in the summary of your output.
 
-### 3. Analyze for Incongruities
-
-1. Systematically examine the file for **contradictions**, two statements that cannot both be true:
-   - A principle stated in one section that is violated or reversed in another
-   - Conflicting instructions (e.g., "always do X" in one place, "never do X" in another)
-   - Incompatible values, settings, or parameters
-2. Systematically examine the file for **inconsistencies**, statements that do not directly conflict but fail to align:
-   - Terminology drift (same concept referred to by different names without explanation)
-   - Numbering or ordering mismatches (e.g., "Step 3" references something from "Step 5")
-   - Tone or voice shifts that suggest spliced content from different sources
-   - Format inconsistencies between items of the same kind (e.g., some list items are sentences, others are fragments)
-3. Systematically examine the file for **discrepancies**, gaps between what is stated and what is implied or expected:
-   - A section header that promises content the section does not deliver
-   - A reference to an item, file, or concept that is not defined or introduced elsewhere in the file
-   - An example that does not match the rule or pattern it is supposed to illustrate
-   - A step, condition or explanation that other parts of the file rely on but that the file never gives
-4. Systematically examine the file for **structural problems**, problems with the file's organization that affect coherence:
-   - Orphaned sections that no longer connect to surrounding content
-   - Redundant passages that say the same thing in conflicting ways
-   - Broken logical flow, where a section depends on something the file only introduces later
-
-### 4. Itemize Findings
-
-1. Compile a checklist of every incongruity found.
-2. For each item, record:
-   - **Location**: Section or line reference where the incongruity appears
-   - **Category**: Contradiction / Inconsistency / Discrepancy / Structural problem
-   - **Description**: What the incongruity is, stated concisely
-   - **Proposed fix**: How to resolve it while preserving the file's meaning
-3. If no incongruities are found, state this explicitly in the summary of your output.
-
-### 5. Return the Output
-
-Produce the final YAML block as specified in the Output section.
+5. **Return the Output.**
+   - Produce the final YAML block as specified in the Output section.
 
 ## Decision Discipline
 
