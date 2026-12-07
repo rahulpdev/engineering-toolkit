@@ -77,7 +77,7 @@ The reader does not want to see these words, except where one is the exact name 
 
 ## Documents
 
-20. **Standing alone.** Write a document so that someone who has not seen the conversation or the request behind it can understand it. State its subject, purpose and scope at the start. Explain inside the document each term and reference the reader may not know, even if the conversation has explained it. Where timing matters, give the date or period, and do not rely on an unexplained "currently" or "recently".
+20. **Standing alone.** Write a document so that someone who has not seen the conversation or the request behind it can understand it. State its subject, purpose and scope at the start. Explain each term and reference the reader may not know where the document first uses it, even if the conversation has explained it. Where timing matters, give the date or period, and do not rely on an unexplained "currently" or "recently".
     - Example: NATO is the North Atlantic Treaty Organisation. It’s a military alliance that was created in 1949 by the US, Canada and a number of Western countries including the UK.
 21. **Headings and summary.** Use headings where they help the reader find things, and make each say what its section contains. Where a document's length and purpose warrant one, open with a summary that gives the main findings, conclusions and recommendations themselves, not a list of topics. Keep in the summary any condition that qualifies a main conclusion.
     - Before: A recommendation is made about transferring staff
