@@ -141,6 +141,13 @@ So that <benefit/value>
 - Plan for backward compatibility if needed
 - Consider scalability implications
 
+**Choices That Belong To The User:**
+
+- Where a choice belongs to the user and is still unmade after the questions asked in Phase 2, propose an answer and write the tasks to it
+- List each such choice under the Plan's `OPEN DECISIONS` heading
+- Never write a task that tells the execution agent to ask the user
+- Where a choice depends on a result of the work itself, write into the task what to do for each result
+
 ### Phase 5: Plan Structure Generation
 
 **Create a comprehensive plan in the layout the Saved File section gives.**
@@ -406,6 +413,14 @@ Execute every command to ensure zero regressions and 100% feature correctness.
 ## NOTES
 
 <Additional context, design decisions, trade-offs>
+
+---
+
+## OPEN DECISIONS
+
+The tasks above follow each proposed answer below. As the user makes a decision, the agent working with the user changes the tasks where the decision differs from the proposed answer, records the decision under NOTES and removes the entry. The plan is complete when this section reads "None".
+
+<A numbered list with one entry for each choice that belongs to the user and that the user has not made: the decision to make, the proposed answer, the reason for it and its source, and the tasks written to it. Write "None" when there are none.>
 ```
 
 ## Quality Criteria
@@ -474,4 +489,5 @@ After creating the Plan, provide the items below. Beyond them, repeat nothing th
 - Full path to created Plan file
 - Estimated confidence score for one-pass success
 - Departures, when the feature description named a problem definition or a solution option: how many the Plan lists and how many of those contradict the definition, or that the departure check did not run
+- Open decisions: how many the Plan lists under its `OPEN DECISIONS` heading
 - What the document-reviewer's closing instruction says to tell the user
