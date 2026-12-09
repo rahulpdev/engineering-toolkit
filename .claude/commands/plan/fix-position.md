@@ -1,6 +1,6 @@
 ---
 description: Review the conversation, state the current problem definition, check it against required standards, report the gaps found and a verdict, save a cleaner replacement definition that records settled decisions and names any open decisions.
-argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the PRD, the TAD and the latest prime report, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
+argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the latest prime report and the PRD, the TAD and the roadmap where the project has them, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
 allowed-tools: Read, Write, Edit, Agent, Bash(mkdir:*), Bash(test:*), AskUserQuestion
 ---
 
@@ -49,7 +49,7 @@ Follow these steps in order:
    - **Outcome clarity**: Is "done" concrete enough to guide design choices? For every requirement the definition names, the expected outcome must be classified as one of:
      - `must succeed`: the behaviour works as described every time.
      - `may degrade`: a late, partial or weaker result is acceptable, within the limit described.
-     - `must warn`: the required result is that the user is told what the item describes; the item states whether the action goes ahead.
+     - `must warn`: the user must be told what the requirement describes. The requirement itself says whether the action then goes ahead.
      - `must fail`: the action is refused or stopped as described, and that refusal is the required result.
      - `deferred`: the requirement belongs to this piece of work but is left for a later loop, and nothing in this loop checks it.
      - `out of scope`: the requirement is not part of this piece of work.
@@ -76,7 +76,7 @@ Follow these steps in order:
      - `Inference`
    - If an issue could fit more than one label, choose the label closest to its root cause.
 9. Decide the standards verdict.
-   - The verdict says whether the saved definition can be acted on. It follows from Step 4 and the gaps found in Step 7 alone, so a standard that fails in Step 6 changes it only through such a gap.
+   - The verdict says whether the saved definition can be acted on. It depends only on Step 4 and on the gaps found in Step 7. A standard that fails in Step 6 changes the verdict only if it produces a gap that would force whoever designs the solution to invent product behaviour, acceptance thresholds, or failure semantics.
    - Use exactly one of these phrases:
      - `Meets required standards`
      - `Meets required standards, with open decisions named`
@@ -170,7 +170,7 @@ Return a concise, easy-to-scan report:
   - If there are no gaps or reasoning issues, write `No material gaps or issues found.`
 - **Settled decisions used**: short bullet list of explicit decisions that affected the assessment, or `None found.`
 - **Saved definition**: the path of the file saved in Step 11.
-- **PRD and TAD**: only when the saved `Reference files` list lacks either one, say which is missing and that passing both paths on invocation adds them.
+- **PRD, TAD and roadmap**: only when the saved `Reference files` list lacks one of them, say which is not listed and that passing its path on invocation adds it if the project has one.
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
 
 ## Notes
