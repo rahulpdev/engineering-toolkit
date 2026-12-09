@@ -55,15 +55,16 @@ Follow these steps in order:
 3. **Fix each incongruity.**
    - If the sub-agent reported no findings, skip to Step 5.
    - Work through the findings from Step 2 **one at a time**, in order. For each one:
-     1. Judge whether it is an incongruity or an intentional choice by the author, against the intent behind the edits that triggered this review. If you are uncertain, leave the file unchanged at that place, and record the finding as unresolved with the reason.
-     2. Apply the proposed fix, or a smaller one that keeps the intent behind the edits.
-     3. Verify the fix resolves the stated incongruity.
-     4. Check that the fix has not altered the meaning or functioning of the surrounding content.
-     5. Record the finding as fixed or unresolved, with the reason for what you did.
+     1. Judge whether it is an incongruity or an intentional choice by the author, against the intent behind the edits that triggered this review. If you are uncertain, leave the file unchanged at that place, record the finding as unresolved with the reason, and go on to the next finding.
+     2. Judge whether the incongruity has one right fix: only one change could resolve it, or the intent behind the edits settles which of the conflicting statements stands. If resolving it means choosing between two things the file states, and that intent does not settle the choice, leave the file unchanged at that place, record the finding as unresolved with the choice the user has to make, and go on to the next finding.
+     3. Apply the proposed fix, or a smaller one that keeps the intent behind the edits.
+     4. Verify the fix resolves the stated incongruity.
+     5. Check that the fix has not altered the meaning or functioning of the surrounding content.
+     6. Record the finding as fixed or unresolved, with the reason for what you did.
    - **Guiding constraint**: Every fix must be the **minimum change** that resolves the incongruity. Do not refactor, rephrase for style, or "improve" content beyond what is required for internal consistency. The file's voice and structure belong to its author: you are a proofreader for coherence, not an editor for quality.
 
 4. **Re-review the file.**
-   - After all fixes are applied, read the entire **Target file** again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, or discrepancies.
+   - After all fixes are applied, read the entire **Target file** again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, discrepancies or structural problems.
    - If new incongruities are found, add them to the list of findings, fix them following the same discipline as Step 3, and re-review again until the file is clean.
 
 5. **Verify success criteria.**
@@ -128,14 +129,14 @@ A contradiction is two statements that cannot both be true. An inconsistency is 
 
 If no incongruities were found:
 
-> The file is internally consistent. No contradictions, inconsistencies, or discrepancies were detected.
+> The file is internally consistent. No contradictions, inconsistencies, discrepancies or structural problems were detected.
 
 ---
 
 ## Success Criteria Verification
 
 - [ ] **Completeness**: Every finding recorded as fixed or unresolved, with its reason
-- [ ] **Preservation**: File meaning and function unchanged by fixes
+- [ ] **Preservation**: File meaning and function not materially altered by fixes
 - [ ] **Intent retention**: Original edit intent preserved
 
 ---

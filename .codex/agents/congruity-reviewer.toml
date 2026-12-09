@@ -123,7 +123,7 @@ blockers:
 
 recommended_next_action:
   handoff_mode: "act-immediately"
-  instruction: "Without waiting for the user, work through the findings in order. For each one, either apply the minimum fix that resolves it while keeping the intent behind the file's latest edits, or leave the file unchanged where the finding is an intentional choice. Then report every finding with what you did about it and the reason. State any assumption or material inference you made in deciding."
+  instruction: "Without waiting for the user, work through the findings in order. For each one, apply the minimum fix that resolves it while keeping the intent behind the file's latest edits. Leave the file unchanged in either of two cases: the finding is an intentional choice, or resolving it means choosing between two things the file states and the intent behind the edits does not show which one is right. Then report every finding with what you did about it and the reason. State any assumption or material inference you made in deciding."
 ```
 
 ## Notes
