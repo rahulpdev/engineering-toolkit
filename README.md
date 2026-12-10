@@ -45,7 +45,7 @@ Each item below is a folder. Its own README lists the files inside it.
 - [`.claude/agents/`](.claude/agents/README.md): **Claude Code sub-agents**: single-purpose agents that a primary agent hands a specialised task to. Copy to a project's `.claude/agents/`.
 - [`.claude/skills/`](.claude/skills/README.md): **Claude Code skills**: the skills below, each run as `/<name>`:
   - `check-ignore-comments` reports on every comment that switches off a code check;
-  - `draft-project-document` drafts a project's blueprint, PRD or TAD;
+  - `draft-project-document` drafts a project's blueprint, PRD, TAD or build roadmap (the table that divides the whole build into pieces of work);
   - `new-worktree` and `merge-worktrees` start and finish a piece of work in its own worktree;
   - `prime` has a sub-agent report a project's current state;
   - `task-structuring` turns a rough request into a tightly scoped work brief for another AI model;

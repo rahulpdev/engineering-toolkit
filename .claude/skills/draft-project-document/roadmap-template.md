@@ -1,0 +1,36 @@
+# Build Roadmap
+
+**Project Name:** [Project name]
+**Drafted from:** the PRD (product requirements document) at [path of the PRD] and the TAD (technical architecture document) at [path of the TAD]
+**Date drafted:** [YYYY-MM-DD]
+
+This roadmap divides the whole build into pieces of work, one to a row. The order of the rows is not an order of priority. The key at the end says what each column holds.
+
+Three changes to the build change this roadmap:
+
+- A decision that a row waits on is made. Remove it from that row's Decisions awaited column.
+- A shared part must change. Add a row for the change.
+- Helper code that one slice wrote for itself is needed by a third slice. Add a row that moves the code into a shared part.
+
+A slice is a folder of its own in which one feature's code sits. A shared part belongs to no one slice, and the slices are built on it.
+
+## Increment [number]: [the increment's name in the TAD]
+
+| Row | Slug | Status | Depends on | Decisions awaited | Acceptance criteria | Standing criteria | NFRs | Features | Follows | New design decision | What it adds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [number] | [slug] | to do | [rows, or "none"] | [decisions, or "none"] | [criteria, or "none"] | [criteria, or "none"] | [NFRs, or "none"] | [features, or "shared"] | [rows, or "none"] | [the decision, or "none"] | [the result] |
+
+## Key
+
+- **Row**: the row's number. The number identifies the row and never changes, and other rows refer to a row by it. A row added after the roadmap was drafted takes the next unused number, so the numbers do not always run in order down the table.
+- **Slug**: a name for the row of two or three words in kebab-case, such as `job-queue`. No two rows share a slug. It names the files and the branch made for the row's work.
+- **Status**: "to do" or "done". A row is done only when every acceptance criterion listed against it is fully true.
+- **Depends on**: every earlier row this row relies on for its code, its stored data or a decision that row settles, or "none".
+- **Decisions awaited**: every decision not yet made that the row waits on, or "none". A decision carries the identifier the PRD or the TAD gives it. Where neither gives it one, the decision is named here. A row may start when every row under Depends on is done and this column says "none".
+- **Acceptance criteria**: the acceptance criteria that this row is the first to prove in full. An acceptance criterion is one testable statement in the PRD that must be true before a feature counts as finished. Each appears against one row only. Where the PRD holds no statement that shows the row works, this column cites one from the TAD.
+- **Standing criteria**: the acceptance criteria that must stay true while this row is built. A standing criterion appears first against the row where its test is written, then against every later row where it must still hold. It is listed in this column only, and never under Acceptance criteria.
+- **NFRs**: the NFRs that apply to the row, or "none". An NFR (non-functional requirement) is a requirement in the PRD on how well the application works, such as its cost, its speed or its accessibility.
+- **Features**: the features in the PRD that the row builds. "shared" marks a row that builds a shared part, something that belongs to no one slice and that the slices are built on.
+- **Follows**: the earlier rows that build a part of the same kind as this row builds, and so give this row an example to follow, or "none".
+- **New design decision**: the choice this row makes about how a part of the application is built, where no earlier row gives an example to follow, or "none". A row holds one at most. The row's own feature plan makes this choice. An entry under Decisions awaited is different: someone else must make that decision before the row can start.
+- **What it adds**: the one result that a user, or a later row, can use once the row is done.
