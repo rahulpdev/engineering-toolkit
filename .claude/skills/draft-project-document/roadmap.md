@@ -2,7 +2,7 @@
 
 This file holds what is specific to drafting a build roadmap. A build roadmap is a table that divides the whole build of an application into pieces of work, one piece to a row, each row below the rows it depends on. It is written from the PRD (product requirements document), which sets out what the application must do, and the TAD (technical architecture document), which sets out how the application will be built. The `draft-project-document` skill, a saved set of instructions that the user starts by name, reads this file and refers to its sections by name.
 
-Each row is later built from one feature plan, the written plan an AI agent follows to build it. The roadmap tells the writer of that plan what the row covers, what it must satisfy and what must be done before it. It also shows that every requirement in the PRD has a row that must meet it. The template, the blank roadmap that the skill copies, sets the structure.
+The roadmap shows that every requirement in the PRD has a row that must meet it. The template, the blank roadmap that the skill copies, sets the structure.
 
 ## Arguments
 
@@ -18,7 +18,7 @@ Each row is later built from one feature plan, the written plan an AI agent foll
 
 ## What to take from each input
 
-- **Template**: note the heading block (the lines at the top that give the project's name, the two source documents and the date, with the paragraphs and list under them), the twelve column headings of the table, and the key, which says what each column holds.
+- **Template**: note the heading block (the lines at the top that give the project's name, the two source documents and the date, with the paragraphs and list under them), the eleven column headings of the table, and the key, which says what each column holds.
 - **PRD**: build three lists, each entry with the identifier the PRD gives it.
   - _Features_: every feature the PRD puts in scope.
   - _Acceptance criteria_: every acceptance criterion, a testable statement that must be true before a feature counts as finished.
@@ -52,28 +52,27 @@ If the answer to a point is no, the point is not settled, and the skill has you 
    - Put part of one thing in a row of its own in three cases only:
      - **A shared part.** A shared part is something that belongs to no one slice and that the slices are built on, such as code they all call or a log they all write to. It gets a row of its own, and no row that works in a slice builds it or changes it. Data or code that belongs to one slice, and that another slice only reads or calls, is not a shared part: the row that uses it depends on the row that builds it.
      - **Work that waits on an open decision.** It gets a row of its own, so that the work which does not wait on the decision can be built without it.
-     - **More than one new design decision.** A design decision is a choice about how a part of the application is built. It is new when no row that this row depends on, directly or through other rows, builds something of the same kind. The first pop-up box in an application is a new design decision, and the second is not. A row holds at most one, so each further new design decision goes in a row of its own, with the work that needs it.
+     - **More than one new design decision.** A design decision is a choice about how a part of the application is built. It is new when no row that this row depends on, directly or through other rows, gives an example of how to build it. An earlier row gives an example when it builds something in the same way, even where the thing built is different. The first pop-up box in an application is a new design decision, and the second is not. A row holds at most one, so each further new design decision goes in a row of its own, with the work that needs it.
    - Give no row to work for which the PRD and the TAD hold no statement that would show it works. Put that work in the row whose result needs it, so that the statements listed against that row show it works.
 3. **Order and number the rows.**
    - Place each row in the delivery increment its work belongs to, and keep the increments in the TAD's order.
    - Place each row below every row it depends on. A row depends on another row when it relies on something that row produces: its code, its stored data or a decision it settles. A row that takes an earlier row's work as its example depends on that row.
-   - Number the rows once across the whole roadmap, from the top.
+   - Give each row an identifier, `ro001`, `ro002` and so on, once across the whole roadmap, from the top.
 4. **Write the rows into the file** with Edit.
    - Fill in the three lines of the heading block. Leave the paragraphs and the list under them as the template gives them.
    - Give each delivery increment a heading and a table of its own, copied from the template's, and name the increment as the TAD names it. Keep the key once, below the last table, as the template gives it.
    - Fill every cell of every row as below. Write "none" in a cell that has nothing to list.
-     - **Row**: the number.
+     - **Row**: the row's identifier.
      - **Slug**: a name for the row of two or three words in kebab-case, such as `job-queue`. Give no two rows the same slug.
      - **Status**: "to do".
-     - **Depends on**: every earlier row the row depends on, by number. Leave none out because it sits higher in the table. Rows are not always built from the top down, so a row's place does not stand in for an entry here.
+     - **Depends on**: every earlier row the row depends on, by identifier. Leave none out because it sits higher in the table. Rows are not always built from the top down, so a row's place does not stand in for an entry here.
      - **Decisions awaited**: every entry on the open decisions list that the row waits on. Use the identifier the PRD or the TAD gives the decision. Where neither gives one, name the decision in a few words and use the same words on every row that waits on it.
      - **Acceptance criteria**: list every acceptance criterion in the PRD against exactly one row, the row where it can first be proven in full. A standing criterion, which the next entry defines, is the exception and does not go in this column.
      - **Standing criteria**: a standing criterion is an acceptance criterion that must stay true as later rows are built, such as one that says every test passes on a large set of data. List it in this column only: against the row where its test is first written, and against every later row where it must still hold.
      - **NFRs**: list every NFR against each row it applies to, even where an acceptance criterion already names it.
      - A row with nothing in the Acceptance criteria, Standing criteria and NFRs columns has nothing to show that it works. Cite in its Acceptance criteria column a statement from the TAD that says what the row's work must do, with the TAD section it comes from. A row that builds a shared part most often needs this, because the PRD describes what users see and a shared part has no user.
      - **Features**: the features in the PRD that the row builds, or "shared" for a row that builds a shared part. Every feature in the PRD must appear against at least one row.
-     - **Follows**: the earlier rows that build a part of the same kind as this row builds, and so give this row an example to follow.
-     - **New design decision**: the row's new design decision, named in a few words. A row may have an entry in both this column and Follows, but never "none" in both: work that makes no new design decision must be following something.
+     - **Pattern**: the identifier of each earlier row that gives this row an example of how to build its work. Where the row holds a new design decision, add a tag for it: `new01` for the first in the roadmap, `new02` for the second, and so on, so that each new design decision has a tag of its own. A cell may hold identifiers, one tag, or both, but never "none": work that makes no new design decision must be following something.
      - **What it adds**: the one result that a user or a later row can use once the row is done.
 
 ## Checks
@@ -102,12 +101,12 @@ Below the checks are the questions that the roadmap's drafter put to the user, w
 5. Every criterion, NFR and feature the roadmap lists exists in the PRD, except a statement under Acceptance criteria that cites the TAD. Each such statement matches what the TAD says at the place cited.
 6. No row says "none" under Acceptance criteria, Standing criteria and NFRs together.
 7. Every row named under Depends on sits above the row that names it.
-8. Every row named under Follows sits above the row that names it, and the row that names it depends on it, directly or through other rows.
-9. No row says "none" under both Follows and New design decision, and no row lists more than one new design decision.
+8. Every row named under Pattern sits above the row that names it, and the row that names it depends on it, directly or through other rows.
+9. Every Pattern cell holds row identifiers, a tag such as `new01`, or both. No cell holds more than one tag, and no tag appears on more than one row.
 10. Every entry under Decisions awaited is a decision that the PRD or the TAD records as not yet made.
 11. The roadmap has one table for each delivery increment the TAD proposes, in the TAD's order. A delivery increment is a stage of the build that leaves something a named audience can use.
-12. Every table has the twelve columns the key lists, every cell is filled, every status is "to do", and no text in square brackets remains.
-13. Every slug is two or three words in kebab-case, and no two rows share a slug.
+12. Every table has the eleven columns the key lists, every cell is filled, every status is "to do", and no text in square brackets remains.
+13. Every row identifier is `ro` followed by three digits, every slug is two or three words in kebab-case, and no two rows share an identifier or a slug.
 
 Questions put to the user, and the user's answers: [each question and its answer, or "None"]
 
@@ -122,7 +121,7 @@ The skill has you keep a judgement log, a running record of each judgement you m
 - each point you determined under _Points to settle before writing_, with its answer
 - each place where the PRD and the TAD left it to you whether work is one thing: work you kept in one row that could have been two, and work you split that could have been one
 - each part you treated as a shared part
-- each new design decision you named
+- each new design decision, with its tag, saying what it is
 - each acceptance criterion you treated as a standing criterion
 - each statement you cited from the TAD under Acceptance criteria
 - each open decision you named yourself because neither document identifies it
@@ -140,7 +139,7 @@ The skill's report to the user has fields named What you did, Check results and 
 - Take every feature, acceptance criterion and NFR from the PRD. Add none, and reword none. The one exception is a statement cited from the TAD under Acceptance criteria, as _Drafting_ describes.
 - Do not settle an open decision. List it against the rows that wait on it.
 - Do not add, remove, rename or reorder the template's columns.
-- Do not write a feature plan or any code; draft the roadmap only.
+- Do not write any code; draft the roadmap only.
 
 ## Notes
 

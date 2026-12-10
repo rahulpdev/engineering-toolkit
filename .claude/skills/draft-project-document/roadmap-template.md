@@ -16,13 +16,13 @@ A slice is a folder of its own in which one feature's code sits. A shared part b
 
 ## Increment [number]: [the increment's name in the TAD]
 
-| Row | Slug | Status | Depends on | Decisions awaited | Acceptance criteria | Standing criteria | NFRs | Features | Follows | New design decision | What it adds |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [number] | [slug] | to do | [rows, or "none"] | [decisions, or "none"] | [criteria, or "none"] | [criteria, or "none"] | [NFRs, or "none"] | [features, or "shared"] | [rows, or "none"] | [the decision, or "none"] | [the result] |
+| Row | Slug | Status | Depends on | Decisions awaited | Acceptance criteria | Standing criteria | NFRs | Features | Pattern | What it adds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [row identifier] | [slug] | to do | [rows, or "none"] | [decisions, or "none"] | [criteria, or "none"] | [criteria, or "none"] | [NFRs, or "none"] | [features, or "shared"] | [rows, a new tag, or both] | [the result] |
 
 ## Key
 
-- **Row**: the row's number. The number identifies the row and never changes, and other rows refer to a row by it. A row added after the roadmap was drafted takes the next unused number, so the numbers do not always run in order down the table.
+- **Row**: the row's identifier, such as `ro001`. It identifies the row and never changes, and other rows refer to a row by it. A row added after the roadmap was drafted takes the next unused identifier, so the identifiers do not always run in order down the table.
 - **Slug**: a name for the row of two or three words in kebab-case, such as `job-queue`. No two rows share a slug. It names the files and the branch made for the row's work.
 - **Status**: "to do" or "done". A row is done only when every acceptance criterion listed against it is fully true.
 - **Depends on**: every earlier row this row relies on for its code, its stored data or a decision that row settles, or "none".
@@ -31,6 +31,5 @@ A slice is a folder of its own in which one feature's code sits. A shared part b
 - **Standing criteria**: the acceptance criteria that must stay true while this row is built. A standing criterion appears first against the row where its test is written, then against every later row where it must still hold. It is listed in this column only, and never under Acceptance criteria.
 - **NFRs**: the NFRs that apply to the row, or "none". An NFR (non-functional requirement) is a requirement in the PRD on how well the application works, such as its cost, its speed or its accessibility.
 - **Features**: the features in the PRD that the row builds. "shared" marks a row that builds a shared part, something that belongs to no one slice and that the slices are built on.
-- **Follows**: the earlier rows that build a part of the same kind as this row builds, and so give this row an example to follow, or "none".
-- **New design decision**: the choice this row makes about how a part of the application is built, where no earlier row gives an example to follow, or "none". A row holds one at most. The row's own feature plan makes this choice. An entry under Decisions awaited is different: someone else must make that decision before the row can start.
+- **Pattern**: whether the row's work has an example to copy. An identifier such as `ro005` names an earlier row that gives this row an example of how to build its work. A tag such as `new01` marks a new design decision: a choice this row makes about how a part of the application is built, where no earlier row gives an example. A cell may hold identifiers, a tag, or both, and is never empty. A row holds one tag at most. The tags are numbered once across the whole roadmap, so each new design decision has a tag of its own. The choice is made as part of the row's work. An entry under Decisions awaited is different: someone else must make that decision before the row can start.
 - **What it adds**: the one result that a user, or a later row, can use once the row is done.
