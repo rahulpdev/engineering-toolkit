@@ -1,14 +1,10 @@
 # Draft project document: roadmap
 
-This file holds what is specific to drafting a build roadmap. A build roadmap is a table that divides the whole build of an application into pieces of work, one piece to a row, each row below the rows it depends on. It is written from the PRD (product requirements document), which sets out what the application must do, and the TAD (technical architecture document), which sets out how the application will be built. The `draft-project-document` skill, a saved set of instructions that the user starts by name, reads this file and refers to its sections by name.
-
 The roadmap shows that every requirement in the PRD and the TAD has a row that must meet it.
 
 ## Arguments
 
-- When the user starts the skill, they type the document type, here `roadmap`, and nothing after it.
-- Validation rules:
-  - If anything is typed after the document type, stop and report that a roadmap takes no paths.
+- A roadmap takes no paths. If anything is typed after the document type, stop and tell the user that a roadmap takes no paths.
 
 ## Task
 
@@ -18,7 +14,7 @@ The roadmap shows that every requirement in the PRD and the TAD has a row that m
 
 ## What to take from each input
 
-- **Template**: note the heading block (the lines at the top that give the project's name, the two source documents and the date, with the paragraphs and list under them), the column headings of the table, and the key, which says what each column holds.
+- **Template**: note the heading block (the lines at the top that give the project's name, the source documents and the date, with the paragraphs and list under them), the column headings of the table, and the key, which says what each column holds.
 - **PRD**: build these lists, each entry with the identifier the PRD gives it.
   - _Features_: every feature the PRD puts in scope.
   - _Acceptance criteria_: every acceptance criterion, a testable statement that must be true before a feature counts as finished.
@@ -43,7 +39,7 @@ Determine each of the following from the PRD and the TAD.
 
 1. **Create the file from the template.**
    - Run `mkdir -p docs`.
-   - Run `cp .claude/skills/draft-project-document/roadmap-template.md docs/roadmap.md`.
+   - Run `cp ${CLAUDE_SKILL_DIR}/roadmap-template.md docs/roadmap.md`.
    - Run `diff` between the template and the new file and confirm no differences. If the copy failed or differs, stop and report.
 2. **Divide the build into rows.** Work this out in full before writing any row into the file.
    - A row is the largest piece of work that is still one thing. Work is one thing when it delivers one result and its parts would later be changed together. For work that belongs to a feature, the result is something a user can do and check. For a shared part, which is defined below, the result is something that later rows are built on. Several things of the same kind, built in the same place and in the same way for one feature or one shared part, are one thing.
@@ -57,7 +53,7 @@ Determine each of the following from the PRD and the TAD.
      - **Work in more than one repository.** A row is built and merged in one repository, so where the TAD keeps the application's code in more than one, the part in each gets a row of its own.
    - Every row must be the first row to prove an acceptance criterion from the PRD or the TAD, or the first row to list a standing criterion. _Write the rows into the file_ defines a standing criterion.
    - A row that builds part of a feature must also be the first row to prove at least one of that feature's acceptance criteria in the PRD. The exception is a row that one of the cases above keeps apart from every row that proves one of that feature's acceptance criteria.
-   - Where a row cannot meet these rules however the work is divided, or holds work that no acceptance criterion in the PRD or the TAD tests, record the row and that work for the report.
+   - Where a row cannot meet these rules however the work is divided, or holds work that no acceptance criterion in the PRD or the TAD tests, note the row and that work for the drafting record.
 3. **Order and number the rows.**
    - Place each row in the delivery increment its work belongs to, and keep the increments in the TAD's order.
    - Place each row below every row it depends on, as the key's Depends on entry describes.
@@ -75,20 +71,11 @@ Determine each of the following from the PRD and the TAD.
 
 ## Checks
 
-- Start one sub-agent, in the foreground, using the agent spawning tool with `subagent_type|agent_type: "general-purpose"`.
-- Pass it the paths `docs/roadmap.md`, `docs/PRD.md` and `docs/TAD.md`, and the text under _Instructions for the sub-agent_ below, word for word.
-- Fill the last line of those instructions. If you asked the user a question under _Points to settle before writing_, put each question and the user's answer there, word for word. If you asked none, put "None".
-- Pass it nothing else from the conversation, and do not pass it this file.
-- Fix each failure the sub-agent reports with the smallest edit that clears it, following _Drafting_. If a failure cannot be fixed without changing what the PRD or the TAD says, leave it and report it.
-- The skill calls for these checks after the draft is written and again at later steps. Run them only after the draft is written, and not again unless the user asks.
+Pass the sub-agent these paths, in this order: `docs/roadmap.md`, `docs/PRD.md` and `docs/TAD.md`.
 
 ### Instructions for the sub-agent
 
-You are checking a build roadmap against the two documents it was drafted from. The first path is the roadmap. The second is the PRD (product requirements document), which says what the application must do. The third is the TAD (technical architecture document), which says how it is built. Read all three in full. The key at the end of the roadmap says what each column holds.
-
-Run every check below. Change no file. Reply with one line for each check: its number, then either "pass" or every failure, each naming the row and the criterion, NFR, feature or decision concerned.
-
-Below the checks are the questions that the roadmap's drafter put to the user, with the user's answers. An answer replaces what a check says on the point the answer settles, such as how the rows are grouped, or how the roadmap refers to something the PRD or the TAD gives no identifier. Where no answer touches a check, apply the check as written.
+You are checking a build roadmap against the documents it was drafted from. The first path is the roadmap. The second is the PRD (product requirements document), which says what the application must do. The third is the TAD (technical architecture document), which says how it is built. Read every file in full. The key at the end of the roadmap says what each column holds. When you report a failure, name the row and the criterion, NFR, feature or decision concerned.
 
 1. Every acceptance criterion in the PRD and the TAD is listed in the roadmap, and every feature in the PRD is listed under Features on at least one row.
 2. Every cell of every row holds what the key says its column holds. Go through the key one column at a time, and name the row and the column for each failure.
@@ -105,38 +92,29 @@ Below the checks are the questions that the roadmap's drafter put to the user, w
 6. The roadmap has one table for each delivery increment the TAD proposes, in the TAD's order, and each row sits in the table of the increment the TAD places its work in. A delivery increment is a stage of the build that leaves something a named audience can use.
 7. Every table has every column the key lists, every status is "to do", the row identifiers run from `ro001` in order down the roadmap, and no text in square brackets remains.
 
-Questions put to the user, and the user's answers: [each question and its answer, or "None"]
-
 ## Protected structure
 
-The protected structure is what the skill's document review may not change. Here it is the text the template supplies: the heading block's paragraphs and list, the column headings and the key. It is also every identifier and statement a cell takes from the PRD or the TAD. Ignore any finding the document review makes there, and do not report it.
+The text the template supplies is protected: the heading block's paragraphs and list, the column headings and the key. So is every identifier and statement a cell takes from the PRD or the TAD.
 
 ## Additions to the judgement list
 
-The skill has you keep a judgement log, a running record of each judgement you make while drafting, and compiles a numbered judgement list for the user from it. Add one item to that list for each of these:
+Add one item to the judgement list for each of these:
 
-- each point you determined under _Points to settle before writing_, with its answer
 - each place where the PRD and the TAD left it to you whether work is one thing: work you kept in one row that could have been two, and work you split that could have been one
 - each part you treated as a shared part
 - each new design decision, with its tag, saying what it is
 - each acceptance criterion you treated as a standing criterion
 - each open decision you named yourself because neither document identifies it
 
-## Additions to the report
+## Additions to the drafting record
 
-The skill's report to the user has fields named What you did, Check results and Could not be determined. Add to them as follows.
+Add the following to the drafting record.
 
-- Under **What you did**, add the number of delivery increments and the number of rows.
-- Under **Check results**, add one plain sentence for each check, stating that it passed or what failed and what you changed. Say that the checks ran once and were not run again after the fixes. Do not give the checks a mark or a rating.
-- Under **Could not be determined**, name each failure you left, and each open decision with the rows that wait on it. Name also each row you recorded for the report under _Drafting_, and the work concerned. If one of the cases under _Divide the build into rows_ keeps the row apart, name that case. Say which document should gain an acceptance criterion for that work before the roadmap is used: the PRD where the criterion would describe something a user can do and check, and the TAD otherwise.
+- Under **What was done**, add the number of delivery increments and the number of rows.
+- Under **Could not be determined**, name each open decision with the rows that wait on it. Name also each row you noted under _Drafting_, and the work concerned. If one of the cases under _Divide the build into rows_ keeps the row apart, name that case. Say which document should gain an acceptance criterion for that work before the roadmap is used: the PRD where the criterion would describe something a user can do and check, and the TAD otherwise.
 
 ## Limits
 
 - Take every feature and NFR from the PRD, and every acceptance criterion from the PRD or the TAD. Add none, and reword none.
 - Do not settle an open decision.
 - Do not add, remove, rename or reorder the template's columns.
-- Do not write any code; draft the roadmap only.
-
-## Notes
-
-- The template is read from this skill's folder, so it travels with the skill.

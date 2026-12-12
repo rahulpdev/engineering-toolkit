@@ -6,7 +6,7 @@
 
 This roadmap divides the whole build into pieces of work, one to a row. The order of the rows is not an order of priority. The key at the end says what each column holds.
 
-Three changes to the build change this roadmap:
+These changes to the build change this roadmap:
 
 - A decision that a row waits on is made. Remove it from that row's Decisions awaited column.
 - A shared part must change. Add a row for the change.

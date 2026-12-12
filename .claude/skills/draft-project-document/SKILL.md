@@ -1,6 +1,6 @@
 ---
 name: draft-project-document
-description: Draft one of four project documents in the project's `docs/` folder, a software blueprint, a PRD (product requirements document), a TAD (technical architecture document) or a build roadmap, then check the draft, have the document-reviewer sub-agent read it, and report every judgement call for the user to confirm.
+description: Draft a project document in the project's `docs/` folder: a software blueprint, a PRD (product requirements document), a TAD (technical architecture document) or a build roadmap. Then check the draft, have the document-reviewer sub-agent read it, and save a drafting record of every judgement call, the check results and what was left open.
 argument-hint: "<blueprint|prd|tad|roadmap> [paths] (required - the document to draft, in any letter case; then, for a blueprint - a required sample blueprint and an optional reference document; for a PRD or a TAD - any number of reference documents, or none; for a roadmap - no paths)"
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Glob, Agent, AskUserQuestion, Bash(mkdir:*), Bash(cp:*), Bash(diff:*)
@@ -10,7 +10,7 @@ allowed-tools: Read, Edit, Write, Glob, Agent, AskUserQuestion, Bash(mkdir:*), B
 
 ## Philosophy (Why this exists)
 
-This skill drafts four project documents: the blueprint (the brief that starts a project), the PRD (the product requirements document, written from the blueprint), the TAD (the technical architecture document, written from the PRD) and the roadmap (the table that divides the whole build into pieces of work, written from the PRD and the TAD). Each is read by people and AI agents who never see the material it was built from, so all four are drafted the same way: read every input in full, write only what the inputs support, review the draft, and surface every judgement for the user to confirm rather than bury it in the text. What is true for one document only is kept in that document's own file.
+This skill drafts project documents: the blueprint (the brief that starts a project), the PRD (the product requirements document, written from the blueprint), the TAD (the technical architecture document, written from the PRD) and the roadmap (the table that divides the whole build into pieces of work, written from the PRD and the TAD). Each is read by people and AI agents who never see the material it was built from, so every one is drafted the same way: read every input in full, write only what the inputs support, review the draft, and surface every judgement for the user to confirm rather than bury it in the text. What is true for one document only is kept in that document's own file.
 
 ## Invocation & Arguments (INPUT)
 
@@ -37,14 +37,14 @@ This skill drafts four project documents: the blueprint (the brief that starts a
 - Optional args: any paths after the document type, separated by spaces. What each path is, and whether the document requires it, depends on the document. The variant file, the file in this skill's folder that holds what is specific to one document, says so under its _Arguments_ section.
 - Defaults (if any): the variant file states them.
 - Validation rules:
-  - The first word, compared without regard to letter case, must be one of the four document types.
+  - The first word, compared without regard to letter case, must be one of the document types listed above.
   - A path that contains a space must be wrapped in double quotes.
   - Each path must lead to an existing, readable Markdown file, given as an absolute path (written out in full from the top of the disk) or a path relative to the current working directory (the folder the skill is run from). Where a path is a symbolic link, a file that points to another file, the file it points to must meet this rule.
   - The variant file adds the rules for its own paths.
 
 **If arguments are missing/invalid**
 
-- If the document type is missing, or is not one of the four, stop and ask which document to draft, and list the four.
+- If the document type is missing, or is not one of the document types, stop and ask which document to draft, and list the document types.
 - If any path fails validation, print a one-line error naming the path and the failed check, and stop. Do not create files.
 
 ## Context to Load (INPUT)
@@ -88,22 +88,36 @@ Follow these steps in order:
    - Step 10 depends on this log.
 8. **Run the accuracy review.**
    - Check material claims in the document against the available evidence. The evidence is the inputs you read in Step 5. Correct any claim the evidence does not support.
-   - Then run the checks under _Checks_ in the variant file.
+   - Then have a separate agent, one that did not write the document, run the checks under _Checks_ in the variant file. Start exactly one sub-agent, in the foreground, using the agent spawning tool with `subagent_type|agent_type: "general-purpose"`.
+   - Pass it the paths that _Checks_ names and the text under _Instructions for the sub-agent_, word for word, followed by the text below. Fill its last line with each question you put to the user in Step 6 and the user's answer, word for word, or "None". Pass it nothing else from the conversation, and do not pass it the variant file.
+
+     > Run every check above. Where an answer below settles a point that a check covers, the answer replaces the check on that point. Change no file. Reply with one line for each check: its number, then either "pass" or every failure, each naming the part of the document concerned.
+     >
+     > Questions put to the user, and the user's answers: [each question and its answer, or "None"]
+
+   - Wait for its reply. Fix each failure it reports with the smallest edit that clears it, following _Task_, _Context_ and _Drafting_ in the variant file. If a failure can be fixed only by changing an input document, leave it.
+   - If the sub-agent cannot be started, or its reply gives no result for a check, treat that check as a failure left and say in the drafting record that it did not run.
 9. **Run the document review.**
    - Start the `document-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation. Pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the document.
    - Follow the instruction that closes its response. Fix wording only: do not let a finding change a requirement, a priority or a scope decision.
    - Ignore any finding against what the variant file names under _Protected structure_.
-   - After the edits, run the checks under _Checks_ in the variant file once more.
-10. **Compile the judgement list** from the Step 7 log: a numbered list in plain English, with one item for each logged judgement, plus one item for each entry that _Additions to the judgement list_ in the variant file asks for.
+10. **Compile the judgement list** from the Step 7 log: a numbered list with one item for each logged judgement, one for each point under _Points to settle before writing_ that you settled without asking the user, and one for each entry that _Additions to the judgement list_ in the variant file asks for.
     - Each item states what was decided, why, and where it sits in the document.
-    - Put the list in two groups: the borderline judgements first, then every other judgement. Apply the Step 7 test to each item the variant file asks for. Number the items once across both groups.
+    - Put the list in two groups: the borderline judgements first, then every other judgement. Apply Step 7's test for a borderline judgement to each item that does not come from the log. Number the items once across both groups.
     - Each borderline item also states the second answer and what someone who acts on the document would do differently under it.
-    - This list goes in the report, never in the document.
-11. **Report** using the Output section below, then stop and wait for the user to confirm or reject judgements by number. A judgement the user does not reject stands. When the user responds, apply their answers with minimal edits. Then run only the checks under _Checks_ in the variant file again, not the document review, and report again with the judgement list updated.
+    - This list goes in the drafting record that Step 11 saves, never in the document.
+11. **Save the drafting record**, the file that records how the document was drafted.
+    - Write the record as the Saved File section describes, and create `docs/reviews/` if it does not exist.
+    - If the record cannot be written, skip Step 12 and return `Blocked` with the reason in Step 13.
+12. **Run the document review of the drafting record.**
+    - Start the `document-reviewer` sub-agent once, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the record saved in Step 11.
+    - Follow the instruction that closes its response, using Edit, the tool that changes part of a file, on the record only.
+    - Correct wording only. Change nothing the record states, and ignore any finding about a heading or field name that the Saved File section sets.
+    - If the sub-agent cannot be started, or reports that it is blocked, leave the record as Step 11 wrote it and say so in the final response.
+13. **Return the final response** as the Output section describes, then stop and wait for the user to confirm or reject judgements by number. A judgement the user does not reject stands. When the user responds, apply their answers with minimal edits and update the record's Judgement list.
 
 **Decision discipline**
 
-- If you must make assumptions, make them visible in the judgement list.
 - If blocked by a missing input, or by a point in Step 6 that is not settled, stop and ask targeted questions. Do not proceed on guesses.
 - Where the variant file is more specific than this file, follow the variant file.
 
@@ -111,27 +125,60 @@ Follow these steps in order:
 
 - Do not modify any input document.
 - Do not report the document as finished until the accuracy review in Step 8 and the document review in Step 9 are both complete.
+- Draft the document only. Write no code and do no other implementation work.
 - Follow _Limits_ in the variant file.
-- Do not include self-assessment scores or ratings of your own work in the report.
+- Do not include self-assessment scores or ratings of your own work in the drafting record.
+
+## Saved File (OUTPUT)
+
+- **Path**: `docs/reviews/<document>-drafting.md`
+- **Naming rule**: `<document>` is the name of the document's file without its extension, such as `PRD`.
+- **Written for**: a human.
+- **If the file already exists**: Replace it.
+
+**Layout**
+
+```markdown
+# Drafting Record: `<path of the document>`
+
+## What was done
+
+<The document drafted and the inputs read, then what _Additions to the drafting record_ in the variant file adds.>
+
+## Questions asked before writing
+
+<Each question put to the user under _Points to settle before writing_, with the user's answer, or "None".>
+
+## Judgement list
+
+<The numbered list from Step 10, in its two groups with the borderline judgements first.>
+
+## Check results
+
+<One sentence on the accuracy review, stating that it passed or what was corrected, then one for each check under _Checks_ in the variant file, stating that it passed or what failed and what you changed.>
+
+## Could not be determined
+
+<Each item the inputs did not settle and that was left open, and where it landed in the document, then each check failure that was left, then what _Additions to the drafting record_ in the variant file adds.>
+```
+
+The record contains only the parts in the layout above.
 
 ## Output (OUTPUT)
 
+The final response repeats nothing that is in the drafting record. If the record cannot be written, the status is `Blocked` and the final response says why.
+
 ### Human-Readable Report (for humans)
 
-Return a concise, easy-to-scan summary:
-
-- **Status**: Success | Blocked
+- **Status**: `Success` when every check under _Checks_ in the variant file passed or had its failures fixed, `Partial` when a failure was left, or `Blocked` with the reason
 - **File**: the full path to the document, or the intended path if blocked
-- **What you did**: the document drafted (path) and the inputs read, plus what _Additions to the report_ in the variant file adds
-- **Judgement list**: the numbered list from Step 10, in its two groups with the borderline judgements first, for the user to confirm or reject by number
-- **Check results**: one plain sentence on the accuracy review, stating that it passed or what was corrected, then what _Additions to the report_ in the variant file adds
-- **Document review**: what the document-reviewer's closing instruction says to tell the user
-- **Could not be determined**: each item the inputs did not settle and that you left open, and where it landed in the document
+- **Drafting record**: the path of the record saved in Step 11. Leave out this item when no record was saved.
+- **Judgements to confirm**: how many the judgement list holds, and how many of them are borderline
+- **Review of the document**: what the document-reviewer's closing instruction in Step 9 says to tell the user, or that the review did not run
+- **Review of the drafting record**: what the document-reviewer's closing instruction in Step 12 says to tell the user, or that the review did not run
 - **Questions (only if blocked)**: numbered list
 
 ## Notes (Optional)
 
 - The documents are drafted in order. A PRD needs the blueprint at `docs/blueprint.md`, a TAD needs both the blueprint and the PRD at `docs/PRD.md`, and a roadmap needs both the PRD at `docs/PRD.md` and the TAD at `docs/TAD.md`.
-- This skill runs only when the user invokes it by name. Claude does not start it on its own.
-- A skill works only in the project whose folder holds it, so copy this skill's folder into the target project's `.claude/skills/` and run it from that project's root (its top folder); the document lands in that project's `docs/` folder.
-- The document-reviewer sub-agent must be present in the target project's `.claude/agents/` folder, or the document review in Step 9 cannot run.
+- The `document-reviewer` sub-agent must be present in the project's `.claude/agents/` folder, or the document reviews in Steps 9 and 12 cannot run.

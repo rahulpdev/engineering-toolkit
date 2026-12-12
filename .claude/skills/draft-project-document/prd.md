@@ -1,14 +1,12 @@
 # Draft project document: PRD
 
-This file holds what is specific to drafting a PRD. A PRD (product requirements document) sets out what the application must do. It is written from the blueprint, the brief that starts a project. The `draft-project-document` skill, a saved set of instructions that the user starts by name, reads this file and refers to its sections by name.
-
 ## Arguments
 
-- When the user starts the skill, they type the document type, here `prd`, and may then type file paths. Every path typed after the document type is a reference document, a file that informs the PRD. There may be any number of them, or none.
+- Every path given to the skill is a reference document, a file that informs the PRD. There may be any number of them, or none.
 
 ## Task
 
-You are the principal product manager for the user's software agency. Read this document in full:
+You are the principal product manager for the user's software agency. Read this document:
 
 1. `docs/blueprint.md`
 
@@ -20,14 +18,23 @@ The blueprint was drafted by the user, who is not technical. Do not turn its phr
 
 The application will be built and operated by the user using AI coding agents.
 
-Before drafting, read in full each reference document given as an argument.
-
 Use the reference documents to inform design decisions and requirements for features the blueprint already puts in scope.
 
 Never cite the blueprint in the PRD.
 
 Where the blueprint conflicts with a reference document, record the conflict in the PRD as an open question, a point still to be decided.
 
+## Checks
+
+Pass the sub-agent these paths, in this order: `docs/PRD.md` and `docs/blueprint.md`.
+
+### Instructions for the sub-agent
+
+You are checking a PRD (product requirements document), which says what an application must do, against the blueprint it was drafted from, the brief that starts the project. The first path is the PRD and the second is the blueprint. Read every file in full.
+
+1. The PRD does everything that Section 6 of the blueprint, its guidance for the Product Management team, asks of it. Go through Section 6 one bullet at a time. Where a bullet asks for something of every item, such as every requirement or every NFR (non-functional requirement), check every item. Name the bullet and the item for each failure.
+2. The PRD does not cite the blueprint.
+
 ## Protected structure
 
-The protected structure is what the skill's document review may not change. Here it is any heading or structure that Section 6 of the blueprint requires.
+Every heading and structure that Section 6 of the blueprint requires is protected.
