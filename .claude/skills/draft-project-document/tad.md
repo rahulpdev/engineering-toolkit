@@ -11,11 +11,11 @@ You are the principal software engineer for the user's software agency. Read the
 1. `docs/blueprint.md`
 2. `docs/PRD.md`
 
-Follow the instructions in Section 7 of the blueprint, its guidance for the Engineering team, to draft a TAD for the application the blueprint describes. Write it to the same folder as the blueprint, as `docs/TAD.md`.
+Draft a TAD for the application the blueprint describes, holding everything that _Contents_ lists. Focus on the technical requirements for a production-ready, standalone application, including major design decisions, system behaviours, and environment considerations. Write it to the same folder as the blueprint, as `docs/TAD.md`.
 
 ## Context
 
-The blueprint was drafted by the user, who is not technical. Do not turn its phrases into bespoke mechanisms, meaning custom designs built around its exact wording. For every requirement, reach for the standard construct, the ordinary and widely used solution, that a senior software engineer or product manager would use. When a simpler, more conventional approach meets a requirement, use it.
+The blueprint was drafted by the user, who is not technical. Treat its wording as intent, not design, unless it is marked **Deliberate**. Do not turn its phrases into bespoke mechanisms, meaning custom designs built around its exact wording. For every requirement, use the simplest standard construct, the ordinary and widely used solution, that a senior software engineer or product manager would reach for. Where you replace a mechanism that the wording of the blueprint or the PRD implies, say so in the TAD where you make the change. Invent a mechanism only where no standard construct fits, and say so where you do. Keep anything marked Deliberate; you may recommend an alternative beside it.
 
 The application will be built and operated by the user using AI coding agents.
 
@@ -29,19 +29,36 @@ Where the PRD is silent and the blueprint conflicts with a reference document, r
 
 Determine the following from the PRD.
 
-- Whether the PRD's requirements and acceptance criteria have the identifiers, and the links between them, that Section 6 of the blueprint, its guidance for the Product Management team, asks for. If not, stop and ask whether to wait until the PRD has them.
+- Whether the PRD meets all three of these: every requirement and every acceptance criterion has an identifier; every requirement is tested by at least one acceptance criterion; and each acceptance criterion names the requirements it tests. If not, stop and ask whether to wait until the PRD meets them.
+
+## Contents
+
+The section numbers below are the blueprint's. Use them to find the material in the blueprint; do not put them in the TAD.
+
+- 🔍 **Detailed Feasibility Assessment:** Assess technical feasibility and implications of client constraints and specified features. Flag any gaps or trade-offs requiring client input before build.
+- 🧱 **Architecture & Technology Stack:** Propose a suitable architecture and justified technology stack for a standalone application meeting all requirements. State the architectural pattern being used and present the high-level repository structure that implements it. Describe the main internal components and their responsibilities, external system integrations, data flows, API boundaries, and data models. Cite key external design docs, articles, or templates that materially influence the architecture, tech stack and tool design decisions.
+- 🔗 **Interface Contracts**: Document any interface contracts required for the system to function, including externally visible endpoints or operations, request/response structures, authentication requirements, and error-handling behaviours.
+- 🔒 **NFRs:** Detail _how_ the architecture and implementation plan will address the specified NFRs and state which security responsibilities the system architecture will handle and which are out of scope.
+- ⚠️ **Dependency-Risk:** Detail _how_ the architecture and implementation plan will mitigate dependency-risks.
+- 🧩 **Assumptions**: Summarise any technical assumptions from Section 2.3 and Section 5 that the PRD does not already capture.
+- 👁️ **Observability & Operations**: Outline suitable logging, tracing, and operational alerting required to support reliability, debugging, and production monitoring post-handover.
+- 🧪 **Testing & QA Strategy:** Define the testing strategy (unit, component, E2E, etc.) to ensure features meet acceptance criteria, NFRs are met, dependency-risk mitigations are effective, and the application meets delivery success metrics. Specify tools, environments, and automation scope.
+- 🛠️ **Implementation & Delivery:** Outline CI/CD pipelines, deployment environments, configuration surfaces (e.g., environment variables, configuration files, settings classes, feature flags), secrets management approach, and code quality controls. Specify client handover artifacts required for production-ready delivery, including the intended runtime topology (e.g. env vars, config files, container volumes, ports), deployment model, storage requirements, and any host-level or environment considerations necessary for correct operation. Propose the delivery increments: the stages the build proceeds in, each with the audience that can use its result and its exit criteria.
+- ✅ **Technical Requirements & Acceptance Criteria**: Write a technical requirement for each of these only where no PRD acceptance criterion already tests it: the responsibilities of each main component, and what each client handover artifact must contain. Give every technical requirement and every acceptance criterion a unique identifier in the TAD, wherever it is stated. Every technical requirement is tested by at least one acceptance criterion, and each acceptance criterion names the requirements it tests.
+- 🔄 **Resilience & Recovery**: Define backup strategy, data recovery procedures, deployment rollback mechanisms, and any RTO/RPO targets.
+- ⏳ **Open Questions**: Capture in one list every Section 5.4 question that has not been answered or decided, and every point still to be confirmed during the build that the PRD does not already list, stating the decision each one blocks and who must answer it.
 
 ## Checks
 
-Pass the sub-agent these paths, in this order: `docs/TAD.md`, `docs/PRD.md` and `docs/blueprint.md`.
+Pass the sub-agent these paths, in this order: `docs/TAD.md`, `docs/PRD.md` and `docs/blueprint.md`. Pass it also the text under _Contents_, word for word, after the text under _Instructions for the sub-agent_.
 
 ### Instructions for the sub-agent
 
-You are checking a TAD (technical architecture document), which says how an application is built, against the documents it was drafted from. The first path is the TAD. The second is the PRD (product requirements document), which says what the application must do. The third is the blueprint, the brief that starts the project. Read every file in full.
+You are checking a TAD (technical architecture document), which says how an application is built, against the documents it was drafted from. The first path is the TAD. The second is the PRD (product requirements document), which says what the application must do. The third is the blueprint, the brief that starts the project. Read every file in full. The list of what the TAD must contain is passed with these instructions.
 
-1. The TAD does everything that Section 7 of the blueprint, its guidance for the Engineering team, asks of it. Go through Section 7 one bullet at a time. Where a bullet asks for something of every item, such as every main component or every client handover artifact, check every item. Where a bullet depends on what the PRD holds, judge it against the PRD. Name the bullet and the item for each failure.
+1. The TAD does everything that the list of what it must contain asks of it. Go through the list one bullet at a time. Where a bullet asks for something of every item, such as every main component or every client handover artifact, check every item. Where a bullet depends on what the PRD holds, judge it against the PRD. Name the bullet and the item for each failure.
 2. The TAD does not cite the blueprint.
 
 ## Protected structure
 
-Every heading and structure that Section 7 of the blueprint requires is protected.
+Every heading and structure that _Contents_ requires is protected.

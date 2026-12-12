@@ -46,7 +46,7 @@ _This blueprint is the initial definition for the standalone software project "[
 - **2.2. Technical or Functional Constraints:**
   - ❓ Q: [_Client-mandated_ technologies, platforms, performance expectations, compliance needs, etc., that directly impact the build.]
   - ✅ A: [Your Answer Here - e.g., "Must use React for frontend," "Requires WCAG 2.1 AA compliance," "No external library dependencies unless approved," "smooth operation for 100 concurrent users."]
-  - ℹ️ Where the client wants a specific mechanism, not just an outcome, start the line with **Deliberate:** and give the reason - e.g., "Deliberate: records are kept in a file inside the user's folder, so they travel with the data." Anything not marked is intent, and the PM and Engineering teams may meet it with a standard construct.
+  - ℹ️ Where the client wants a specific mechanism, not just an outcome, start the line with **Deliberate:** and give the reason - e.g., "Deliberate: records are kept in a file inside the user's folder, so they travel with the data." Anything not marked is intent, and the PM and Engineering teams may meet it with the simplest common solution.
 - **2.3. Client Assumptions:**
   - ❓ Q: [List each assumption that may affect delivery, why it matters and its impact if false]
   - ✅ A: [Your Answer Here]
@@ -124,49 +124,11 @@ _Definition of Done for Section 5: every row is either “Closed” or migrated 
 
 ---
 
-## 6. Guidance for Product Management Team 📐
-
-_Task: Based on this project blueprint, develop the detailed **PRD**. Your focus is translating the agreed scope (Section 3) into precise, actionable requirements. Every document you write is principally for the agency's non-technical owner. Never write just for yourself or for another engineer._
-
-- 🧰 **Standard Constructs**: For every requirement, use the simplest standard construct a senior engineer would reach for that meets it. Treat the blueprint's wording as intent, not design, unless it is marked **Deliberate**. Where you replace an implied mechanism with a standard or simpler one, say so where you make the change. Invent a mechanism only where no standard construct fits, and say so where you do. Where something is marked Deliberate, keep it; you may recommend an alternative beside it. In documents, explain it in everyday words in brackets immediately after its name the first time it appears, then use its exact name.
-- 🎯 **Problem Statement & Goals**: Define the core problem this product or feature solves and translate Sec 1 objectives into specific, measurable goals, and non-goals, in alignment with the success metrics.
-- 👥 **Target Users & Personas**: Describe primary user types and scenarios (derived from Sec 1.4 and Sec 3) to anchor user stories in real workflows and motivations.
-- 📋 **Detailed Feature Specification**: Create detailed user stories/functional specs for _each_ item in Sec 3.1. Define clear, testable acceptance criteria suitable for QA and client sign-off using Sec 3.2, including the key data that must exist at the functional level. Document any integration requirements, including APIs, authentication, rate limits, and expected error-handling behaviours. Give every requirement and every acceptance criterion a unique identifier in the PRD, wherever it is stated. Every requirement is tested by at least one acceptance criterion, and each acceptance criterion names the requirements it tests.
-- 🔁 **User Flows & UI/UX**: Document the detailed user flows (referencing Sec 3.3 if populated) and UI requirements (referencing client assets if provided). Specify error handling logic and UX.
-- 🧪 **Validation Notes**: For each user story, include a short description of how the feature will be evaluated in practice — what “success” looks like, what QA must explicitly test, and what must be observable in logs/metrics to confirm the system is working as expected.
-- 🚧 **Scope Boundaries**: Clearly delineate boundaries based on Sec 4.1.
-- 🧩 **Assumptions & Dependencies**: Summarise any functional or business assumptions and relevant dependencies from Sec 2.3 and Sec 5 that must be captured in the PRD.
-- ⏳ **Open Questions**: Capture in one list every Sec 5.3 question the client has not answered, and every point still to be confirmed during the build, stating the decision each one blocks and who must answer it.
-- 🔒 **NFRs**: List every NFR from Sec 2.2 and Sec 5.1 in one numbered table in a section of its own, with its target. Apply each NFR inside the feature specifications and acceptance criteria it affects, and show in the table where each one is applied. Ensure any non-standard NFRs are clearly specified.
-- 📊 **Success Metrics & Analytics**: Specify how success will be measured (analytics events, KPIs, dashboards). Link each metric to the quantified targets in Section 1.3 and include validation notes. Include any non-analytics success criteria (functional, UX, or quality-based) that define what ‘good’ looks like from a user and business perspective.
-
----
-
-## 7. Guidance for Engineering Team 🏗️
-
-_Task: Based on the detailed **PRD** from the PM team, create the **Technical Architecture Document**. Reference this project blueprint for context; where the PRD and the blueprint differ, the PRD is current. Focus on the technical requirements for a production-ready, standalone application, including major design decisions, system behaviours, and environment considerations. Every document you write is principally for the agency's non-technical owner. Never write just for yourself or for another engineer._
-
-- 🧰 **Standard Constructs**: For every requirement, use the simplest standard construct a senior engineer would reach for that meets it. Treat the blueprint's wording as intent, not design, unless it is marked **Deliberate**. Where you replace an implied mechanism with a standard or simpler one, say so where you make the change. Invent a mechanism only where no standard construct fits, and say so where you do. Where something is marked Deliberate, keep it; you may recommend an alternative beside it. In documents, explain it in everyday words in brackets immediately after its name the first time it appears, then use its exact name.
-- 🔍 **Detailed Feasibility Assessment:** Assess technical feasibility and implications of client constraints and specified features. Flag any gaps or trade-offs requiring client input before build.
-- 🧱 **Architecture & Technology Stack:** Propose a suitable architecture and justified technology stack for a standalone application meeting all requirements. State the architectural pattern being used and present the high-level repository structure that implements it. Describe the main internal components and their responsibilities, external system integrations, data flows, API boundaries, and data models. Cite key external design docs, articles, or templates that materially influence the architecture, tech stack and tool design decisions.
-- 🔗 **Interface Contracts**: Document any interface contracts required for the system to function, including externally visible endpoints or operations, request/response structures, authentication requirements, and error-handling behaviours.
-- 🔒 **NFRs:** Detail _how_ the architecture and implementation plan will address the specified NFRs and state which security responsibilities the system architecture will handle and which are out of scope.
-- ⚠️ **Dependency-Risk:** Detail _how_ the architecture and implementation plan will mitigate dependency-risks.
-- 🧩 **Assumptions**: Summarise any technical assumptions from Sec 2.3 and Sec 5 that the PRD does not already capture.
-- 👁️ **Observability & Operations**: Outline suitable logging, tracing, and operational alerting required to support reliability, debugging, and production monitoring post-handover.
-- 🧪 **Testing & QA Strategy:** Define the testing strategy (unit, component, E2E, etc.) to ensure features meet acceptance criteria, NFRs are met, dependency-risk mitigations are effective, and the application meets delivery success metrics. Specify tools, environments, and automation scope.
-- 🛠️ **Implementation & Delivery:** Outline CI/CD pipelines, deployment environments, configuration surfaces (e.g., environment variables, configuration files, settings classes, feature flags), secrets management approach, and code quality controls. Specify client handover artifacts required for production-ready delivery, including the intended runtime topology (e.g. env vars, config files, container volumes, ports), deployment model, storage requirements, and any host-level or environment considerations necessary for correct operation. Propose the delivery increments: the stages the build proceeds in, each with the audience that can use its result and its exit criteria.
-- ✅ **Technical Requirements & Acceptance Criteria**: Write a technical requirement for each of these only where no PRD acceptance criterion already tests it: the responsibilities of each main component, and what each client handover artifact must contain. Give every technical requirement and every acceptance criterion a unique identifier in the Technical Architecture Document, wherever it is stated. Every technical requirement is tested by at least one acceptance criterion, and each acceptance criterion names the requirements it tests.
-- 🔄 **Resilience & Recovery**: Define backup strategy, data recovery procedures, deployment rollback mechanisms, and any RTO/RPO targets.
-- ⏳ **Open Questions**: Capture in one list every Sec 5.4 question that has not been answered or decided, and every point still to be confirmed during the build that the PRD does not already list, stating the decision each one blocks and who must answer it.
-
----
-
-## 8. Success Metrics for Project Delivery 📊
+## 6. Success Metrics for Project Delivery 📊
 
 \*How _we_ measure the successful completion of _this_ project delivery\*.
 
-- **8.1. Core Delivery Metrics:**
+- **6.1. Core Delivery Metrics:**
   - [ ] ✅ All features listed in Section 3.1 are implemented and demonstrably working per acceptance criteria defined in the PRD.
   - [ ] 🧪 Software passes internal QA against defined acceptance criteria.
   - [ ] 🔒 Meets NFRs outlined in Sections 2 and 5 (to the extent specified or standard practice).
@@ -175,24 +137,14 @@ _Task: Based on the detailed **PRD** from the PM team, create the **Technical Ar
 
 ---
 
-## 9. Next Steps & Owners 🧾
+## 7. Next Steps & Owners 🧾
 
 _Immediate actions to move this project forward._
 
-- **9.1. Action Items:**
+- **7.1. Action Items:**
   - [ ] 📋 Agency lead compiles Blueprint.
   - [ ] 🧐 PM/Eng review Blueprint and compile questions.
   - [ ] 📨 Client responds to Agency questions.
   - [ ] 📝 PM drafts PRD.
   - [ ] ✅ Client approves PRD.
   - [ ] 📘 Eng drafts Technical Architecture Document.
-
----
-
-## 10. How to Use
-
-1. 🖊️ **Complete sections 1-4** based on initial understanding of client needs and the agreed scope.
-2. 👀 **PMs and Engineers review** this blueprint thoroughly and compile client and internal questions (in Sec 5).
-3. 🏗️ **PMs draft the detailed PRD**, incorporating clarifications needed and client responses (Guidance in Sec 6).
-4. 🧑‍💻 **Engineers review the PRD**, draft Technical Architecture Document (Guidance in Sec 7).
-5. 📌 **Define and track Next Steps** (Sec 9).

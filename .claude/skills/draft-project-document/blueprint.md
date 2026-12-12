@@ -2,7 +2,7 @@
 
 A blueprint is read by Product Managers and Engineers who never see the material it was built from. It must be accurate to that material yet show no trace of it, and it must read as one author's work in one plain voice. The template, the blank blueprint that the skill copies, sets the structure. The sample blueprint, a completed blueprint that the user supplies, sets the voice.
 
-The skill copies the template into `docs/blueprint.md` and populates the header, the Introduction, and Sections 1-5. Sections 1-4 hold the project's context, requirements, scope and exclusions. Section 5 holds the questions, quality requirements and risks raised by the agency, the firm that writes the blueprint for its client. Sections 6-10 are guidance for Product Management and Engineering, and the skill leaves them as the template gives them.
+The skill copies the template into `docs/blueprint.md` and populates the header, the Introduction, and Sections 1-5. Sections 1-4 hold the project's context, requirements, scope and exclusions. Section 5 holds the questions, quality requirements and risks raised by the agency, the firm that writes the blueprint for its client. Sections 6 and 7 hold the measures of a successful delivery and the next steps, and the skill leaves them as the template gives them.
 
 ## Arguments
 
@@ -53,7 +53,7 @@ A point is not settled if the inputs do not state it, or, for a conflict on stru
    - Run `mkdir -p docs`.
    - Run `cp ${CLAUDE_SKILL_DIR}/blueprint-template.md docs/blueprint.md`.
    - Run `diff` between the template and the new file and confirm no differences. If the copy failed or differs, stop and report.
-2. **Populate the header, Introduction, and Sections 1-5** of the new file with Edit. Do not touch Sections 6-10.
+2. **Populate the header, Introduction, and Sections 1-5** of the new file with Edit. Do not touch Sections 6 and 7.
    - Header: keep the title as the template gives it, put the project name on the Project Name line, the Prepared By name settled under _Points to settle before writing_, today's date as `YYYY-MM-DD`, and keep the Version value unchanged. In the Introduction, replace only the project name.
    - Wherever a ❓ Q line appears, keep its question text exactly as the template gives it, removing only the square brackets. Replace each ✅ A placeholder with the answer.
    - Section 5: fill the 5.1 NFR table (non-functional requirements, the qualities the system must have, such as speed and security, rather than what it does), the 5.2 Dependency-Risk Register (dependencies drawn from Section 2.2), the 5.3 Product Management questions, the 5.4 Engineering questions, and the 5.5 assumptions list. Give every table row an Owner (`PM` for Product Management or `ENG` for Engineering) and a Status of `Open`.
@@ -74,9 +74,9 @@ A point is not settled if the inputs do not state it, or, for a conflict on stru
 
 ### Instructions for the sub-agent
 
-You are checking a software blueprint, the brief that starts a project, against the files it was drafted from. The first path is the blueprint. The second is the template, the blank blueprint it was copied from. The third is the sample blueprint, a completed blueprint for another project whose writing the new blueprint follows. The fourth, if there is one, is the reference document, which holds facts about the new project. Read every file in full. Sections 1-5 of the blueprint are written for the new project, and Sections 6-10 are the template's text.
+You are checking a software blueprint, the brief that starts a project, against the files it was drafted from. The first path is the blueprint. The second is the template, the blank blueprint it was copied from. The third is the sample blueprint, a completed blueprint for another project whose writing the new blueprint follows. The fourth, if there is one, is the reference document, which holds facts about the new project. Read every file in full. Sections 1-5 of the blueprint are written for the new project, and Sections 6 and 7 are the template's text.
 
-1. The title, and the headings, question text and table columns of Sections 1-5, are as the template gives them and in the same order, except that the square brackets around each question are removed. The Project Name line holds a project name. No bracketed placeholder or template example text remains in the header, the Introduction or Sections 1-5. Sections 6-10 are identical to the template's.
+1. The title, and the headings, question text and table columns of Sections 1-5, are as the template gives them and in the same order, except that the square brackets around each question are removed. The Project Name line holds a project name. No bracketed placeholder or template example text remains in the header, the Introduction or Sections 1-5. Sections 6 and 7 are identical to the template's.
 2. List every product name, client, technology, figure, feature and term specific to the sample's project. Report each that appears in the blueprint as a whole word and that the reference document does not support.
 3. If there is a reference document, list the technical, academic and research terms it uses. Report each that appears in Sections 1-5 of the blueprint.
 4. In Sections 1-5, the punctuation, the use of bullets, numbered lists, tables and prose, and the phrasing of the questions in 5.3 and 5.4 match the sample's.
@@ -86,7 +86,7 @@ You are checking a software blueprint, the brief that starts a project, against 
 
 ## Protected structure
 
-Sections 6-10 of the blueprint, which are the template's text, are protected.
+Sections 6 and 7 of the blueprint, which are the template's text, are protected.
 
 ## Additions to the drafting record
 
