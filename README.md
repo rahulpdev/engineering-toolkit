@@ -47,7 +47,7 @@ Each item below is a folder. Its own README lists the files inside it.
   - `check-ignore-comments` reports on every comment that switches off a code check;
   - `draft-project-document` drafts a project's blueprint, PRD, TAD or build roadmap (the table that divides the whole build into pieces of work);
   - `new-worktree` and `merge-worktrees` start and finish a piece of work in its own worktree;
-  - `prime` has a sub-agent report a project's current state;
+  - `survey-landscape` has a sub-agent report a project's current state;
   - `task-structuring` turns a rough request into a tightly scoped work brief for another AI model;
   - `technical-code-review` has a sub-agent audit code changes and write a review report.
 

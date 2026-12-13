@@ -1,12 +1,12 @@
 ---
-name: prime
+name: survey-landscape
 description: Start the surveyor sub-agent to read the project's documents and code and save a report of the project's current state, then read the saved report and return the sub-agent's status, the report's path, and the result of its document review, without loading what the sub-agent read into the conversation.
 argument-hint: "[feature focus] (optional - a feature to study closely)"
 disable-model-invocation: true
 allowed-tools: Agent, Read, Bash(test:*)
 ---
 
-# /prime: Report the Project's Current State
+# /survey-landscape: Report the Project's Current State
 
 ## Philosophy (Why this exists)
 
@@ -16,8 +16,8 @@ Reading a project's requirements, architecture and code fills a conversation wit
 
 **Usage examples**
 
-- `/prime`
-- `/prime capture a thought`
+- `/survey-landscape`
+- `/survey-landscape capture a thought`
 
 **Arguments received**
 

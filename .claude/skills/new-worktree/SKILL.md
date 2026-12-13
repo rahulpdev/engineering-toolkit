@@ -76,9 +76,9 @@ Follow these steps in order:
    - **Subdirectory of main repo**: run `pwd -P` and capture as `CWD`; run `git rev-parse --show-toplevel` and capture as `TOPLEVEL`. If `CWD` != `TOPLEVEL`, stop with "you are in a subdirectory of the main repo; cd $TOPLEVEL and re-run."
 3. **Decide the tool set.**
    - Run: `test -f pnpm-workspace.yaml` and `test -f pyproject.toml`.
-   - If only `pnpm-workspace.yaml` exists, the tool set is pnpm and the tool-set file is `pnpm.md`. If only `pyproject.toml` exists, the tool set is Python/uv and the tool-set file is `python.md`.
+   - If only `pnpm-workspace.yaml` exists, the tool set is pnpm and the tool-set file is `reference/pnpm.md`. If only `pyproject.toml` exists, the tool set is Python/uv and the tool-set file is `reference/python.md`.
    - If both exist or neither exists, stop and ask the user which tool set this project uses.
-4. **Read the tool-set file.** Read it in full from this skill's folder. Its sections are referred to by name in the steps below.
+4. **Read the tool-set file.** Read it in full from this skill's `reference/` folder. Its sections are referred to by name in the steps below.
 5. **Run the checks under _Checks_ in the tool-set file.** Run each in order; on the first that fails, stop and tell the user the matching message.
 6. **Confirm `worktrees/` is ignored by git.**
    - Run: `git check-ignore -q worktrees/.probe`.

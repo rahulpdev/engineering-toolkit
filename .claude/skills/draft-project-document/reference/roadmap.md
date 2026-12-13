@@ -8,7 +8,7 @@ The roadmap shows that every requirement in the PRD and the TAD has a row that m
 
 ## Task
 
-- Read the template, the blank roadmap that the skill copies, at `roadmap-template.md` in this skill's folder.
+- Read the template, the blank roadmap that the skill copies, at `assets/roadmap-template.md` in this skill's folder.
 - Read `docs/PRD.md` and `docs/TAD.md`.
 - Write the roadmap to `docs/roadmap.md` under the current working directory.
 
@@ -39,7 +39,7 @@ Determine each of the following from the PRD and the TAD.
 
 1. **Create the file from the template.**
    - Run `mkdir -p docs`.
-   - Run `cp ${CLAUDE_SKILL_DIR}/roadmap-template.md docs/roadmap.md`.
+   - Run `cp ${CLAUDE_SKILL_DIR}/assets/roadmap-template.md docs/roadmap.md`.
    - Run `diff` between the template and the new file and confirm no differences. If the copy failed or differs, stop and report.
 2. **Divide the build into rows.** Work this out in full before writing any row into the file.
    - A row is the largest piece of work that is still one thing. Work is one thing when it delivers one result and its parts would later be changed together. For work that belongs to a feature, the result is something a user can do and check. For a shared part, which is defined below, the result is something that later rows are built on. Several things of the same kind, built in the same place and in the same way for one feature or one shared part, are one thing.

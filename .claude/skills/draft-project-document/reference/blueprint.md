@@ -20,7 +20,7 @@ The skill copies the template into `docs/blueprint.md` and populates the header,
 
 ## Task
 
-- Read the template at `blueprint-template.md` in this skill's folder.
+- Read the template at `assets/blueprint-template.md` in this skill's folder.
 - Read the sample blueprint, and the reference document if one was given.
 - Re-read the conversation from the first turn.
 - Write the blueprint to `docs/blueprint.md` under the current working directory.
@@ -51,7 +51,7 @@ A point is not settled if the inputs do not state it, or, for a conflict on stru
 
 1. **Create the file from the template.**
    - Run `mkdir -p docs`.
-   - Run `cp ${CLAUDE_SKILL_DIR}/blueprint-template.md docs/blueprint.md`.
+   - Run `cp ${CLAUDE_SKILL_DIR}/assets/blueprint-template.md docs/blueprint.md`.
    - Run `diff` between the template and the new file and confirm no differences. If the copy failed or differs, stop and report.
 2. **Populate the header, Introduction, and Sections 1-5** of the new file with Edit. Do not touch Sections 6 and 7.
    - Header: keep the title as the template gives it, put the project name on the Project Name line, the Prepared By name settled under _Points to settle before writing_, today's date as `YYYY-MM-DD`, and keep the Version value unchanged. In the Introduction, replace only the project name.
@@ -68,7 +68,7 @@ A point is not settled if the inputs do not state it, or, for a conflict on stru
 
 ## Checks
 
-- Pass the sub-agent these paths, in this order: `docs/blueprint.md`, `${CLAUDE_SKILL_DIR}/blueprint-template.md`, the sample blueprint and, if one was given, the reference document.
+- Pass the sub-agent these paths, in this order: `docs/blueprint.md`, `${CLAUDE_SKILL_DIR}/assets/blueprint-template.md`, the sample blueprint and, if one was given, the reference document.
 - If the sub-agent reports a term from the sample's project, keep it only where the conversation supports it. The sub-agent does not see the conversation.
 - If a failure cannot be fixed without inventing a fact, show the gap in one of the places the **Gaps** rule under _Drafting_ allows.
 

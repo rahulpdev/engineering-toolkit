@@ -101,7 +101,7 @@ Follow these steps in order:
 
 **Write exactly one markdown file:**
 
-- **Path**: `docs/reviews/prime-<YYYY-MM-DD-HHMMSS>.md`
+- **Path**: `docs/reviews/survey-landscape-<YYYY-MM-DD-HHMMSS>.md`
 - **Naming rule**: `<YYYY-MM-DD-HHMMSS>` is the date and time of the run.
 - **Written for**: a human.
 - **If the file already exists**: Each run saves a new file.
@@ -223,7 +223,7 @@ status: "<success|blocked>"
 summary: "One sentence saying that the report was saved, or why it was not."
 
 files:
-  - path: "docs/reviews/prime-<YYYY-MM-DD-HHMMSS>.md"
+  - path: "docs/reviews/survey-landscape-<YYYY-MM-DD-HHMMSS>.md"
     purpose: "Report of the project's current state"
 
 document_review:

@@ -37,9 +37,10 @@ A **directory** containing `SKILL.md` plus optional supporting files:
 
 ```
 my-skill/
-├── SKILL.md          # required
-├── reference.md      # optional
-└── scripts/helper.py # optional
+├── SKILL.md              # required
+├── reference/guide.md    # optional: instructions the skill reads
+├── assets/template.md    # optional: files copied into the output
+└── scripts/helper.py     # optional: scripts the skill runs
 ```
 
 ```yaml

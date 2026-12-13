@@ -34,7 +34,7 @@ This skill drafts project documents: the blueprint (the brief that starts a proj
 **Argument contract**
 
 - Required args: the document type, first. It is `blueprint`, `prd`, `tad` or `roadmap`, typed in any letter case, so `PRD`, `prd` and `Prd` are the same.
-- Optional args: any paths after the document type, separated by spaces. What each path is, and whether the document requires it, depends on the document. The variant file, the file in this skill's folder that holds what is specific to one document, says so under its _Arguments_ section.
+- Optional args: any paths after the document type, separated by spaces. What each path is, and whether the document requires it, depends on the document. The variant file, the file in this skill's `reference/` folder that holds what is specific to one document, says so under its _Arguments_ section.
 - Defaults (if any): the variant file states them.
 - Validation rules:
   - The first word, compared without regard to letter case, must be one of the document types listed above.
@@ -51,7 +51,7 @@ This skill drafts project documents: the blueprint (the brief that starts a proj
 
 **Read these files in full**
 
-- The variant file for the document type, from this skill's folder: [blueprint.md](blueprint.md), [prd.md](prd.md), [tad.md](tad.md) or [roadmap.md](roadmap.md).
+- The variant file for the document type, from this skill's `reference/` folder: [blueprint.md](reference/blueprint.md), [prd.md](reference/prd.md), [tad.md](reference/tad.md) or [roadmap.md](reference/roadmap.md).
 - `.agents/reference/communication-standard.md`, the project's rules for messages and documents. If this file is not found, stop and ask for it.
 
 ## Process (PROCESS)
@@ -60,7 +60,7 @@ Follow these steps in order:
 
 1. **Read the document type.** The first word of `$ARGUMENTS` is the document type, in any letter case. If it is missing or is not `blueprint`, `prd`, `tad` or `roadmap`, stop and ask which document to draft. Any words after it are the paths, in the order typed.
 2. **Read the variant file.**
-   - For a blueprint it is [blueprint.md](blueprint.md), for a PRD [prd.md](prd.md), for a TAD [tad.md](tad.md), and for a roadmap [roadmap.md](roadmap.md). Read it in full from this skill's folder.
+   - For a blueprint it is [blueprint.md](reference/blueprint.md), for a PRD [prd.md](reference/prd.md), for a TAD [tad.md](reference/tad.md), and for a roadmap [roadmap.md](reference/roadmap.md). Read it in full from this skill's `reference/` folder.
    - The steps below refer to sections of the variant file by name. Where the variant file has no section of that name, the step adds nothing for this document.
 3. **Check the inputs.**
    - Check the paths against the Validation rules above and against _Arguments_ in the variant file. If a path fails, print a one-line error naming the path and the failed check, and stop. Do not create files.

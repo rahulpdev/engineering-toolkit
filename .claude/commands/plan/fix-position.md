@@ -1,6 +1,6 @@
 ---
 description: Review the conversation, state the current problem definition, check it against required standards, report the gaps found and a verdict, save a cleaner replacement definition that records settled decisions and names any open decisions.
-argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the latest prime report and the PRD, the TAD and the roadmap where the project has them, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
+argument-hint: [file-path...] [comment] (optional - files to read before the assessment, usually the latest survey-landscape report and the PRD, the TAD and the roadmap where the project has them, passed on the first run; optional - free-form user comment to include as current-turn context; paths must not contain spaces)
 allowed-tools: Read, Write, Edit, Agent, Bash(mkdir:*), Bash(test:*), AskUserQuestion
 ---
 

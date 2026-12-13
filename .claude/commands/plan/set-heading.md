@@ -16,7 +16,7 @@ Feature recommendations are never neutral: they answer an implicit question abou
 
 - `/plan:set-heading docs/PRD.md docs/TAD.md`
 - `/plan:set-heading docs/PRD.md docs/TAD.md .agents/reference/vertical-slice-architecture-setup-guide.md`
-- `/plan:set-heading docs/PRD.md docs/TAD.md docs/reviews/prime-2026-03-30-143022.md`
+- `/plan:set-heading docs/PRD.md docs/TAD.md docs/reviews/survey-landscape-2026-03-30-143022.md`
 
 **Arguments received**
 
