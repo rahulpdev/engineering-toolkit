@@ -95,7 +95,7 @@ Beyond the items above, repeat nothing that is in the review file.
 
 ## Notes
 
-- Use this command after `/plan:plan-feature`, the command that writes the feature plan, and before implementation.
+- Use this command after `/plan:plan-passage`, the command that writes the feature plan, and before implementation.
 - The review file is the lasting record; the final response only says where the file is and gives the Recommended action.
 - The sub-agent owns the review, the review file and its layout. Any change to what is reviewed or to the review file must be made in `.claude/agents/plan-reviewer.md`, not here.
 - The `plan-reviewer` sub-agent must be present in `.claude/agents/`, or this command cannot run.

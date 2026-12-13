@@ -4,7 +4,7 @@ argument-hint: <prd-path> <tad-path> (required - the PRD, then the TAD; paths mu
 allowed-tools: Read, Write, Edit, Agent, Bash(test:*), Bash(mkdir:*), Bash(date:*), AskUserQuestion
 ---
 
-# /check-bearings: Check The PRD Against The TAD
+# /check-alignment: Check The PRD Against The TAD
 
 ## Philosophy (Why this exists)
 
@@ -14,7 +14,7 @@ The PRD says what the product must do and the TAD says how it is built, and ever
 
 **Usage examples**
 
-- `/plan:check-bearings docs/PRD.md docs/TAD.md`
+- `/plan:check-alignment docs/PRD.md docs/TAD.md`
 
 **Arguments received**
 

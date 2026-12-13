@@ -73,7 +73,7 @@ When adding or changing files in this repository:
 - Create commands with `/meta:create-command` and sub-agents with `/meta:create-agent` so they follow the shared templates; do not draft them freehand. Draft a skill by converting an existing command.
 - After changing a Claude sub-agent, regenerate its Codex file with the script in `scripts/` and run the tests there.
 - Markdown or YAML documents created by a command, skill or sub-agent are written to one of these subfolders of `docs/`:
-  - `docs/plans/`: implementation plans from `/plan:plan-feature`.
+  - `docs/plans/`: implementation plans from `/plan:plan-passage`.
   - `docs/options/`: documents that weigh choices before a plan is written, such as a problem definition, its solution options and their ranking.
   - `docs/reviews/`: reviews, audits, and reports listing the files a change touched.
   - `docs/backlog/`: the log of earlier agent responses that `/helper:log-response` keeps, and notes to act on later.
