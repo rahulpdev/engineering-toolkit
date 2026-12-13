@@ -79,3 +79,4 @@ When adding or changing files in this repository:
   - `docs/backlog/`: the log of earlier agent responses that `/helper:log-response` keeps, and notes to act on later.
 - Keep every path project-relative or home-relative; never commit a machine-specific path, a credential or a `.env` file.
 - Every README in this repository uses the same sections in this order: Badges, Overview, Key Features, a list of what the folder holds under a heading that names it, such as "Commands by folder", and Maintenance, under a title ending in ": Reference".
+- Keep each entry in a README's list limited to what the file is for, the inputs it is given and what it does when they are missing, and the output it produces: what it reports, such as a status or a verdict, and the paths of any files it saves. Leave how it does its work to the file itself.
