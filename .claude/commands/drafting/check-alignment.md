@@ -14,7 +14,7 @@ The PRD says what the product must do and the TAD says how it is built, and ever
 
 **Usage examples**
 
-- `/plan:check-alignment docs/PRD.md docs/TAD.md`
+- `/drafting:check-alignment docs/PRD.md docs/TAD.md`
 
 **Arguments received**
 
