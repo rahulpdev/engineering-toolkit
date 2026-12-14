@@ -42,7 +42,7 @@ Follow these steps in order:
 2. **Read the plan in full.**
    - Read the plan source from top to bottom.
    - Extract the Problem Statement, User Story, Solution Statement, Feature Description, Feature Metadata, Task list, Test list, Acceptance Criteria, Validation Commands, and Confidence Score.
-   - Read the fix log, the file in which each `/plan:plan-review-fix` pass records what it applied and what it declined, if it exists: `$DIR/plan-fix-log.yaml` under Archon, `docs/reviews/<plan-name>-plan-fix-log.yaml` otherwise. Note every finding class it records as declined on a prior cycle.
+   - Read the fix log, the file in which each `/plan:plan-review-fix` pass records what it applied and what it declined, if it exists: `$DIR/plan-fix-log.yaml` under Archon, `docs/reviews/<plan-name>-plan-fix-log.yaml` otherwise. Note every finding class it records as declined on a prior cycle, with the decision and the evidence recorded for it.
    - Track every claim, cited file, cited symbol (the name of a function, class or constant), cited API field (a field in the reply an outside service sends; a service's API is the set of requests it answers), cited CLI flag (an option typed after a command's name at the command line, the CLI), cited line number, cited task number, and cited test name.
 
 3. **Verify cited references against the codebase.**
@@ -61,7 +61,9 @@ Follow these steps in order:
 5. **Review the plan against every category defined below.**
    - Produce findings in each category listed below. State `no findings` explicitly for any category with zero findings. Silence is not coverage.
    - For every finding, state the affected behaviour or claim concretely; do not speculate broadly.
-   - If the fix log records this finding class as declined on a prior cycle, either name what has changed since that rejection OR acknowledge the prior rejection in the finding itself. Do not silently raise the same class of finding again.
+   - Where the fix log records a finding class as declined on a prior cycle, the decision recorded for it settles how you treat it:
+     - `rejected`: the author judged that it is not a gap. Raise it again only if you can name evidence the fix pass did not have, or a specific fault in the evidence it cited. Otherwise do not raise it, and list it in the Findings Summary as declined.
+     - `cure refused`, `deferred` or `out-of-scope`: the gap is real and was left open, and another round of fixing will not close it. Do not raise it as a finding. List it in the Findings Summary as a known gap.
    - Tag each finding as **[material]** (requires plan changes) or **[cosmetic]** (only the plan's wording is off, or less exact than it should be).
    - For every finding, propose a cure AND audit it against the plan's stated Problem Statement and User Story.
    - **Removal-first cure discipline.** Before proposing an additive cure (new test, new rule, new validator that rejects input that is not valid, new guard that refuses a dangerous action before it runs), explicitly consider whether _removing_ the thing the finding attaches to resolves the finding. If removal resolves the finding without cost to the Problem Statement, the removal cure is the correct one; additive cures require justification for why removal was rejected. Record the removal-consideration outcome on every finding. Rationale: additive cures pile up extra checks and rules around a weakness in the design underneath; removal cures get rid of the weakness. Without this discipline the repeated rounds of review and fixing reliably compound over-specification rather than resolving it.
@@ -96,6 +98,8 @@ Follow these steps in order:
    - **Per-category counts**: list every category with a finding count (use `no findings` where zero); append any uncategorised classes surfaced by the meta-check.
    - **Material findings**: total count.
    - **Cosmetic findings**: total count.
+   - **Declined and not raised again**: each finding class the fix log records as `rejected` that you did not raise, with the cycle that declined it.
+   - **Known gaps**: each gap the fix log records as real and left open, with its decision. A known gap does not count towards the Recommended action; the User decides whether to build with it.
    - **Recommended action**, exactly one of:
      - **PASS**: 0 material findings; plan is ready to implement.
      - **ITERATE**: 1+ material findings; list them, each filed under its category and index.
@@ -174,6 +178,8 @@ Use this structure:
 
 **Material findings**: <N>
 **Cosmetic findings**: <N>
+**Declined and not raised again**: <each finding class, with the cycle that declined it, or `none`>
+**Known gaps**: <each gap, with its decision, or `none`>
 
 **Recommended action**: <PASS | ITERATE | RE-SCOPE>
 <if ITERATE: list material findings, each filed under its category and index>
@@ -191,7 +197,7 @@ Use this structure:
 
 **Affected claim**: <the specific narrative claim, task, test, or code snippet at issue>
 **Evidence**: <plan location and, where applicable, codebase evidence from Grep/Read>
-**Prior rejection?**: <none | rejected cycle N, what has changed: ... | rejected cycle N, nothing has changed, re-surfaced because: ...>
+**Prior rejection?**: <none | rejected cycle N, raised again on new evidence: ... | rejected cycle N, raised again because the evidence cited is at fault: ...>
 **Removal considered?**: <resolves finding via removal: cure below is the removal | removal considered but rejected because: ... | removal not applicable because the finding is about a missing item, not an unjustified inclusion>
 **Cure**: <the proposed change>
 **Cure audit against Problem Statement / User Story**: <does the cure preserve the promise?>
@@ -213,6 +219,7 @@ status: "<success|blocked>"
 summary: "One sentence saying that the review was saved, or why it was not."
 
 review_recommended_action: "<PASS|ITERATE|RE-SCOPE>"
+review_known_gaps: "<the number of known gaps the Findings Summary lists>"
 
 files:
   - path: "The target path set in Step 4"
@@ -232,7 +239,7 @@ blockers:
 
 recommended_next_action:
   handoff_mode: "stop-and-wait"
-  instruction: "Present the status, the path of the saved file, the review's Recommended action and everything under `document_review` to the user. Repeat nothing else that is in the file. Wait for explicit direction before proceeding."
+  instruction: "Present the status, the path of the saved file, the review's Recommended action, the number of known gaps and everything under `document_review` to the user. Repeat nothing else that is in the file. Wait for explicit direction before proceeding."
 ```
 
 ## Notes

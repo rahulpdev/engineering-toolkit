@@ -9,6 +9,8 @@ argument-hint: [path-to-plan]
 
 Read plan file: `$ARGUMENTS`
 
+Before any task, read the plan's latest review at `docs/reviews/<plan-name>-plan-review.md`, with `<plan-name>` as the Saved File section defines it. Find the line labelled `Recommended action` under the review's `Findings Summary` heading. That line gives the review's verdict on the plan. Execute the plan without asking only when the verdict is `PASS`. If no review exists, stop and tell the user that none exists. If the verdict is anything else, stop and tell the user what it is and how many findings the Findings Summary counts as material. In either case, execute the plan only if the user then tells you to.
+
 ## Execution Instructions
 
 ### 1. Read and Understand
@@ -128,7 +130,7 @@ The saved file contains only the parts in the structure above. Explain a term in
 
 Provide the items below. Beyond them, repeat nothing that is in the record:
 
-- Status: `Success`, `Partial` or `Blocked`, with the reason for `Blocked`, including when the file could not be written
+- Status: `Success`, `Partial` or `Blocked`, with the reason for `Blocked`, such as that the file could not be written or that the user chose not to execute a plan whose review had not passed it
 - Full path to the execution record
 - Validation: pass, fail or not run
 - Departures: how many the record lists under `Departures From The Plan`

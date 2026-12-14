@@ -78,6 +78,7 @@ Follow these steps in order:
      - **Optimise for `preserved the goal AND closed the gap`.** Clearing the reviewer's list is not the objective.
 
 7. **Apply accepted fixes to the plan in place.**
+   - Before writing a fix, confirm against the code everything the fix states about it: each file, symbol, signature, command and behaviour it names. Use `Read`, `Grep` or `Glob` (the tools that read a file, search files for a piece of text, and find files by name), as the review does for what the plan cites. A fix is new plan text that no review has read, so do not write a claim about the code from memory. Where a claim cannot be confirmed (an external service, a file not in the repository), say so in the plan beside the claim.
    - Use the `Edit` tool (Claude's tool for changing the text inside a file) on the plan file to make each change.
    - Track each applied change as either a **material fix, additive** (substantive plan change that adds a task, test, rule, guard, capability, or handling for an unusual case), a **material fix, removal** (substantive plan change that removes an input, rule, piece of supporting structure, or other unjustified element the finding attached to), or a **cosmetic fix** (narrative or precision cleanup: stale references, count mismatches, formatting).
 
@@ -164,11 +165,12 @@ Return the following in plain language at a 16-year-old reading level. Beyond th
 - **Status**: `Success` | `Blocked` | `Gated on PASS` | `Gated on RE-SCOPE` | `Gated on convergence failure`. Give the reason with `Blocked`, including when the fix log could not be written.
 - **File**: the path of the fix log, or `not written` if the command stopped at one of its checks.
 - **Fixes**: the number of fixes applied and the number of findings declined.
+- **Verdict**: when this run changed the plan, say that the review's Recommended Action described the plan as it was before these fixes and no longer applies, and that the changed plan has no verdict until `/plan:plan-review` runs again. Leave out this item when the plan was not changed.
 - **Assumptions**: each assumption made, or `None`.
 - **Questions (only if the command stopped at one of its checks, was blocked, or a value-prop-amputating conflict awaits the User's decision)**: numbered list, with the trade-off laid out for each conflict.
 
 ## Notes
 
-- Run after `/plan:plan-review`. The next `/plan:plan-review` will read the findings the fix log records as declined and honour them.
+- Run after `/plan:plan-review`, and run `/plan:plan-review` again afterwards: the loop ends with a review, never with a fix pass. The next review reads the findings the fix log records as declined. It raises a finding recorded as `rejected` again only on new evidence or a fault in the evidence cited, and it lists a gap recorded as `cure refused`, `deferred` or `out-of-scope` as a known gap without counting it.
 - The plan and the fix log last from one cycle to the next; the review file is regenerated each cycle.
 - `Gated on PASS` is normal: a PASS verdict means the fix loop is skipped unless the User explicitly wants to iterate on cosmetic drift.

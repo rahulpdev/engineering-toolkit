@@ -1,5 +1,5 @@
 ---
-description: Start the plan-reviewer sub-agent to perform an adversarial review of a feature plan against the full defect category set. The sub-agent saves a human-readable review with a Findings Summary. The command returns the sub-agent's status, the review's path, the recommended action and the result of its document review, with the sub-agent's questions when it is blocked.
+description: Start the plan-reviewer sub-agent to perform an adversarial review of a feature plan against the full defect category set. The sub-agent saves a human-readable review with a Findings Summary. The command returns the sub-agent's status, the review's path, the recommended action, the number of known gaps and the result of its document review, with the sub-agent's questions when it is blocked.
 argument-hint: <plan-filepath> (required - path to the feature plan markdown file to review)
 allowed-tools: Agent, Bash(test:*)
 ---
@@ -57,7 +57,7 @@ Follow these steps in order:
 
 3. **Collect the sub-agent's response.**
    - Wait for the sub-agent's response.
-   - Take the `status`, the path under `files`, the `review_recommended_action`, everything under `document_review` and any `blockers` from it.
+   - Take the `status`, the path under `files`, the `review_recommended_action`, the `review_known_gaps`, everything under `document_review` and any `blockers` from it.
    - If the response has no `status`, go to Step 5 and report that the status is missing.
    - If the `status` is not `blocked` and the response has no path under `files`, go to Step 5 and report that the path is missing.
 
@@ -88,6 +88,7 @@ Return a concise, easy-to-scan summary in plain language at a 16-year-old readin
 - **Status**: `success` or `blocked`. With `blocked`, give the reason: the sub-agent's own, or that the sub-agent could not be started or the review could not be confirmed.
 - **File**: the path of the saved review
 - **Recommended action**: the sub-agent's `review_recommended_action`: `PASS` | `ITERATE` | `RE-SCOPE`
+- **Known gaps**: the sub-agent's `review_known_gaps`, the number of problems that an earlier `/plan:plan-review-fix` run agreed were real and left unfixed. They do not count towards the Recommended action.
 - **Document review**: everything under `document_review` in the sub-agent's response
 - **Questions (only if blocked)**: the sub-agent's `blockers`, as a numbered list.
 
@@ -95,7 +96,7 @@ Beyond the items above, repeat nothing that is in the review file.
 
 ## Notes
 
-- Use this command after `/plan:plan-passage`, the command that writes the feature plan, and before implementation.
-- The review file is the lasting record; the final response only says where the file is and gives the Recommended action.
+- Use this command after `/plan:plan-passage`, the command that writes the feature plan, and again after every `/plan:plan-review-fix`, the command that applies a review to the plan, so that the last thing done to a plan before implementation is a review.
+- The review file is the lasting record; the final response only says where the file is and gives the Recommended action and the number of known gaps.
 - The sub-agent owns the review, the review file and its layout. Any change to what is reviewed or to the review file must be made in `.claude/agents/plan-reviewer.md`, not here.
 - The `plan-reviewer` sub-agent must be present in `.claude/agents/`, or this command cannot run.
