@@ -100,7 +100,7 @@ Follow these steps in order:
    - Start the `congruity-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation and reports every place where the document disagrees with itself. Pass it the path of the document and nothing else.
    - Follow the instruction that closes its response. Fix each finding following _Task_, _Context_ and _Drafting_ in the variant file.
    - Change nothing the variant file names under _Protected structure_.
-   - Where its closing instruction says to leave a finding unchanged because fixing it means choosing between two things the document states, settle it instead, and record what you chose in the judgement log.
+   - Where its closing instruction says to leave a finding unchanged because fixing it means choosing between two things the document states, settle it instead, record what you chose in the judgement log, and decide whether it is borderline as Step 7 describes.
    - Record in the judgement log, as Step 7 describes, each fix that adds something the inputs do not supply.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the document as it is and say so in the drafting record.
 10. **Run the document review.**
