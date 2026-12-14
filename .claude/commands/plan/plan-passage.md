@@ -90,6 +90,16 @@ So that <benefit/value>
 - Get specific implementation preferences (libraries, approaches, patterns)
 - Resolve architectural decisions before proceeding
 
+**A Roadmap Row That Copies Earlier Rows:**
+
+- Follow this block only when all three are true:
+  - The feature description or the conversation says the work is a row of the project's build roadmap, the table that divides the whole build into pieces of work, one to a row
+  - That row's Pattern cell, which says whether the row's work has an example to copy, names one or more earlier rows
+  - The feature description names no solution option in `docs/options/`
+- For each earlier row the Pattern cell names, find the code written for that row and read it, and compare it with each part of this row's work
+- The earlier rows to copy were identified before any row was built, so they may not match the code. Where the code of the earlier rows gives no example of how to build a part of this row's work, stop before Phase 3 and write no Plan
+- Tell the user which part of the work has no example and which design decision it needs (a choice about how a part of the application is built)
+
 ### Phase 3: External Research & Documentation
 
 **Use specialized subagents when beneficial for external research:**
@@ -165,10 +175,6 @@ Whats below here is a template for you to fill for the implementation agent:
 
 ```markdown
 # Feature: <feature-name>
-
-The following plan should be complete, but its important that you validate documentation and codebase patterns and task sanity before you start implementing.
-
-Pay special attention to naming of existing utils types and models. Import from the right files etc.
 
 ## Feature Description
 
@@ -483,9 +489,9 @@ After the departure check, start the `document-reviewer` sub-agent once and pass
 
 ## Output
 
-After creating the Plan, provide the items below. Beyond them, repeat nothing that is in the Plan:
+When the planning stopped because the earlier rows give no example, provide only the status and what that block says to tell the user. Otherwise, after creating the Plan, provide the items below. Beyond them, repeat nothing that is in the Plan:
 
-- Status: `Success`, or `Blocked` with the reason if the file could not be written
+- Status: `Success`, or `Blocked` with the reason: the file could not be written, or the earlier rows give no example for part of the work
 - Full path to created Plan file
 - Estimated confidence score for one-pass success
 - Departures, when the feature description named a problem definition or a solution option: how many the Plan lists and how many of those contradict the definition, or that the departure check did not run
