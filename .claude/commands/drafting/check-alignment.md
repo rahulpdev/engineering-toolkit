@@ -62,7 +62,7 @@ Follow these steps in order:
      - `Agrees`: the PRD says the same. Drop it.
      - `Contradiction`: the PRD says otherwise.
      - `Product decision made in the TAD`: the PRD says nothing on the point, and the TAD statement decides what the product does.
-   - Keep a statement only if someone building from the TAD would build something the user could tell apart from what the PRD describes. Drop a difference in wording, in level of detail or in the order things are presented.
+   - Keep a statement only if someone building from the TAD would build something the user could tell apart from what the PRD describes. Drop a difference in wording, in level of detail or in the order things are presented. A TAD statement that covers more or fewer cases than the PRD statement, adds or drops a condition, or changes its outcome is not a difference in level of detail, even where it cites the PRD statement as its source.
    - Do not trace the PRD's requirements into the TAD to look for ones the TAD omits.
 
 5. **Propose a resolution for every difference kept in Step 4.**

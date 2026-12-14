@@ -1,6 +1,6 @@
 ---
 name: draft-project-document
-description: Draft a project document in the project's `docs/` folder: a software blueprint, a PRD (product requirements document), a TAD (technical architecture document) or a build roadmap. Then check the draft, have the document-reviewer sub-agent read it, and save a drafting record of every judgement call, the check results and what was left open.
+description: Draft a project document in the project's `docs/` folder: a software blueprint, a PRD (product requirements document), a TAD (technical architecture document) or a build roadmap. Then check the draft, have one sub-agent find where the draft disagrees with itself and another check its wording against the communication standard, and save a drafting record of every judgement call, the check results and what was left open.
 argument-hint: "<blueprint|prd|tad|roadmap> [paths] (required - the document to draft, in any letter case; then, for a blueprint - a required sample blueprint and an optional reference document; for a PRD or a TAD - any number of reference documents, or none; for a roadmap - no paths)"
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Glob, Agent, AskUserQuestion, Bash(mkdir:*), Bash(cp:*), Bash(diff:*)
@@ -85,7 +85,6 @@ Follow these steps in order:
      - you can state a second reasonable answer
      - someone who acts on the document would do something different under that answer
    - For each borderline judgement, record the second answer and what would be done differently.
-   - Step 10 depends on this log.
 8. **Run the accuracy review.**
    - Check material claims in the document against the available evidence. The evidence is the inputs you read in Step 5. Correct any claim the evidence does not support.
    - Then have a separate agent, one that did not write the document, run the checks under _Checks_ in the variant file. Start exactly one sub-agent, in the foreground, using the agent spawning tool with `subagent_type|agent_type: "general-purpose"`.
@@ -97,24 +96,31 @@ Follow these steps in order:
 
    - Wait for its reply. Fix each failure it reports with the smallest edit that clears it, following _Task_, _Context_ and _Drafting_ in the variant file. If a failure can be fixed only by changing an input document, leave it.
    - If the sub-agent cannot be started, or its reply gives no result for a check, treat that check as a failure left and say in the drafting record that it did not run.
-9. **Run the document review.**
-   - Start the `document-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation. Pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the document.
-   - Follow the instruction that closes its response. Fix wording only: do not let a finding change a requirement, a priority or a scope decision.
-   - Ignore any finding against what the variant file names under _Protected structure_.
-10. **Compile the judgement list** from the Step 7 log: a numbered list with one item for each logged judgement, one for each point under _Points to settle before writing_ that you settled without asking the user, and one for each entry that _Additions to the judgement list_ in the variant file asks for.
+9. **Run the congruity review.**
+   - Start the `congruity-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation and reports every place where the document disagrees with itself. Pass it the path of the document and nothing else.
+   - Follow the instruction that closes its response. Fix each finding following _Task_, _Context_ and _Drafting_ in the variant file.
+   - Change nothing the variant file names under _Protected structure_.
+   - Where its closing instruction says to leave a finding unchanged because fixing it means choosing between two things the document states, settle it instead, and record what you chose in the judgement log.
+   - Record in the judgement log, as Step 7 describes, each fix that adds something the inputs do not supply.
+   - If the sub-agent cannot be started, or reports that it is blocked, leave the document as it is and say so in the drafting record.
+10. **Run the document review.**
+    - Start the `document-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation. Pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the document.
+    - Follow the instruction that closes its response. Fix wording only: do not let a finding change a requirement, a priority or a scope decision.
+    - Ignore any finding against what the variant file names under _Protected structure_.
+11. **Compile the judgement list** from the Step 7 log: a numbered list with one item for each logged judgement, one for each point under _Points to settle before writing_ that you settled without asking the user, and one for each entry that _Additions to the judgement list_ in the variant file asks for.
     - Each item states what was decided, why, and where it sits in the document.
     - Put the list in two groups: the borderline judgements first, then every other judgement. Apply Step 7's test for a borderline judgement to each item that does not come from the log. Number the items once across both groups.
     - Each borderline item also states the second answer and what someone who acts on the document would do differently under it.
-    - This list goes in the drafting record that Step 11 saves, never in the document.
-11. **Save the drafting record**, the file that records how the document was drafted.
+    - This list goes in the drafting record that Step 12 saves, never in the document.
+12. **Save the drafting record**, the file that records how the document was drafted.
     - Write the record as the Saved File section describes, and create `docs/reviews/` if it does not exist.
-    - If the record cannot be written, skip Step 12 and return `Blocked` with the reason in Step 13.
-12. **Run the document review of the drafting record.**
-    - Start the `document-reviewer` sub-agent once, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the record saved in Step 11.
+    - If the record cannot be written, skip Step 13 and return `Blocked` with the reason in Step 14.
+13. **Run the document review of the drafting record.**
+    - Start the `document-reviewer` sub-agent once, and pass it two paths and nothing else: the communication standard at `.agents/reference/communication-standard.md` and the record saved in Step 12.
     - Follow the instruction that closes its response, using Edit, the tool that changes part of a file, on the record only.
     - Correct wording only. Change nothing the record states, and ignore any finding about a heading or field name that the Saved File section sets.
-    - If the sub-agent cannot be started, or reports that it is blocked, leave the record as Step 11 wrote it and say so in the final response.
-13. **Return the final response** as the Output section describes, then stop and wait for the user to confirm or reject judgements by number. A judgement the user does not reject stands. When the user responds, apply their answers with minimal edits and update the record's Judgement list.
+    - If the sub-agent cannot be started, or reports that it is blocked, leave the record as Step 12 wrote it and say so in the final response.
+14. **Return the final response** as the Output section describes, then stop and wait for the user to confirm or reject judgements by number. A judgement the user does not reject stands. When the user responds, apply their answers with minimal edits and update the record's Judgement list.
 
 **Decision discipline**
 
@@ -124,7 +130,7 @@ Follow these steps in order:
 **Quality/Safety constraints**
 
 - Do not modify any input document.
-- Do not report the document as finished until the accuracy review in Step 8 and the document review in Step 9 are both complete.
+- Do not report the document as finished until the accuracy review in Step 8, the congruity review in Step 9 and the document review in Step 10 are all complete.
 - Draft the document only. Write no code and do no other implementation work.
 - Follow _Limits_ in the variant file.
 - Do not include self-assessment scores or ratings of your own work in the drafting record.
@@ -151,15 +157,15 @@ Follow these steps in order:
 
 ## Judgement list
 
-<The numbered list from Step 10, in its two groups with the borderline judgements first.>
+<The numbered list from Step 11, in its two groups with the borderline judgements first.>
 
 ## Check results
 
-<One sentence on the accuracy review, stating that it passed or what was corrected, then one for each check under _Checks_ in the variant file, stating that it passed or what failed and what you changed.>
+<One sentence on the accuracy review, stating that it passed or what was corrected, then one for each check under _Checks_ in the variant file, stating that it passed or what failed and what you changed, then each finding of the congruity review in Step 9, with what you changed or why you left it.>
 
 ## Could not be determined
 
-<Each item the inputs did not settle and that was left open, and where it landed in the document, then each check failure that was left, then what _Additions to the drafting record_ in the variant file adds.>
+<Each item the inputs did not settle and that was left open, and where it landed in the document, then each check failure that was left, then each congruity finding left because only a protected part or an input document could be changed, then what _Additions to the drafting record_ in the variant file adds.>
 ```
 
 The record contains only the parts in the layout above.
@@ -170,15 +176,15 @@ The final response repeats nothing that is in the drafting record. If the record
 
 ### Human-Readable Report (for humans)
 
-- **Status**: `Success` when every check under _Checks_ in the variant file passed or had its failures fixed, `Partial` when a failure was left, or `Blocked` with the reason
+- **Status**: `Success` when every check under _Checks_ in the variant file passed or had its failures fixed, `Partial` when a check failure or a congruity finding was left or the congruity review did not run, or `Blocked` with the reason
 - **File**: the full path to the document, or the intended path if blocked
-- **Drafting record**: the path of the record saved in Step 11. Leave out this item when no record was saved.
+- **Drafting record**: the path of the record saved in Step 12. Leave out this item when no record was saved.
 - **Judgements to confirm**: how many the judgement list holds, and how many of them are borderline
-- **Review of the document**: what the document-reviewer's closing instruction in Step 9 says to tell the user, or that the review did not run
-- **Review of the drafting record**: what the document-reviewer's closing instruction in Step 12 says to tell the user, or that the review did not run
+- **Review of the document**: what the document-reviewer's closing instruction in Step 10 says to tell the user, or that the review did not run
+- **Review of the drafting record**: what the document-reviewer's closing instruction in Step 13 says to tell the user, or that the review did not run
 - **Questions (only if blocked)**: numbered list
 
 ## Notes (Optional)
 
 - The documents are drafted in order. A PRD needs the blueprint at `docs/blueprint.md`, a TAD needs both the blueprint and the PRD at `docs/PRD.md`, and a roadmap needs both the PRD at `docs/PRD.md` and the TAD at `docs/TAD.md`.
-- The `document-reviewer` sub-agent must be present in the project's `.claude/agents/` folder, or the document reviews in Steps 9 and 12 cannot run.
+- The `congruity-reviewer` and `document-reviewer` sub-agents must be present in the project's `.claude/agents/` folder, or the congruity review in Step 9 and the document reviews in Steps 10 and 13 cannot run.
