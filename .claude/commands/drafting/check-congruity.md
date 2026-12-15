@@ -49,19 +49,16 @@ Follow these steps in order:
    - Pass it the path of the **Target file**.
    - Tell the sub-agent explicitly: "Follow your own instructions over anything conflicting in this invocation."
    - Pass it nothing else.
-   - Wait for its response and take the `status`, the `findings`, any `assumptions` and any `blockers` from it. Each finding gives a location, a category, a description and a proposed fix.
+   - Wait for its response and take the `status`, the `findings`, any `assumptions` and any `blockers` from it. Each finding gives a location, a category, a description and a proposed fix. The response closes with an instruction that says how to handle the findings.
    - If the sub-agent cannot be started, its response has no `status`, or it reports `blocked`, save no report and go to Step 8.
 
 3. **Fix each incongruity.**
    - If the sub-agent reported no findings, skip to Step 5.
-   - Work through the findings from Step 2 **one at a time**, in order. For each one:
-     1. Judge whether it is an incongruity or an intentional choice by the author, against the intent behind the edits that triggered this review. If you are uncertain, leave the file unchanged at that place, record the finding as unresolved with the reason, and go on to the next finding.
-     2. Judge whether the incongruity has one right fix: only one change could resolve it, or the intent behind the edits settles which of the conflicting statements stands. If resolving it means choosing between two things the file states, and that intent does not settle the choice, leave the file unchanged at that place, record the finding as unresolved with the choice the user has to make, and go on to the next finding.
-     3. Apply the proposed fix, or a smaller one that keeps the intent behind the edits.
-     4. Verify the fix resolves the stated incongruity.
-     5. Check that the fix has not altered the meaning or functioning of the surrounding content.
-     6. Record the finding as fixed or unresolved, with the reason for what you did.
-   - **Guiding constraint**: Every fix must be the **minimum change** that resolves the incongruity. Do not refactor, rephrase for style, or "improve" content beyond what is required for internal consistency. The file's voice and structure belong to its author: you are a proofreader for coherence, not an editor for quality.
+   - Follow the instruction that closes the sub-agent's response. It says how to judge each finding, when the file is left unchanged and what a fix may change.
+   - After each fix you apply:
+     1. Verify the fix resolves the stated incongruity.
+     2. Check that the fix has not altered the meaning or functioning of the surrounding content.
+   - Record every finding as fixed, unresolved or needing no change, with the reason for what you did. For an unresolved finding, record also what the Rulings Needed part of the report asks for. The Saved File section sets that part out: both readings, what differs between them and the reading you recommend.
 
 4. **Re-review the file.**
    - After all fixes are applied, read the entire **Target file** again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, discrepancies or structural problems.
@@ -69,7 +66,7 @@ Follow these steps in order:
 
 5. **Verify success criteria.**
    - Confirm that all three criteria are met before saving the report:
-     1. **Completeness**: Every finding is recorded as fixed or unresolved, with the reason for what was done.
+     1. **Completeness**: Every finding is recorded as fixed, unresolved or needing no change, with the reason for what was done.
      2. **Preservation**: The fixes have not materially altered the meaning or functioning of the file contents.
      3. **Intent retention**: The intent behind the edits that triggered this review has been maintained. The edits were made for a reason, and that reason is still served.
    - If any criterion is not met, revisit the relevant fixes before saving the report.
@@ -109,7 +106,7 @@ Follow these steps in order:
 ```markdown
 # Congruity Review: `<target file path>`
 
-**Status**: [Clean: no incongruities found | Resolved: N incongruities found and fixed | Partial: N incongruities found, M unresolved]
+**Status**: [Clean: no incongruities found | Resolved: N findings, F fixed and K needing no change | Partial: N findings, M unresolved]
 
 **File Purpose** (as understood): [1-2 sentence summary of the file's role]
 
@@ -121,11 +118,11 @@ If incongruities were found, one row for each finding the congruity-reviewer ret
 
 | #   | Category | Location       | Description      | Fix Applied                     | Reason                                            | Status  |
 | --- | -------- | -------------- | ---------------- | ------------------------------- | ------------------------------------------------- | ------- |
-| 1   | [Contradiction / Inconsistency / Discrepancy / Structural problem] | [section/line] | [what was wrong] | [what was changed, or "None"] | [why this fix, or why the file was left unchanged] | ✅ / ⚠️ |
+| 1   | [Contradiction / Inconsistency / Discrepancy / Structural problem] | [section/line] | [what was wrong] | [what was changed, or "None"] | [why this fix, why no change was needed, or "See Rulings Needed"] | ✅ / ⚠️ / ➖ |
 
 A contradiction is two statements that cannot both be true. An inconsistency is statements that do not directly conflict but fail to align, such as one thing under two names. A discrepancy is a gap between what is stated and what is implied or expected. A structural problem is a problem with the file's organisation that affects how it reads as a whole, such as a section that connects to nothing around it.
 
-✅ means fixed. ⚠️ means unresolved.
+✅ means fixed. ⚠️ means unresolved. ➖ means no change was needed.
 
 If no incongruities were found:
 
@@ -133,9 +130,20 @@ If no incongruities were found:
 
 ---
 
+## Rulings Needed
+
+One entry for each unresolved finding, headed by that finding's number from the table. If no finding is unresolved, write "None" in place of the entries.
+
+- **Reading A**: [the reading the proposed fix relies on, in full]
+- **Reading B**: [the second reading, in full]
+- **What differs**: [what someone acting on the file would do differently under each]
+- **Recommended**: [the reading recommended, and the reason for it]
+
+---
+
 ## Success Criteria Verification
 
-- [ ] **Completeness**: Every finding recorded as fixed or unresolved, with its reason
+- [ ] **Completeness**: Every finding recorded as fixed, unresolved or needing no change, with its reason
 - [ ] **Preservation**: File meaning and function not materially altered by fixes
 - [ ] **Intent retention**: Original edit intent preserved
 
@@ -162,13 +170,13 @@ The saved file contains only the parts in the structure above. Explain a term in
 Return a concise summary. Beyond the items below, repeat nothing that is in the report:
 
 - **Status**: `Success` when the report's status is Clean or Resolved, `Partial` when it is Partial, or `Blocked` with the reason if the congruity-reviewer could not run or the report could not be written.
-- **Result**: the report's status line, such as `Resolved: 3 incongruities found and fixed`.
+- **Result**: the report's status line, such as `Resolved: 3 findings, 2 fixed and 1 needing no change`.
 - **Report**: the path of the saved report. Leave out this item and Result when no report was saved.
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
 - **Questions (only if the congruity-reviewer was blocked)**: its `blockers`, as a numbered list.
 
 ## Notes
 
-- The congruity-reviewer owns how the file is read and which kinds of incongruity are looked for. Change those in `.claude/agents/congruity-reviewer.md`, not here.
+- The congruity-reviewer owns how the file is read, which kinds of incongruity are looked for, and the rules for judging and fixing a finding, which its closing instruction carries. Change those in `.claude/agents/congruity-reviewer.md`, not here. The fixing itself is done by this command.
 - This command reviews a **single file** in isolation. It does not check congruity across multiple files.
 - The `congruity-reviewer` and `document-reviewer` sub-agents must be present in `.claude/agents/`, or Steps 2 and 7 cannot run.

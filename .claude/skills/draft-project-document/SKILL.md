@@ -100,7 +100,7 @@ Follow these steps in order:
    - Start the `congruity-reviewer` sub-agent once. It is a separate agent that reads the document without having seen the conversation and reports every place where the document disagrees with itself. Pass it the path of the document and nothing else.
    - Follow the instruction that closes its response. Fix each finding following _Task_, _Context_ and _Drafting_ in the variant file.
    - Change nothing the variant file names under _Protected structure_.
-   - Where its closing instruction says to leave a finding unchanged because fixing it means choosing between two things the document states, settle it instead, record what you chose in the judgement log, and decide whether it is borderline as Step 7 describes.
+   - Where its closing instruction says to record a finding as unresolved, because the document alone does not show which reading of the passage is right, choose the reading yourself instead, record what you chose in the judgement log, and decide whether it is borderline as Step 7 describes.
    - Record in the judgement log, as Step 7 describes, each fix that adds something the inputs do not supply.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the document as it is and say so in the drafting record.
 10. **Run the document review.**
@@ -161,11 +161,11 @@ Follow these steps in order:
 
 ## Check results
 
-<One sentence on the accuracy review, stating that it passed or what was corrected, then one for each check under _Checks_ in the variant file, stating that it passed or what failed and what you changed, then each finding of the congruity review in Step 9, with what you changed or why you left it.>
+<One sentence on the accuracy review, stating that it passed or what was corrected, then one for each check under _Checks_ in the variant file, stating that it passed or what failed and what you changed, then each finding of the congruity review in Step 9, with what you changed or why you left it. For a finding you settled yourself, give the number of its item in the Judgement list.>
 
 ## Could not be determined
 
-<Each item the inputs did not settle and that was left open, and where it landed in the document, then each check failure that was left, then each congruity finding left because only a protected part or an input document could be changed, then what _Additions to the drafting record_ in the variant file adds.>
+<Each item the inputs did not settle and that was left open, and where it landed in the document, then each check failure that was left, then each congruity finding left because only a protected part or an input document could be changed, with the part or document that would have to change and the change it needs, then what _Additions to the drafting record_ in the variant file adds.>
 ```
 
 The record contains only the parts in the layout above.

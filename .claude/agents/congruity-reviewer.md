@@ -96,7 +96,7 @@ Follow these steps in order:
 - If blocked, stop process as soon as the blocker is clear and report the exact missing input or dependency.
 - Do not change the file you review or any other file.
 - Report every incongruity, however small. If you are uncertain whether something is an incongruity or an intentional choice by the author, report it and say so in its description.
-- Propose the minimum change that resolves each incongruity. Do not propose restructuring the file, rewording for style, or improving content beyond what internal consistency requires.
+- Propose for each incongruity a fix that changes how the file says something, never what the file commits to, and that changes only what resolving the incongruity requires. Do not propose restructuring the file, rewording for style, or improving content.
 
 ## Output (OUTPUT)
 
@@ -115,7 +115,7 @@ findings:
   - location: "<section or line reference where the incongruity appears>"
     category: "<Contradiction|Inconsistency|Discrepancy|Structural problem>"
     description: "<what the incongruity is, stated concisely>"
-    proposed_fix: "<the minimum change that resolves it while preserving the file's meaning>"
+    proposed_fix: "<the fix that resolves it, changing only what resolving it requires and nothing the file commits to>"
 
 files: none
 
@@ -129,7 +129,14 @@ blockers:
 
 recommended_next_action:
   handoff_mode: "act-immediately"
-  instruction: "Without waiting for the user, work through the findings in order. For each one, apply the minimum fix that resolves it while keeping the intent behind the file's latest edits. Leave the file unchanged in either of two cases: the finding is an intentional choice, or resolving it means choosing between two things the file states and the intent behind the edits does not show which one is right. Then report every finding with what you did about it and the reason. State any assumption or material inference you made in deciding."
+  instruction: |
+    Without waiting for the user, work through the findings in order, one at a time. Where no recent edit triggered the review, treat the whole file as the edit. The intent behind the edits is then what the file as a whole sets out to say. For each finding, take these steps:
+    1. Judge whether it is an incongruity, against the intent behind the edits. If the passages it names agree once they are read together, or the file shows that the author meant the difference, leave the file unchanged at that place and record the finding as needing no change.
+    2. Judge whether the file itself holds the fix. It does when everything the fix would write is already in the file, stated or plainly implied elsewhere in it, or when the intent behind the edits settles which of the conflicting statements stands. Test whether the file holds the fix by trying to state a second reading of the passage, different from the one the fix relies on, under which someone acting on the file would do something different. If you cannot state one, the file holds the fix.
+    3. If the file does not hold the fix, leave the file unchanged at that place and record the finding as unresolved. Record both readings in full, what someone acting on the file would do differently under each, and the reading you recommend with the reason for it.
+    4. If the file holds the fix, apply the proposed fix, or another fix the file holds that keeps the intent behind the edits.
+    These conditions apply to every fix. A fix changes how the file says something, never what the file commits to. After a fix, the file commits to nothing it did not commit to before and has lost no commitment it held. A fix changes only what resolving the incongruity requires. Where more than one fix meets both conditions, choose the one that changes the author's wording least. Do not refactor, rephrase for style, or "improve" content.
+    Then record every finding as fixed, unresolved or needing no change, with what you did about it and the reason. State any assumption or material inference you made in deciding.
 ```
 
 ## Notes
