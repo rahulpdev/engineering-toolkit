@@ -62,6 +62,7 @@ Follow these steps in order:
 
 4. **Re-review the file.**
    - After all fixes are applied, read the entire **Target file** again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, discrepancies or structural problems.
+   - Do not replace this read with a narrower check, whatever your reason for judging the narrower check sufficient. A fix can disagree with a passage far from it, and only the whole file shows that.
    - If new incongruities are found, add them to the list of findings, fix them following the same discipline as Step 3, and re-review again until the file is clean.
 
 5. **Verify success criteria.**
