@@ -58,7 +58,7 @@ Follow these steps in order:
    - After each fix you apply:
      1. Verify the fix resolves the stated incongruity.
      2. Check that the fix has not altered the meaning or functioning of the surrounding content.
-   - Record every finding as fixed, unresolved or needing no change, with the reason for what you did. For an unresolved finding, record also what the Rulings Needed part of the report asks for. The Saved File section sets that part out: both readings, what differs between them and the reading you recommend.
+   - Record every finding as fixed, unresolved or needing no change, with the reason for what you did. For an unresolved finding, record also what the Rulings Needed part of the report asks for. The Saved File section sets that part out: the problem, the two ways the passage can be read, what differs between them and the one you recommend.
 
 4. **Re-review the file.**
    - After all fixes are applied, read the entire **Target file** again from beginning to end. This second pass has a single purpose: verify that your fixes did not introduce **new** contradictions, inconsistencies, discrepancies or structural problems.
@@ -79,7 +79,7 @@ Follow these steps in order:
 7. **Run the document review.**
    - Start the `document-reviewer` sub-agent once, using the agent spawning tool with `subagent_type|agent_type: "document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the report saved in Step 6.
    - Follow the instruction that closes its response, using Edit on the report file only.
-   - Correct wording only. Do not change any finding, its category or location, the fix applied, the status of any finding, or the status of the report.
+   - Correct wording only. Do not change any finding, its category, the passages it names, the fix applied, the status of any finding, or the status of the report.
    - Ignore any finding about a heading or field name that the layout in the Saved File section sets.
    - If the sub-agent cannot be started, or reports that it is blocked, leave the report as saved in Step 6 and say so in the final response.
 
@@ -117,9 +117,9 @@ Follow these steps in order:
 
 If incongruities were found, one row for each finding the congruity-reviewer returned, in the order it returned them, then one for each found in the re-review:
 
-| #   | Category | Location       | Description      | Fix Applied                     | Reason                                            | Status  |
-| --- | -------- | -------------- | ---------------- | ------------------------------- | ------------------------------------------------- | ------- |
-| 1   | [Contradiction / Inconsistency / Discrepancy / Structural problem] | [section/line] | [what was wrong] | [what was changed, or "None"] | [why this fix, why no change was needed, or "See Rulings Needed"] | ✅ / ⚠️ / ➖ |
+| #   | Category | Problem                          | Fix Applied                     | Reason                                            | Status  |
+| --- | -------- | -------------------------------- | ------------------------------- | ------------------------------------------------- | ------- |
+| 1   | [Contradiction / Inconsistency / Discrepancy / Structural problem] | [what each passage says, with the passage named inside the sentence, so that the cell shows the disagreement to a reader who does not have the file open] | [what was changed, or "None"] | [why this fix, why no change was needed, or "See Rulings Needed"] | ✅ / ⚠️ / ➖ |
 
 A contradiction is two statements that cannot both be true. An inconsistency is statements that do not directly conflict but fail to align, such as one thing under two names. A discrepancy is a gap between what is stated and what is implied or expected. A structural problem is a problem with the file's organisation that affects how it reads as a whole, such as a section that connects to nothing around it.
 
@@ -133,8 +133,9 @@ If no incongruities were found:
 
 ## Rulings Needed
 
-One entry for each unresolved finding, headed by that finding's number from the table. If no finding is unresolved, write "None" in place of the entries.
+One entry for each unresolved finding, headed by that finding's number from the table. Each entry can be read without the table. If no finding is unresolved, write "None" in place of the entries.
 
+- **Problem**: [the finding's Problem cell from the table, word for word]
 - **Reading A**: [the reading the proposed fix relies on, in full]
 - **Reading B**: [the second reading, in full]
 - **What differs**: [what someone acting on the file would do differently under each]
