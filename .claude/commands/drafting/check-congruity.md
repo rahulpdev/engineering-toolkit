@@ -175,10 +175,12 @@ Return a concise summary. Beyond the items below, repeat nothing that is in the 
 - **Result**: the report's status line, such as `Resolved: 3 findings, 2 fixed and 1 needing no change`.
 - **Report**: the path of the saved report. Leave out this item and Result when no report was saved.
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
+- **Next run (only if the report's status is Partial)**: one sentence saying that the rulings, once written into the **Target file**, are edits, and that this command is then run on the file again.
 - **Questions (only if the congruity-reviewer was blocked)**: its `blockers`, as a numbered list.
 
 ## Notes
 
 - The congruity-reviewer owns how the file is read, which kinds of incongruity are looked for, and the rules for judging and fixing a finding, which its closing instruction carries. Change those in `.claude/agents/congruity-reviewer.md`, not here. The fixing itself is done by this command.
+- A ruling written into the **Target file** is an edit like any other, so this command is run on the file again afterwards, with the rulings as the edits that triggered the review. Runs repeat until one leaves no finding unresolved, or the user chooses to stop.
 - This command reviews a **single file** in isolation. It does not check congruity across multiple files.
 - The `congruity-reviewer` and `document-reviewer` sub-agents must be present in `.claude/agents/`, or Steps 2 and 7 cannot run.
