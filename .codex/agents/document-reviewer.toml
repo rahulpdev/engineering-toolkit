@@ -130,7 +130,7 @@ blockers:
 
 recommended_next_action:
   handoff_mode: "act-immediately"
-  instruction: "Without waiting for the user, work through the findings in order and, for each one, correct the document at that place or leave it. Then tell the user three things: each finding you left that affects what the user would understand, with the reason; any assumption or material inference you made in correcting the document; and the path under `files`, where the findings are saved. Do not invoke document-reviewer on this document again unless the user asks."
+  instruction: "Without waiting for the user, work through the findings in order and, for each one, correct the document at that place or leave it. Make sure each correction follows every rule of the communication standard, not only the rule the finding names, and agrees with the rest of the document. Then tell the user three things: each finding you left that affects what the user would understand, with the reason; any assumption or material inference you made in correcting the document; and the path under `files`, where the findings are saved. Do not invoke document-reviewer on this document again unless the user asks."
 ```
 """
 model = "gpt-5.3-codex"

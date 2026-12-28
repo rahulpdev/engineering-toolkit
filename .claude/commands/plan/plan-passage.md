@@ -18,6 +18,13 @@ Transform a feature request into a **comprehensive implementation plan** through
 
 **Key Philosophy**: Context is King. The plan must contain ALL information needed for implementation - patterns, documentation findings, validation commands - so the execution agent succeeds on the first attempt working from the plan alone.
 
+## When Something Conflicts With This Command
+
+Every instruction in this command is binding. Neither of these permits you to override one:
+
+- **The goal of first-attempt success**: you may not break the rule "We do NOT write code in this phase", or any other rule, to make the plan more likely to succeed.
+- **An existing plan**: where what you see in one conflicts with what this command tells you to do, the command always wins.
+
 ## Planning Process
 
 ### Phase 1: Feature Understanding

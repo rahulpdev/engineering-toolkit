@@ -11,7 +11,7 @@ allowed-tools: Read, Edit, Write, Grep
 An edit is not an appendix. Once applied, the passage must read as if the original writer drafted it that way on the first pass. The reader should not be able to find the seam. This forces four disciplines that AI editors routinely break:
 
 1. **Rewrite, do not accrete.** When new meaning is needed, rework the sentence or paragraph so the voice and structure absorb it. Do not bolt a qualifier, a parenthesis or a trailing clause onto an existing sentence to fit the new point in.
-2. **Leave no trace of the edit in the file.** The document serves its future reader, not the record of how it changed. No "updated to clarify", no "added because", no "note: this now covers". Nothing that reveals a revision happened.
+2. **Leave no trace of the edit in the file.** The document serves its future reader, not the record of how it changed. No "updated to clarify", no "added because", no "note: this now covers". Nothing that reveals a revision happened. A label, source or identifier that the document gives to every statement of a certain kind is not a trace of the edit. New text of that kind carries it too.
 3. **Write to the principle, not the incident.** The issue that triggered the edit is one symptom. The file must govern every future case of the same kind, including cases that look nothing like the trigger. Any example must show the principle in general, not record the case at hand.
 4. **Hold new sentences to the communication standard.** Be strictest where the edit is an Insert with little surrounding prose to match.
 
@@ -56,7 +56,7 @@ Follow these steps in order:
 
 1. **Restate the agreed edit set before touching the file.**
    - List every edit the conversation has agreed on, in your own words.
-   - For each edit, name the target section or passage in the document.
+   - For each edit, note the section or passage of the document that the conversation implies as its target.
    - If any item on this list is ambiguous, stop and ask before proceeding. Do not guess at intent.
 
 2. **Abstract each edit from incident to principle.**
@@ -66,7 +66,8 @@ Follow these steps in order:
      - The principle the document must express so it handles the whole class, including future instances that will not resemble the trigger.
    - The edit you actually apply must be written at the level of that principle. If you find yourself referencing the triggering example verbatim, that is a signal you have not yet abstracted far enough.
 
-3. **For each edit, choose the integration mode before writing.**
+3. **For each edit, choose its place and its integration mode before writing.**
+   - Find every passage in the document that already deals with the edit's subject, including any list or exception the edit would join. Place the edit where the document already handles that subject, even where the conversation implied another place.
    - **Rewrite** the sentence or paragraph when the new meaning changes what the passage is about, when appending would produce a run-on, or when the surrounding rhythm would suffer.
    - **Insert** a new sentence or short passage when the point is genuinely new and does not belong inside an existing sentence.
    - **Never append** a qualifier, clause or parenthesis to an existing sentence just to fit the new meaning in. If your instinct is to attach ", noting that" or ", and also" to a sentence, reject it and rewrite the sentence instead.
@@ -84,7 +85,7 @@ Follow these steps in order:
      - Change markers, edit timestamps, revision notes, or author annotations.
      - HTML comments, code comments, or footnotes that exist only to explain the edit to a future reader.
      - References to the triggering incident, the conversation that produced the edit, or the fact that the passage was revised.
-   - If a comment or note is genuinely part of the content the reader needs (e.g., a legitimate footnote in a document that already uses footnotes), it must be written as if it had always been there.
+   - A label, source, identifier or other mark that the document gives every statement of a kind is content the reader needs, so give it to new text of that kind. The same applies to a comment or note the reader needs, such as a footnote in a document that already uses footnotes. Write each as if it had always been there.
    - Assert nothing new. Every factual claim in the new text must come from the agreed edit set or from elsewhere in the document. A claim neither supports is removed, or marked the way the document marks a proposal.
 
 6. **Seam test and newcomer test: read the edited passages in context.**
@@ -110,7 +111,7 @@ Follow these steps in order:
 **Quality/Safety constraints**
 
 - Edit only the target document. Do not touch unrelated files.
-- Do not add commentary, changelogs, or metadata inside the file.
+- Do not add commentary, changelogs, or metadata about the edit inside the file.
 - Do not expand scope beyond the agreed edit set.
 - Do not create new files unless the agreed edits explicitly require it.
 
@@ -122,7 +123,7 @@ Return a concise summary in plain language:
 
 - **Status**: Success | Partial | Blocked
 - **Target file**: path to the edited document
-- **Edits applied**: numbered list, one line per edit. Name the section or passage and state, in one sentence, what the edit accomplished at the principle level, not the incident level
+- **Edits applied**: numbered list, one line per edit. Name the section or passage where the edit went and state, in one sentence, what the edit accomplished at the principle level, not the incident level. If the edit went somewhere other than the place the conversation implied, say so and why
 - **Integration mode used** for each edit: Rewrite | Insert (should almost never be "Append")
 - **Seam test result**: confirm each edited passage reads seamlessly with its surroundings, or flag any passage where the seam could not be fully hidden and why
 - **Principle test result**: confirm each edit governs the underlying class, or flag any edit that remains tied to the triggering example and why

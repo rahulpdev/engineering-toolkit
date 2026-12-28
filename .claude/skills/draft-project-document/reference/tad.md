@@ -25,6 +25,8 @@ The PRD is what you are designing for. The blueprint is background. Use it to un
 
 Where the PRD is silent and the blueprint conflicts with a reference document, record the conflict in the TAD as an open question, a point still to be decided.
 
+The TAD shows which of its statements are its own, and says near its start how they are marked. Where it decides a point the PRD leaves open, mark the statement as the TAD's decision where it is made. Where it states something that differs from the PRD, mark the statement in the same way and record the difference as an open question, naming the PRD passage and giving the reason.
+
 ## Points to settle before writing
 
 Determine the following from the PRD.
@@ -46,7 +48,7 @@ The section numbers below are the blueprint's. Use them to find the material in 
 - 🛠️ **Implementation & Delivery:** Outline CI/CD pipelines, deployment environments, configuration surfaces (e.g., environment variables, configuration files, settings classes, feature flags), secrets management approach, and code quality controls. Specify client handover artifacts required for production-ready delivery, including the intended runtime topology (e.g. env vars, config files, container volumes, ports), deployment model, storage requirements, and any host-level or environment considerations necessary for correct operation. Propose the delivery increments: the stages the build proceeds in, each with the audience that can use its result and its exit criteria.
 - ✅ **Technical Requirements & Acceptance Criteria**: Write a technical requirement for each of these only where no PRD acceptance criterion already tests it: the responsibilities of each main component, and what each client handover artifact must contain. Give every technical requirement and every acceptance criterion a unique identifier in the TAD, wherever it is stated. Every technical requirement is tested by at least one acceptance criterion, and each acceptance criterion names the requirements it tests.
 - 🔄 **Resilience & Recovery**: Define backup strategy, data recovery procedures, deployment rollback mechanisms, and any RTO/RPO targets.
-- ⏳ **Open Questions**: Capture in one list every Section 5.4 question that has not been answered or decided, and every point still to be confirmed during the build that the PRD does not already list, stating the decision each one blocks and who must answer it.
+- ⏳ **Open Questions**: Capture in one list every Section 5.4 question that has not been answered or decided, every point still to be confirmed during the build that the PRD does not already list, and every statement in the TAD that differs from the PRD. For each, state the decision it blocks and who must answer it.
 
 ## Checks
 
