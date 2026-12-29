@@ -52,6 +52,7 @@ Follow these steps in order:
    - Read the file at `$ARGUMENTS`.
    - If the file does not exist or is empty, stop and report the error. Do not proceed.
    - If the file lacks a `Settled decisions and constraints` section or a `Reference files` section, stop and report; the sub-agents would otherwise design against an incomplete definition.
+   - If the file's `Open decisions` section holds anything other than `None`, stop and report; the sub-agents would otherwise have to guess at decisions the user has not made.
    - Take `<dir>` and `<slug>` from `$ARGUMENTS` as the Saved File section's naming rule sets out. If the folder does not exist, or the filename does not end in `-problem-definition.md`, stop and report.
    - If the file exists and is complete, note its path for the sub-agent prompts.
    - Apply the Saved File section's rule for files that already exist.

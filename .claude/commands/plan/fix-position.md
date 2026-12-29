@@ -31,11 +31,13 @@ Follow these steps in order:
 2. Read the full conversation so far from the first turn to the latest turn.
    - Track explicit statements and strong implicit signals about the goal, scope, constraints, non-goals, success criteria, assumptions, proposed solutions, and settled decisions.
    - Ignore conversational process, wording debates, acknowledgements, and other meta-discussion.
+   - Identify the reference files. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit. A file passed on invocation is a reference file, unless it sits in `docs/reviews/` or `docs/options/`, the folders where commands save their reports and planning files. Read a file from either folder for context only.
+   - Read every passage of the reference files that governs this piece of work, the one this round of planning and building is for, including each criterion or requirement that a reference file lists against it.
 3. Run a settled decision check.
    - Scan the conversation for explicit user decisions that affect the current loop, the one piece of work this round of planning and building is for.
    - Treat a decision as settled when the user agrees to an option, selects a proposed path, or confirms a direction, unless a later turn clearly reverses or reopens it.
 4. Extract the current problem definition.
-   - Restate the single best implicit or explicit problem definition in 1-3 short sentences.
+   - Restate in 1-3 short sentences the single best problem definition, implicit or explicit, that the conversation and the reference files give for this piece of work.
    - Keep the problem to solve separate from any proposed solutions and from any choices the user is still deciding between.
    - If the conversation contains multiple competing definitions, choose the most current one, then list the conflict under Issues.
    - If no stable problem definition can be extracted, say so explicitly and give the `Blocked: no stable problem definition` verdict in Step 9.
@@ -44,6 +46,7 @@ Follow these steps in order:
    - Do not treat an explicit user decision as unresolved just because related details are incomplete.
    - Preserve agreed implementation choices as context when assessing whether the current loop is already decided.
 6. Assess the extracted problem definition against these standards.
+   - Judge the definition together with its reference files. A point that a reference file settles is not missing from the definition.
    - **Problem slicing**: Is the problem narrowed to one specific piece of work worth building in this loop?
    - **Constraint articulation**: Are boundaries, assumptions, and non-goals explicit?
    - **Outcome clarity**: Is "done" concrete enough to guide design choices? For every requirement the definition names, the expected outcome must be classified as one of:
@@ -54,7 +57,7 @@ Follow these steps in order:
      - `deferred`: the requirement belongs to this piece of work but is left for a later loop, and nothing in this loop checks it.
      - `out of scope`: the requirement is not part of this piece of work.
    - **Scope and done alignment**: Every item in scope is reflected in "done"; every item in "done" is introduced in scope. Items classified `may degrade` or `must warn` are named as such on both sides. A scope item with no "done" item is a fail on its own.
-   - **Handoff safety**: Can whoever designs a solution use this definition without inventing product behaviour, acceptance thresholds, or failure semantics?
+   - **Handoff safety**: Can whoever designs a solution work from this definition and its reference files without guessing at something only the user can decide? A choice of how to build the work belongs to whoever designs the solution, and leaving it open does not fail this standard.
    - **Solution separation**: Are agreed implementation choices kept out of the problem statement and the "done" criteria, and recorded under settled decisions rather than dropped?
 7. Identify all definition gaps.
    - Label each one `Definition gap`.
@@ -65,7 +68,12 @@ Follow these steps in order:
    - Include unclear or non-operational success criteria.
    - Include blurred scope between this loop and later work.
    - Include any requirement the definition names that has no outcome classification.
-   - Include any product behaviour, acceptance thresholds, or failure semantics this definition would force whoever designs the solution to invent because it does not state them.
+   - For each point about how the product behaves, or how good a result must be to be accepted, that the user has not settled, state what goes wrong if the definition says nothing and whoever designs the solution works from the reference files and their own judgement. The harm must fall on something this piece of work is required to deliver, not on something this definition added.
+     - If nothing goes wrong, the point is not a gap. Leave it out of the definition altogether.
+     - If the reference files settle the result the work must give, in one passage or in several read together, the point is not a gap. Step 10 writes that result into the "done" criteria.
+     - If they do not settle it and the choice is only how to build the work, the point is not a gap. Leave it to whoever designs the solution.
+     - If they do not settle it and the possible answers would give the user results they could tell apart, include it as a gap that only the user can close.
+   - Apply the same test to a question listed in a report read as input. Being listed does not make it a gap.
 8. Surface the reasoning issues behind the definition.
    - Identify assumptions, inferences, missing evidence, and weak or inconsistent reasoning.
    - For every issue you report, assign one primary label from this fixed set:
@@ -76,25 +84,28 @@ Follow these steps in order:
      - `Inference`
    - If an issue could fit more than one label, choose the label closest to its root cause.
 9. Decide the standards verdict.
-   - The verdict says whether the saved definition can be acted on. It depends only on Step 4 and on the gaps found in Step 7. A standard that fails in Step 6 changes the verdict only if it produces a gap that would force whoever designs the solution to invent product behaviour, acceptance thresholds, or failure semantics.
+   - The verdict says whether the saved definition can be acted on. It depends only on Step 4 and on the gaps found in Step 7. A standard that fails in Step 6 changes the verdict only if it produces a gap that only the user can close.
    - Use exactly one of these phrases:
      - `Meets required standards`
      - `Meets required standards, with open decisions named`
      - `Blocked: no stable problem definition`
-   - Use `Meets required standards` when Step 4 extracted a stable definition and Step 7 produced no gap that would force whoever designs the solution to invent product behaviour, acceptance thresholds, or failure semantics.
+   - Use `Meets required standards` when Step 4 extracted a stable definition and Step 7 produced no gap that only the user can close.
    - Use `Meets required standards, with open decisions named` when Step 4 extracted a stable definition but Step 7 named at least one such gap.
    - Use `Blocked: no stable problem definition` when Step 4 could not extract a stable definition.
 10. Write a clean replacement problem definition.
     - Present it as a proposal the user can accept or change, not as the end of the discussion.
-    - State what is in scope and out of scope.
+    - State what is in scope and out of scope. Put in scope only what the conversation or a reference file gives to this piece of work. Where you believe the work needs something that neither gives it, name it as an open decision and not as scope.
     - Keep solution language out of the problem statement and the "done" criteria.
     - Record every settled decision from Step 3 that binds a solution, including agreed implementation choices and rulings a solution must not contradict, in its own section. Word each one as the user decided it, and add no detail the user did not give.
-    - List the reference files, each by its path in this repository. A reference file is one the conversation shows a solution must honour, such as a requirements document it must satisfy or existing code it must fit. A file passed on invocation is a reference file, unless it sits in `docs/reviews/` or `docs/options/`. Read such a file for context and do not list it.
+    - Where a settled decision departs from a reference file, name the passage it departs from beside it, so that whoever designs the solution knows which to follow. Do not write that the file is to be changed unless the user has said so.
+    - List the reference files from Step 2, each by its path in this repository.
     - Give this loop a single responsibility: one thing it must achieve.
     - Define "done" in concrete terms.
     - For every requirement in scope, classify the expected outcome as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`. Items classified `out of scope` belong in the `Out of scope` bullet list, not in `Done means`.
-    - Carry unresolved ambiguity visibly. Do not smooth over an open decision by silently picking one interpretation; name it as an open decision instead.
-    - Give every open decision a proposed answer, the reason for it and its source, so that the user can approve it or override it.
+    - Write into "done" each result that Step 7 found the reference files to settle, with its source. Where no single passage states the result and it is read from several together, mark it as an inference and list it under Issues.
+    - Name as an open decision each gap from Step 7 that only the user can close. Do not close it by silently picking one interpretation. A point that Step 7 found not to be a gap gets no open decision.
+    - Give every open decision a proposed answer, the reason for it and its source, so that the user can approve it or override it. A passage that settles the question cannot be the source, because a settled point is not an open decision.
+    - Propose a departure from a reference file only as an open decision, and only where following the file would harm this piece of work. Quote what the file says, state that the proposed answer departs from it, and give the cost of each course.
     - Keep a proposed answer under `Open decisions` until the user approves it. Do not record it as settled, and do not build it into `Done means`.
     - When the definition is re-issued after new decisions, rebuild it by repeating Steps 1 to 10 and re-run Step 6 on the result rather than patching the previous text.
 11. Save the definition.
@@ -111,18 +122,18 @@ Follow these steps in order:
 
 - If the conversation is too early for a meaningful problem definition to exist, say that directly.
 - If you must make assumptions, list them explicitly and keep them minimal.
-- If the conversation does not contain enough evidence to support a claim, say that directly.
+- If neither the conversation nor the reference files contain enough evidence to support a claim, say that directly.
 
 **Quality/Safety constraints**
 
-- Base every claim on the conversation. Mark inferences as inferences.
+- Base every claim on the conversation or a reference file. Mark inferences as inferences.
 - Do not invent missing evidence, constraints, goals, or agreement.
 - Do not ignore or downgrade explicit user agreement because another part of the definition is still incomplete.
 - Do not turn a solution idea into the problem definition.
 - Do not suggest actions, plans, or next steps in the final report.
 - Keep the focus on the piece of work the conversation is about. Widen it to the whole product only if the conversation itself was about the whole product.
-- Do not silently resolve ambiguity inside the clean replacement definition. Open decisions must be named, not absorbed.
-- Do not classify a definition as `Meets required standards` when acting on it would require inventing product behaviour, acceptance thresholds, or failure semantics.
+- Do not silently close a gap that only the user can close; name it as an open decision. Do not put to the user a point that Step 7 found not to be a gap.
+- Do not classify a definition as `Meets required standards` when acting on it would require guessing at something only the user can decide.
 - Do not put the clean replacement definition in the report; it goes only in the saved file.
 
 ## Saved File (OUTPUT)
@@ -142,7 +153,7 @@ Lay out the clean replacement problem definition from Step 10 in these parts, in
 - `Settled decisions and constraints`: short bullet list of rulings that bind any solution, or `None`
 - `Reference files`: short bullet list of repository paths a solution must honour, one path per bullet with no description, or `None`
 - `Done means`: short bullet list; each item carries its outcome classification (`must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`)
-- `Open decisions`: short bullet list of decisions the user must resolve before acting on this definition, each with its proposed answer, the reason for it and its source, or `None`
+- `Open decisions`: short bullet list of decisions the user must resolve before acting on this definition, each with its proposed answer, the reason for it and its source, or `None`. A proposed departure also quotes the passage it departs from.
 
 The saved file contains only the parts above. Explain a term inside the part where it first appears.
 
@@ -168,9 +179,11 @@ Return a concise, easy-to-scan report:
   - For each item include: `Label`, `Issue`, `Evidence`, `Why it matters`.
   - Label a gap from Step 7 `Definition gap`. Give a reasoning issue from Step 8 one primary label from this fixed set: `Weak reasoning`, `Unsupported claim`, `Missing evidence`, `Assumption`, `Inference`.
   - If there are no gaps or reasoning issues, write `No material gaps or issues found.`
+- **Points left out**: one line for each point that Step 7 tested and found not to be a gap, with the reason and, where a reference file settles it, the passage. Write `None.` if there is no such point.
 - **Settled decisions used**: short bullet list of explicit decisions that affected the assessment, or `None found.`
 - **Saved definition**: the path of the file saved in Step 11.
 - **PRD, TAD and roadmap**: only when the saved `Reference files` list lacks one of them, say which is not listed and that passing its path on invocation adds it if the project has one.
+- **Reference files that differ**: only when a settled decision departs from a reference file. Name the file, the passage and the decision. The file stays as it is until the user changes it.
 - **Document review**: what the document-reviewer's closing instruction says to tell the user, or that the review did not run.
 
 ## Notes
