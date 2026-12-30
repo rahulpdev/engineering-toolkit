@@ -103,6 +103,7 @@ Follow these steps in order:
     - Define "done" in concrete terms.
     - For every requirement in scope, classify the expected outcome as one of: `must succeed`, `may degrade`, `must warn`, `must fail`, `deferred`. Items classified `out of scope` belong in the `Out of scope` bullet list, not in `Done means`.
     - Write into "done" each result that Step 7 found the reference files to settle, with its source. Where no single passage states the result and it is read from several together, mark it as an inference and list it under Issues.
+    - Account for each criterion or requirement that a reference file lists against this piece of work. Write it into "done", or leave it out and give the reason in the report.
     - Name as an open decision each gap from Step 7 that only the user can close. Do not close it by silently picking one interpretation. A point that Step 7 found not to be a gap gets no open decision.
     - Give every open decision a proposed answer, the reason for it and its source, so that the user can approve it or override it. A passage that settles the question cannot be the source, because a settled point is not an open decision.
     - Propose a departure from a reference file only as an open decision, and only where following the file would harm this piece of work. Quote what the file says, state that the proposed answer departs from it, and give the cost of each course.
@@ -179,7 +180,7 @@ Return a concise, easy-to-scan report:
   - For each item include: `Label`, `Issue`, `Evidence`, `Why it matters`.
   - Label a gap from Step 7 `Definition gap`. Give a reasoning issue from Step 8 one primary label from this fixed set: `Weak reasoning`, `Unsupported claim`, `Missing evidence`, `Assumption`, `Inference`.
   - If there are no gaps or reasoning issues, write `No material gaps or issues found.`
-- **Points left out**: one line for each point that Step 7 tested and found not to be a gap, with the reason and, where a reference file settles it, the passage. Write `None.` if there is no such point.
+- **Points left out**: one line for each point left out of the definition. That covers each point that Step 7 tested and found not to be a gap, and each criterion or requirement that a reference file lists against this piece of work and "done" does not carry. Give the reason and, where a reference file settles the point, the passage. Write `None.` if there is no such point.
 - **Settled decisions used**: short bullet list of explicit decisions that affected the assessment, or `None found.`
 - **Saved definition**: the path of the file saved in Step 11.
 - **PRD, TAD and roadmap**: only when the saved `Reference files` list lacks one of them, say which is not listed and that passing its path on invocation adds it if the project has one.
