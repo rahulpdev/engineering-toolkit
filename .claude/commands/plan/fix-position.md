@@ -200,7 +200,7 @@ The problem definition contains only the parts above. Explain a term inside the 
 
 ## Requirements Left Out of Done Means
 
-<One line for each criterion or requirement that Step 9 left out of "done": the requirement and the decision or passage that takes it out of this piece of work. If there are none, write "None".>
+<One line for each criterion or requirement that a reference file lists against this piece of work and that Step 9 left out of "done": the requirement, and the decision or passage that says it is not part of the work. If there are none, write "None".>
 
 ## Standards Check on the Saved Definition
 
