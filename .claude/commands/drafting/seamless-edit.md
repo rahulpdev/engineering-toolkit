@@ -52,6 +52,8 @@ An edit is not an appendix. Once applied, the passage must read as if the origin
 
 ## Process (PROCESS)
 
+Carry out each step by performing the action it describes. Do not put a quicker check in place of that action, even when the check seems likely to give the same result. Where a step says to read, read the text itself: a search of the file, or your memory of what you wrote, does not count as reading it.
+
 Follow these steps in order:
 
 1. **Restate the agreed edit set before touching the file.**
