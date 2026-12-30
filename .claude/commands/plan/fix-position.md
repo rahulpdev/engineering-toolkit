@@ -111,7 +111,7 @@ Follow these steps in order:
 12. Run the document review of the definition.
     - Start the `document-reviewer` sub-agent once, using the tool that starts sub-agents, with its setting for which sub-agent to start (`subagent_type` or `agent_type`, depending on the tool) set to `"document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file saved in Step 11.
     - Follow the instruction that closes its response, using Edit, the tool that changes part of a file, on the problem definition only.
-    - Correct wording only. Do not add, remove or change a decision, a constraint, a scope item, a reference file or a "done" item. Leave the `Reference files` list exactly as saved, and ignore any finding against it or against the name of any section of a saved file that the Saved File section lists.
+    - Correct the wording. Change what the definition says only where a finding cannot be put right by rewording, and then under the rules of Step 9. Keep a note of each such change. Step 14 lists it in the assessment. Do not change a decision the user made, and do not add, remove or answer an open decision. Leave the `Reference files` list exactly as saved, and ignore any finding against it or against the name of any section of a saved file that the Saved File section lists.
     - If the sub-agent cannot be started, or reports that it is blocked, leave the file as saved in Step 11 and say so in the report.
 13. Check the saved definition against the Step 6 standards.
     - Read the file as it stands after Step 12 and judge it, together with its reference files, against each of the six standards.
@@ -120,7 +120,7 @@ Follow these steps in order:
 14. Save the assessment.
     - Write the assessment as the Saved File section describes.
 15. Run the document review of the assessment.
-    - Repeat Step 12 on the file saved in Step 14, editing the assessment only. Change nothing the assessment states.
+    - Repeat Step 12 on the file saved in Step 14, editing the assessment only and listing each such change under `Changes After the Review of This File`.
 16. Prepare the report.
     - Use the report format under the Output section below. Be precise, and explain any term or label the user may not know where it first appears.
 
@@ -187,7 +187,7 @@ The problem definition contains only the parts above. Explain a term inside the 
 
 ## What Rests on the Agent's Judgement
 
-<One entry for each assumption from Step 8 and each inference from Step 8 or Step 9 that the saved definition depends on. If there are none, write "None".>
+<One entry for each assumption from Step 8, each inference from Step 8 or Step 9 that the saved definition depends on, and each change that Step 12 made to what the definition says. If there are none, write "None".>
 
 - **<what the agent assumed or concluded, in one sentence>**
   - **Label**: <Assumption | Inference>
@@ -218,6 +218,10 @@ The problem definition contains only the parts above. Explain a term inside the 
 <N>. **Gap or fault**: <the gap or fault, in one sentence>
    - **Label**: <Definition gap, or the fault's primary label from Step 8>
    - **How it was handled**: <A decision of the user's | A passage of a reference file | An entry under "What Rests on the Agent's Judgement" | The wording of the saved definition | An open decision>, then which one
+
+## Changes After the Review of This File
+
+<One line for each change that Step 15 made to what this file says: what it said and what it says now. If there are none, write "None".>
 ```
 
 The assessment contains only the parts above. Explain a term inside the part where it first appears.
