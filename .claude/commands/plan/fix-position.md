@@ -47,7 +47,7 @@ Follow these steps in order:
    - Preserve agreed implementation choices as context when judging whether the user has already decided what this piece of work needs.
 6. Identify all definition gaps.
    - Include a problem described vaguely or too broadly.
-   - Include any proposed solution that appears in the `Problem Statement` or the "done" criteria.
+   - Include any proposed solution that appears in the `Problem Statement`, the `In scope` list or the "done" criteria.
    - Include any settled decision from Step 3 that the definition neither records nor honours.
    - Include missing constraints or boundaries.
    - Include success criteria that are unclear or cannot be checked.
@@ -66,7 +66,7 @@ Follow these steps in order:
    - Write it to pass every standard under `Standards for a problem definition`, except where only an open decision named in this step prevents that.
    - Present it as a proposal the user can accept or change, not as the end of the discussion.
    - State what is in scope and out of scope. Put in scope only what the conversation or a reference file gives to this piece of work. Where you believe the work needs something that neither the conversation nor a reference file gives to it, name that need as an open decision and not as scope.
-   - Keep solution language out of the `Problem Statement` and the "done" criteria.
+   - Keep solution language out of the `Problem Statement`, the `In scope` list and the "done" criteria.
    - In its own section, record every settled decision from Step 3 that binds a solution. These include agreed implementation choices and other decisions that a solution must not contradict. Word each one as the user decided it, and add no detail the user did not give.
    - Where a settled decision departs from a reference file, name the passage it departs from beside it, so that whoever designs the solution knows which to follow. Do not write that the file is to be changed unless the user has said so.
    - List the reference files from Step 2, each by its path in this repository.
@@ -90,7 +90,7 @@ Follow these steps in order:
 11. Run the document review of the definition.
     - Start the `document-reviewer` sub-agent once, using the tool that starts sub-agents, with its setting for which sub-agent to start (`subagent_type` or `agent_type`, depending on the tool) set to `"document-reviewer"`, and pass it two paths and nothing else: the communication standard (the project's rules for how messages and documents are written) at `.agents/reference/communication-standard.md` and the file saved in Step 10.
     - Follow the instruction that closes its response, using Edit, the tool that changes part of a file, on the problem definition only.
-    - Correct the wording. Change what the definition says only where a finding cannot be put right by rewording, and then under the rules of Step 8. Keep a note of each such change. Step 13 lists it in the assessment. Do not change a decision the user made, and do not add, remove or answer an open decision. Leave the `Reference files` list exactly as saved, and ignore any finding against it or against the name of any section of a saved file that the Saved File section lists.
+    - Correct the wording. Change what the definition says only where a finding cannot be put right by rewording. Keep a note of each such change. Step 13 lists it in the assessment. Every correction, to the wording or to what the definition says, must follow the rules of Step 8. Do not change a decision the user made, and do not add, remove or answer an open decision. Leave the `Reference files` list exactly as saved, and ignore any finding against it or against the name of any section of a saved file that the Saved File section lists.
     - If the sub-agent cannot be started, or reports that it is blocked, leave the file as saved in Step 10 and say so in the report.
 12. Check the saved definition against the standards.
     - Read the file as it stands after Step 11 and judge it, together with its reference files, against each standard under `Standards for a problem definition`.
@@ -118,7 +118,7 @@ Judge a definition together with its reference files. A point that a reference f
   - `out of scope`: the requirement is not part of this piece of work.
 - **Scope matches "done"**: Every item in scope is reflected in "done", and one that is not fails this standard by itself. Every item in "done" is introduced in scope. Items classified `may degrade` or `must warn` are named as such both in scope and in "done".
 - **Safe to design from**: Can whoever designs a solution work from this definition and its reference files without guessing at something only the user can decide? A choice of how to build the work belongs to whoever designs the solution, and leaving it open does not fail this standard.
-- **Solutions kept separate**: Are agreed implementation choices kept out of the `Problem Statement` and the "done" criteria, and recorded under settled decisions rather than dropped?
+- **Solutions kept separate**: Are agreed implementation choices kept out of the `Problem Statement`, the `In scope` list and the "done" criteria, and recorded under settled decisions rather than dropped? Take each item under `In scope` and `Done means` in turn and ask whether a design that works in a completely different way from any the item suggests could still meet it. If none could, the item names a solution and not a result, and the definition fails this standard.
 
 **Decision discipline**
 
